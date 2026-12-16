@@ -9,6 +9,10 @@ import {
   clearPreviousDayGymSessions,
   applyGymReissueOrder,
   filterWingResidentsFloors2To5,
+  LOST_CARD_REPLACEMENT_PRICE_PLN,
+  normalizeLostCardStatus,
+  isLostCardStillMissing,
+  rolloverLostCardsForNewMonth,
   type BlueprintWeekPattern
 } from './dormRules';
 
@@ -140,5 +144,30 @@ test('Daily gym rollover clears all boxes with previous dates and keeps only tod
   assert.deepEqual(
     clearedNewYear.map(s => s.id),
     ['y2']
+  );
+});
+
+test('Lost cards monthly rollover clears resolved previous-month cards and keeps still-missing cards (100 PLN fee)', () => {
+  assert.equal(LOST_CARD_REPLACEMENT_PRICE_PLN, 100);
+  assert.equal(normalizeLostCardStatus('Karta tymczasowa wydana'), 'Klucz wydany');
+  assert.equal(normalizeLostCardStatus('Wymieniona (25 zł opłacono)'), 'Nowa karta wydana (100 zł opłacono)');
+
+  assert.equal(isLostCardStillMissing('Klucz wydany'), true);
+  assert.equal(isLostCardStillMissing('Brak karty — do opłaty (100 zł)'), true);
+  assert.equal(isLostCardStillMissing('Nowa karta wydana (100 zł opłacono)'), false);
+  assert.equal(isLostCardStillMissing('Znaleziona i zwrócona'), false);
+
+  const cards = [
+    { id: 'c1', date: '2026-12-15 11:25', status: 'Klucz wydany' },
+    { id: 'c2', date: '2026-12-14 09:10', status: 'Brak karty — do opłaty (100 zł)' },
+    { id: 'c3', date: '2026-12-13 22:40', status: 'Nowa karta wydana (100 zł opłacono)' },
+    { id: 'c4', date: '2026-12-11 14:05', status: 'Znaleziona i zwrócona' },
+    { id: 'c5', date: '2027-01-02 08:00', status: 'Znaleziona i zwrócona' }
+  ];
+
+  const afterRollover = rolloverLostCardsForNewMonth(cards, '2027-01');
+  assert.deepEqual(
+    afterRollover.map(c => c.id),
+    ['c1', 'c2', 'c5']
   );
 });

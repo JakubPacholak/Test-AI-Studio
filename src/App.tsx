@@ -58,7 +58,13 @@ import {
 } from './utils/devConfig';
 import {
   clearPreviousDayGymSessions,
-  formatPolishDate
+  formatPolishDate,
+  isLostCardStillMissing,
+  LOST_CARD_REPLACEMENT_PRICE_PLN,
+  LOST_CARD_STATUS_OPTIONS,
+  normalizeLostCardStatus,
+  rolloverLostCardsForNewMonth,
+  type LostCardStatus
 } from './utils/dormRules';
 
 type AccountRole = 'reception' | 'adm' | 'technician' | 'dev';
@@ -835,11 +841,21 @@ const INITIAL_PITCH: PitchReservationItem[] = [
   { id: 'p4', date: `${SEED_MONTH}-19`, timeSlot: '15:00–16:30', student: 'Jan Ostrowski', room: 'N.2.09', equipment: 'Piłka do koszykówki' }
 ];
 
-const INITIAL_LOST_CARDS = [
-  { id: 'lc1', date: '2026-12-15 11:25', student: 'Jan Ostrowski', room: 'N.2.09', cardLabel: 'N.2.09_1', staff: 'Anna K.', status: 'Karta tymczasowa wydana' },
-  { id: 'lc2', date: '2026-12-15 09:10', student: 'Alicja Majewska', room: 'N.2.07', cardLabel: 'N.2.07', staff: 'Anna K.', status: 'Karta tymczasowa wydana' },
-  { id: 'lc3', date: '2026-12-13 22:40', student: 'Filip Krawczyk', room: 'N.2.06', cardLabel: 'N.2.06_2', staff: 'Piotr W.', status: 'Wymieniona (25 zł opłacono)' },
-  { id: 'lc4', date: '2026-12-11 14:05', student: 'Defne Kaya', room: 'S.2.17', cardLabel: 'S.2.17', staff: 'Marta N.', status: 'Znaleziona i zwrócona' }
+interface LostCardItem {
+  id: string;
+  date: string;
+  student: string;
+  room: string;
+  cardLabel: string;
+  staff: string;
+  status: LostCardStatus;
+}
+
+const INITIAL_LOST_CARDS: LostCardItem[] = [
+  { id: 'lc1', date: `${SEED_MONTH}-15 11:25`, student: 'Jan Ostrowski', room: 'N.2.09', cardLabel: 'N.2.09_1', staff: 'Anna K.', status: 'Klucz wydany' },
+  { id: 'lc2', date: `${SEED_MONTH}-15 09:10`, student: 'Alicja Majewska', room: 'N.2.07', cardLabel: 'N.2.07', staff: 'Anna K.', status: 'Brak karty — do opłaty (100 zł)' },
+  { id: 'lc3', date: `${SEED_MONTH}-13 22:40`, student: 'Filip Krawczyk', room: 'N.2.06', cardLabel: 'N.2.06_2', staff: 'Piotr W.', status: 'Nowa karta wydana (100 zł opłacono)' },
+  { id: 'lc4', date: `${SEED_MONTH}-11 14:05`, student: 'Defne Kaya', room: 'S.2.17', cardLabel: 'S.2.17', staff: 'Marta N.', status: 'Znaleziona i zwrócona' }
 ];
 
 const INITIAL_RADIO_KEYS = [
@@ -916,7 +932,25 @@ export default function App() {
   const [waitingQueue, setWaitingQueue] = useState<WaitingStudentItem[]>(INITIAL_WAITING_QUEUE);
   const [disabledRooms, setDisabledRooms] = useState<Record<string, boolean>>({});
   const [pitch, setPitch] = useState<PitchReservationItem[]>(INITIAL_PITCH);
-  const [lostCards, setLostCards] = useState(INITIAL_LOST_CARDS);
+  const [lostCards, setLostCards] = useState<LostCardItem[]>(() => {
+    const currentMonth = getCurrentMonthKey();
+    try {
+      const savedRaw = window.localStorage.getItem('dorm_lost_cards_v1');
+      if (savedRaw) {
+        const parsed = JSON.parse(savedRaw);
+        if (Array.isArray(parsed)) {
+          const normalized = (parsed as LostCardItem[]).map(item => ({
+            ...item,
+            status: normalizeLostCardStatus(item.status)
+          }));
+          return rolloverLostCardsForNewMonth(normalized, currentMonth);
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return rolloverLostCardsForNewMonth(INITIAL_LOST_CARDS, currentMonth);
+  });
   const [radioKeys, setRadioKeys] = useState(INITIAL_RADIO_KEYS);
   const [assemblyKeys, setAssemblyKeys] = useState(INITIAL_ASSEMBLY_KEYS);
   const [passwords, setPasswords] = useState(INITIAL_PASSWORDS);
@@ -1194,6 +1228,15 @@ export default function App() {
     setGymSessions(prev => clearPreviousDayGymSessions(prev, nextDate));
   };
 
+  // Persist lost cards register to localStorage
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('dorm_lost_cards_v1', JSON.stringify(lostCards));
+    } catch {
+      // ignore storage errors
+    }
+  }, [lostCards]);
+
   // Auto-remove checked-out students after 24h AND handle start-of-month / start-of-day resets
   const performMonthRollover = (nextMonth: string) => {
     setActiveMonthKey(nextMonth);
@@ -1203,6 +1246,7 @@ export default function App() {
       // ignore storage errors
     }
     setGuestNights(prev => prev.filter(n => !n.paid));
+    setLostCards(prev => rolloverLostCardsForNewMonth(prev, nextMonth));
     setGymSessions([]);
     setResidents(prev => prev.map(r => (r.gymCard === 'Wydana karta siłowni' ? { ...r, gymCard: 'W pudełku' } : r)));
   };
@@ -5452,82 +5496,138 @@ export default function App() {
           })()}
 
           {/* TAB 6: LOST CARDS */}
-          {activeTab === 'lost-cards' && (
-            <div className="flex flex-col gap-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-xl font-bold text-[#E6EDF3]">Rejestr Zgubionych Kart</h2>
-                  <p className="text-sm text-[#9BA6B8]">Wydane karty tymczasowe z pudełka B oraz opłaty za duplikaty (25 zł).</p>
-                </div>
-                <button
-                  onClick={() => { setModalType('lost'); setIsModalOpen(true); }}
-                  className="px-3 py-1.5 rounded bg-[#66C0F4] text-[#0B1926] font-semibold text-xs flex items-center gap-1.5"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>Zgłoś zgubioną kartę</span>
-                </button>
-              </div>
+          {activeTab === 'lost-cards' && (() => {
+            const canManageLostCards = isAdmin || accountRole === 'reception';
+            const missingCount = lostCards.filter(lc => isLostCardStillMissing(lc.status)).length;
+            const resolvedCount = lostCards.length - missingCount;
 
-              <div className="grid grid-cols-12 gap-6 items-start">
-                <div className="col-span-8 bg-[#171A21] border border-[#343A48] rounded-lg overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-xs">
-                    <thead>
-                      <tr className="bg-[#232730] border-b border-[#343A48] text-[#9BA6B8] text-center">
-                        <th className="w-10 px-2 py-2.5 border-r border-[#343A48] font-mono">#</th>
-                        <th className="px-3 py-2.5 border-r border-[#343A48]">Data</th>
-                        <th className="px-4 py-2.5 border-r border-[#343A48] text-left">Student</th>
-                        <th className="px-3 py-2.5 border-r border-[#343A48]">Pokój</th>
-                        <th className="px-3 py-2.5 border-r border-[#343A48]">Oznaczenie</th>
-                        <th className="px-3 py-2.5 border-r border-[#343A48]">Status</th>
-                        <th className="px-3 py-2.5">Akcja</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#343A48]">
-                      {lostCards.map((lc, i) => (
-                        <tr key={lc.id} className="hover:bg-[#232730]">
-                          <td className="px-2 py-2 border-r border-[#343A48] text-center font-mono text-[#9BA6B8] tabular-nums">{i + 1}</td>
-                          <td className="px-3 py-2 border-r border-[#343A48] font-mono text-center tabular-nums">{lc.date}</td>
-                          <td className="px-4 py-2 border-r border-[#343A48] font-medium">{lc.student}</td>
-                          <td className="px-3 py-2 border-r border-[#343A48] text-center font-mono text-[#66C0F4] tabular-nums">{lc.room}</td>
-                          <td className="px-3 py-2 border-r border-[#343A48] text-center font-mono">{lc.cardLabel}</td>
-                          <td className="px-3 py-2 border-r border-[#343A48] text-center">
-                            <span className={`px-2 py-0.5 rounded text-[10px] ${lc.status.includes('Wymieniona') ? 'bg-[#143D28] text-[#86EFAC]' : 'bg-[#422B08] text-[#FDE68A]'}`}>
-                              {lc.status}
-                            </span>
-                          </td>
-                          <td className="px-3 py-2 text-center">
-                            {lc.status.includes('tymczasowa') && (
-                              <button
-                                onClick={() => setLostCards(prev => prev.map(item => item.id === lc.id ? { ...item, status: 'Wymieniona (25 zł opłacono)' } : item))}
-                                className="px-2 py-1 bg-[#232730] border border-[#343A48] hover:bg-[#323B76] text-[#66C0F4] rounded text-[11px]"
-                              >
-                                Oznacz jako wymienioną
-                              </button>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+            const getLostCardBadgeClass = (status: LostCardStatus) => {
+              if (status === 'Klucz wydany') return 'bg-[#422B08] text-[#FDE68A] border border-[#F59E0B]/40';
+              if (status === 'Brak karty — do opłaty (100 zł)') return 'bg-[#4A1414] text-[#FECACA] border border-[#EF4444]/50';
+              if (status === 'Nowa karta wydana (100 zł opłacono)') return 'bg-[#143D28] text-[#86EFAC] border border-[#22C55E]/40';
+              return 'bg-[#0F2C38] text-[#7DD3FC] border border-[#38BDF8]/40';
+            };
 
-                <div className="col-span-4 flex flex-col gap-4">
-                  <div className="bg-[#171A21] border border-[#343A48] rounded-lg p-4">
-                    <h3 className="font-bold text-sm text-[#E6EDF3] mb-2">Jak odczytać kod karty</h3>
-                    <div className="p-3 bg-[#232730] border border-[#66C0F4] rounded font-mono text-[#66C0F4] font-bold text-center text-sm mb-3">
-                      N.2.18_2
-                    </div>
-                    <p className="text-xs text-[#9BA6B8] leading-relaxed">
-                      <b>N</b> — Skrzydło (N, E, W, S)<br />
-                      <b>2</b> — Piętro<br />
-                      <b>18</b> — Numer pokoju<br />
-                      <b>_2</b> — Druga karta w pokoju dwuosobowym.
+            return (
+              <div className="flex flex-col gap-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-xl font-bold text-[#E6EDF3]">Rejestr Zgubionych Kart</h2>
+                    <p className="text-sm text-[#9BA6B8]">
+                      Wydane klucze zastępcze oraz opłaty za wyrobienie nowej karty (<strong className="text-[#E6EDF3]">{LOST_CARD_REPLACEMENT_PRICE_PLN} zł</strong>). Rejestr czyści się na początek nowego miesiąca ({activeMonthKey}) — nadal brakujące karty pozostają na liście.
                     </p>
+                  </div>
+                  {canManageLostCards && (
+                    <button
+                      type="button"
+                      onClick={() => { setModalType('lost'); setIsModalOpen(true); }}
+                      className="px-3 py-1.5 rounded bg-[#66C0F4] text-[#0B1926] font-semibold text-xs flex items-center gap-1.5 cursor-pointer hover:opacity-90"
+                    >
+                      <Plus className="w-4 h-4" />
+                      <span>Zgłoś zgubioną kartę</span>
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-12 gap-5 items-start">
+                  <div className="col-span-12 xl:col-span-9 bg-[#171A21] border border-[#343A48] rounded-lg overflow-x-auto">
+                    <table className="w-full border-collapse text-left text-xs">
+                      <thead>
+                        <tr className="bg-[#232730] border-b border-[#343A48] text-[#9BA6B8] text-center">
+                          <th className="w-10 px-2 py-2.5 border-r border-[#343A48] font-mono">#</th>
+                          <th className="px-3 py-2.5 border-r border-[#343A48]">Data</th>
+                          <th className="px-4 py-2.5 border-r border-[#343A48] text-left">Student</th>
+                          <th className="px-3 py-2.5 border-r border-[#343A48]">Pokój</th>
+                          <th className="px-3 py-2.5 border-r border-[#343A48]">Oznaczenie</th>
+                          <th className="px-3 py-2.5">Status {canManageLostCards ? '(ADM / Recepcja)' : ''}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#343A48]">
+                        {lostCards.length > 0 ? (
+                          lostCards.map((lc, i) => (
+                            <tr key={lc.id} className="hover:bg-[#232730]">
+                              <td className="px-2 py-2.5 border-r border-[#343A48] text-center font-mono text-[#9BA6B8] tabular-nums">{i + 1}</td>
+                              <td className="px-3 py-2.5 border-r border-[#343A48] font-mono text-center tabular-nums whitespace-nowrap">{lc.date}</td>
+                              <td className="px-4 py-2.5 border-r border-[#343A48] font-medium whitespace-nowrap">{lc.student}</td>
+                              <td className="px-3 py-2.5 border-r border-[#343A48] text-center font-mono text-[#66C0F4] tabular-nums whitespace-nowrap">{lc.room}</td>
+                              <td className="px-3 py-2.5 border-r border-[#343A48] text-center font-mono whitespace-nowrap">{lc.cardLabel}</td>
+                              <td className="px-3 py-2 text-center">
+                                {canManageLostCards ? (
+                                  <select
+                                    aria-label={`Zmień status karty ${lc.student}`}
+                                    value={lc.status}
+                                    onChange={e => {
+                                      const nextStatus = normalizeLostCardStatus(e.target.value);
+                                      setLostCards(prev =>
+                                        prev.map(item => (item.id === lc.id ? { ...item, status: nextStatus } : item))
+                                      );
+                                    }}
+                                    className={`rounded px-2.5 py-1 text-[11px] font-semibold cursor-pointer outline-none focus:ring-1 focus:ring-[#66C0F4] ${getLostCardBadgeClass(lc.status)}`}
+                                  >
+                                    {LOST_CARD_STATUS_OPTIONS.map(opt => (
+                                      <option key={opt} value={opt} className="bg-[#1E2128] text-[#E6EDF3]">
+                                        {opt}
+                                      </option>
+                                    ))}
+                                  </select>
+                                ) : (
+                                  <span className={`inline-block px-2.5 py-1 rounded text-[11px] font-semibold whitespace-nowrap ${getLostCardBadgeClass(lc.status)}`}>
+                                    {lc.status}
+                                  </span>
+                                )}
+                              </td>
+                            </tr>
+                          ))
+                        ) : (
+                          <tr>
+                            <td colSpan={6} className="px-4 py-6 text-center text-[#9BA6B8]">
+                              Brak zgłoszonych zgubionych kart w rejestrze.
+                            </td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="col-span-12 xl:col-span-3 flex flex-col gap-4">
+                    <div className="bg-[#171A21] border border-[#343A48] rounded-lg p-4">
+                      <h3 className="font-bold text-sm text-[#E6EDF3] mb-2">Opłata za nową kartę i zasady</h3>
+                      <div className="p-3 bg-[#4A1414]/60 border border-[#EF4444]/50 rounded text-center mb-3">
+                        <p className="text-[11px] uppercase tracking-wide text-[#FECACA]">Wyrobienie nowej karty</p>
+                        <p className="text-xl font-bold font-mono text-[#FEF2F2] tabular-nums">{LOST_CARD_REPLACEMENT_PRICE_PLN} zł</p>
+                      </div>
+                      <p className="text-xs text-[#9BA6B8] leading-relaxed mb-3">
+                        Jeśli student zgubił kartę i nie może jej znaleźć, koszt nowej karty wynosi <strong className="text-[#E6EDF3]">{LOST_CARD_REPLACEMENT_PRICE_PLN} zł</strong>. Status może zmieniać <strong className="text-[#E6EDF3]">ADM</strong> oraz <strong className="text-[#E6EDF3]">Recepcja</strong>.
+                      </p>
+                      <div className="pt-2.5 border-t border-[#343A48] flex flex-col gap-1.5 text-xs">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[#FDE68A]">Nadal brakujące (zostają po miesiącu):</span>
+                          <span className="font-mono font-bold text-[#FDE68A] tabular-nums">{missingCount}</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-[#86EFAC]">Rozliczone (czyszczone co miesiąc):</span>
+                          <span className="font-mono font-bold text-[#86EFAC] tabular-nums">{resolvedCount}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-[#171A21] border border-[#343A48] rounded-lg p-4">
+                      <h3 className="font-bold text-sm text-[#E6EDF3] mb-2">Jak odczytać kod karty</h3>
+                      <div className="p-3 bg-[#232730] border border-[#66C0F4] rounded font-mono text-[#66C0F4] font-bold text-center text-sm mb-3">
+                        N.2.18_2
+                      </div>
+                      <p className="text-xs text-[#9BA6B8] leading-relaxed">
+                        <b>N</b> — Skrzydło (N, E, W, S)<br />
+                        <b>2</b> — Piętro<br />
+                        <b>18</b> — Numer pokoju<br />
+                        <b>_2</b> — Druga karta w pokoju dwuosobowym.
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {/* TAB 7: SPECIAL KEYS */}
           {activeTab === 'special-keys' && (
@@ -7534,6 +7634,9 @@ export default function App() {
                     <label className="block text-xs text-[#9BA6B8] mb-1">Imię i nazwisko studenta</label>
                     <input type="text" value={formDetail} onChange={e => setFormDetail(e.target.value)} placeholder="np. Jakub Kowalski" className="w-full bg-[#232730] border border-[#343A48] rounded px-3 py-2 text-xs" />
                   </div>
+                  <p className="text-[11px] text-[#9BA6B8] bg-[#232730] border border-[#343A48] rounded px-3 py-2">
+                    Status początkowy: <strong className="text-[#FDE68A]">Klucz wydany</strong>. Koszt wyrobienia nowej karty w przypadku nieodnalezienia: <strong className="text-[#E6EDF3]">{LOST_CARD_REPLACEMENT_PRICE_PLN} zł</strong>.
+                  </p>
                 </>
               )}
 
@@ -7645,7 +7748,7 @@ export default function App() {
                       } else if (modalType === 'lost' && formDetail.trim()) {
                         const cleanRoom = formRoom.trim().toUpperCase();
                         const cap = getRoomCap(cleanRoom);
-                        setLostCards(prev => [{ id: 'lc_' + Math.random(), date: nowTs, student: formDetail.trim(), room: cleanRoom, cardLabel: cap === 1 ? cleanRoom : `${cleanRoom}_1`, staff: activeUserName, status: 'Karta tymczasowa wydana' }, ...prev]);
+                        setLostCards(prev => [{ id: 'lc_' + Math.random(), date: nowTs, student: formDetail.trim(), room: cleanRoom, cardLabel: cap === 1 ? cleanRoom : `${cleanRoom}_1`, staff: activeUserName, status: 'Klucz wydany' }, ...prev]);
                       } else if (modalType === 'resident' && isAdmin) {
                         const cleanRoom = formRoom.trim().toUpperCase();
                         if (!formDetail.trim()) {

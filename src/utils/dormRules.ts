@@ -201,3 +201,53 @@ export function filterWingResidentsFloors2To5<T extends { room: string; floor: n
     .slice()
     .sort((a, b) => a.floor - b.floor || a.room.localeCompare(b.room));
 }
+
+export type LostCardStatus =
+  | 'Klucz wydany'
+  | 'Brak karty — do opłaty (100 zł)'
+  | 'Nowa karta wydana (100 zł opłacono)'
+  | 'Znaleziona i zwrócona';
+
+export const LOST_CARD_REPLACEMENT_PRICE_PLN = 100;
+
+export const LOST_CARD_STATUS_OPTIONS: LostCardStatus[] = [
+  'Klucz wydany',
+  'Brak karty — do opłaty (100 zł)',
+  'Nowa karta wydana (100 zł opłacono)',
+  'Znaleziona i zwrócona'
+];
+
+export function normalizeLostCardStatus(status: string): LostCardStatus {
+  if (status === 'Karta tymczasowa wydana' || status === 'Klucz wydany') {
+    return 'Klucz wydany';
+  }
+  if (status === 'Brak karty — do opłaty (100 zł)') {
+    return 'Brak karty — do opłaty (100 zł)';
+  }
+  if (status.includes('Wymieniona') || status === 'Nowa karta wydana (100 zł opłacono)') {
+    return 'Nowa karta wydana (100 zł opłacono)';
+  }
+  if (status === 'Znaleziona i zwrócona') {
+    return 'Znaleziona i zwrócona';
+  }
+  return 'Klucz wydany';
+}
+
+export function isLostCardStillMissing(status: string): boolean {
+  const normalized = normalizeLostCardStatus(status);
+  return (
+    normalized === 'Klucz wydany' ||
+    normalized === 'Brak karty — do opłaty (100 zł)'
+  );
+}
+
+export function rolloverLostCardsForNewMonth<T extends { status: string; date?: string }>(
+  cards: T[],
+  nextMonthKey: string
+): T[] {
+  return cards.filter(card => {
+    const cardMonth = card.date ? card.date.slice(0, 7) : '';
+    if (cardMonth === nextMonthKey) return true;
+    return isLostCardStillMissing(card.status);
+  });
+}
