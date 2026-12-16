@@ -1,0 +1,6 @@
+{
+  "name": "DS Meteor Reception Hub — UAM Poznań",
+  "description": "Enterprise operations hub and Excel-grade reception register for DS Meteor student dormitory (UAM Poznań), featuring interactive courtyard building map, resident roster, guest logs, room maintenance, lost key cards, special keys, secure system passwords, and staff handover logbook.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

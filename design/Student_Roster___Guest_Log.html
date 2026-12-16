@@ -1,0 +1,779 @@
+<!DOCTYPE html><html lang="pl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista Mieszkańców i Rejestr Gości — Recepcja DS Meteor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6558c619d960146f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#143D28',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271402',
+        'warning-container': '#422B08',
+        'on-warning-container': '#FDE68A',
+        'light-primary': '#005232',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B6B46',
+        'light-on-primary-container': '#9BE9BA',
+        'light-secondary': '#4D5C93',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2D61',
+        'light-tertiary': '#763036',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDADA',
+        'light-on-tertiary-container': '#591A21',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F8F9FB',
+        'light-surface-dim': '#D9DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#EDEEF0',
+        'light-surface-container-high': '#E7E8EA',
+        'light-surface-container-highest': '#E1E2E4',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#DBE5DB',
+        'light-on-surface-variant': '#3F4942',
+        'light-outline': '#6F7A71',
+        'light-outline-variant': '#BFC9C0',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#F0F1F3',
+        'light-inverse-primary': '#8AD7A9',
+        'dark-primary': '#66C0F4',
+        'dark-on-primary': '#0B1926',
+        'dark-primary-container': '#1B4965',
+        'dark-on-primary-container': '#CBE8FA',
+        'dark-secondary': '#7986F7',
+        'dark-on-secondary': '#0E1338',
+        'dark-secondary-container': '#323B76',
+        'dark-on-secondary-container': '#E0E4FF',
+        'dark-tertiary': '#A78BFA',
+        'dark-on-tertiary': '#1E103C',
+        'dark-tertiary-container': '#3B2866',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#F87171',
+        'dark-on-error': '#3F0A0A',
+        'dark-error-container': '#691B1B',
+        'dark-on-error-container': '#FECACA',
+        'dark-background': '#171A21',
+        'dark-on-background': '#E6EDF3',
+        'dark-surface': '#1E2128',
+        'dark-surface-dim': '#14171D',
+        'dark-surface-bright': '#343946',
+        'dark-surface-container-lowest': '#171A21',
+        'dark-surface-container-low': '#232730',
+        'dark-surface-container': '#2B2F3A',
+        'dark-surface-container-high': '#343946',
+        'dark-surface-container-highest': '#3E4454',
+        'dark-on-surface': '#E6EDF3',
+        'dark-surface-variant': '#2B2F3A',
+        'dark-on-surface-variant': '#9BA6B8',
+        'dark-outline': '#6B7588',
+        'dark-outline-variant': '#343A48',
+        'dark-inverse-surface': '#E6EDF3',
+        'dark-inverse-on-surface': '#171A21',
+        'dark-inverse-primary': '#1B4965',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Top Word/Excel Ribbon & Formula Bar (Shell Parity) -->
+  <header class="bg-dark-surface-container-lowest border-b border-dark-outline-variant sticky top-0 z-30">
+    <div class="flex items-center justify-between px-gutter-lg py-gutter-sm border-b border-dark-outline-variant bg-dark-surface-container-low">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm bg-dark-primary text-dark-on-primary px-gutter-sm py-gutter-xs rounded">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">DS METEOR</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Dziennik Operacyjny Recepcji</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">ul. Uniwersytetu Poznańskiego 9 · Recepcja 24/7</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs bg-dark-surface-container-lowest border border-dark-outline-variant rounded px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">badge</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Zmiana: Anna K.</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">07:00–19:00</span>
+        </div>
+
+        <button id="btn-new-entry" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-primary text-dark-on-primary hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Nowy wpis</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Status Ribbon -->
+    <div class="flex items-center justify-end gap-gutter-md px-gutter-lg py-gutter-xs bg-dark-surface-container-lowest">
+      <div class="flex items-center gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container tabular-nums">142 Mieszkańców</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-secondary-container text-dark-on-secondary-container tabular-nums">2 Gości w budynku</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Desktop Shell -->
+  <div class="flex-1 flex min-h-0">
+
+    <!-- Left Discord-Style Channel Rail (Shell Parity) -->
+    <aside class="w-60 shrink-0 bg-dark-surface-container-low border-r border-dark-outline-variant flex flex-col justify-between p-gutter-sm">
+      <nav aria-label="Kanały recepcji" class="flex flex-col gap-gutter-md">
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Operacje i Mapa</p>
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="BuildingMap.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">map</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">mapa-budynku</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm bg-dark-surface-container-lowest text-dark-on-surface">5P</span>
+            </a>
+
+            <div aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">group</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">mieszkańcy</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">142</span>
+            </div>
+
+            <button type="button" data-sheet-jump="guests" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">rejestr-gości</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">6</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Obiekt i Klucze</p>
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="RoomFaultsMaintenance.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">build</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">usterki-pokoi</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm bg-dark-error-container text-dark-on-error-container tabular-nums">5</span>
+            </a>
+            <a href="PitchScheduleLostCards.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">sports_soccer</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">grafik-boiska</span>
+              </span>
+            </a>
+            <a href="LostKeyCards.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">credit_card_off</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">zgubione-karty</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">3</span>
+            </a>
+            <a href="KeysAndBuildingMap.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">vpn_key</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">klucze-radio-sala</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Recepcja</p>
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="StaffHandoverPasswords.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">hasła-systemowe</span>
+              </span>
+            </a>
+            <a href="StaffHandoverPasswords.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">dziennik-zmiany</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm bg-dark-secondary text-dark-on-secondary">NOWE</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="mt-gutter-lg p-gutter-sm bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant mb-gutter-xs">Tel. Recepcja</p>
+        <p data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">61 829 59 99</p>
+        <p data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">61 829 59 98</p>
+      </div>
+    </aside>
+
+    <!-- Main Excel Workbook Area: Student Roster & Unified Guest/Gym Log -->
+    <main class="flex-1 p-gutter-lg overflow-y-auto bg-dark-surface flex flex-col gap-gutter-lg">
+
+      <!-- Workbook Header + Building Filter -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Lista Mieszkańców i Rejestr Aktywności</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Kliknij dowolnego studenta, aby dodać gościa, wydać kartę na siłownię lub odnotować jej zwrot.</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs bg-dark-surface-container-low p-gutter-xs rounded-md border border-dark-outline-variant">
+            <button type="button" data-wing="ALL" class="wing-btn px-gutter-sm py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary font-label text-label-sm">Wszystkie skrzydła</button>
+            <button type="button" data-wing="N" class="wing-btn px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Skrzydło N</button>
+            <button type="button" data-wing="E" class="wing-btn px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Skrzydło E</button>
+            <button type="button" data-wing="W" class="wing-btn px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Skrzydło W</button>
+            <button type="button" data-wing="S" class="wing-btn px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Skrzydło S</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Student Quick-Action Bar -->
+      <div id="student-action-bar" class="flex flex-wrap items-center justify-between gap-gutter-md bg-dark-surface-container-lowest border border-dark-secondary rounded-md p-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="px-gutter-sm py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container font-mono text-mono-md tabular-nums" id="sel-student-room">N.2.06</span>
+          <div>
+            <p id="sel-student-name" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Kacper Nowak</p>
+            <p id="sel-student-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Narodowość: Polska · Zameldowany</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="btn-sel-add-guest" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+            <span>Dodaj gościa</span>
+          </button>
+          <button id="btn-sel-give-gym" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">fitness_center</span>
+            <span>Wydaj kartę na siłownię (Zostaw kartę)</span>
+          </button>
+          <button id="btn-sel-return-gym" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-low hover:bg-dark-surface-container font-label text-label-lg text-dark-on-surface">
+            <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">assignment_return</span>
+            <span>Zwrot karty na siłownię (Oddaj kartę)</span>
+          </button>
+          <button id="btn-sel-change-room" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-low hover:bg-dark-surface-container font-label text-label-lg text-dark-on-surface">
+            <span class="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">swap_horiz</span>
+            <span>Zmiana pokoju</span>
+          </button>
+          <button id="btn-sel-checkout" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-error-container text-dark-on-error-container hover:bg-dark-error hover:text-dark-on-error font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+            <span>Wymeldowanie (Opuszczenie DS)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sheet 1: Current Student Roster (Click row to select student) -->
+      <section aria-labelledby="heading-roster" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">table_chart</span>
+            <h3 id="heading-roster" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Arkusz 1 · Aktualna Lista Mieszkańców (Kliknij studenta, aby dodać gościa / kartę na siłownię)</h3>
+          </div>
+          <span id="roster-count-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-low border border-dark-outline-variant tabular-nums">12 wierszy</span>
+        </div>
+
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="bg-dark-surface-container border-b border-dark-outline-variant text-center">
+                <th class="w-10 px-gutter-xs py-gutter-xs border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">#</th>
+                <th class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">A · Pokój</th>
+                <th class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">B · Student</th>
+                <th class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">C · Narodowość</th>
+                <th class="px-gutter-md py-gutter-xs font-mono text-label-sm text-dark-on-surface-variant">D · Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-roster" class="divide-y divide-dark-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- One Tab Log: Switch between Unified Resident Log (Guests + Gym Cards) and Overnight Guest Sheet -->
+      <section aria-labelledby="heading-logs" class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs bg-dark-surface-container-low p-gutter-xs rounded-md border border-dark-outline-variant">
+            <button type="button" data-logtab="activity" class="log-tab-btn px-gutter-md py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary font-label text-label-sm">Zunifikowany Rejestr (Goście i Karty Siłowni)</button>
+            <button type="button" data-logtab="guests" class="log-tab-btn px-gutter-md py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Rejestr Gości Nocnych (40 zł / 100 zł)</button>
+          </div>
+          <button id="btn-log-guest-inline" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:bg-dark-surface-container-low font-label text-label-lg text-dark-on-surface">
+            <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">add</span>
+            <span>Zapisz przyjście gościa</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Unified Resident Activity Log -->
+        <div id="panel-activity-log" class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="bg-dark-surface-container border-b border-dark-outline-variant text-center">
+                <th class="w-10 px-gutter-xs py-gutter-xs border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">#</th>
+                <th class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">Data i godzina</th>
+                <th class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">Student</th>
+                <th class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">Pokój</th>
+                <th class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">Zdarzenie</th>
+                <th class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">Szczegóły</th>
+                <th class="px-gutter-md py-gutter-xs font-mono text-label-sm text-dark-on-surface-variant">Recepcja</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-activity-log" class="divide-y divide-dark-outline-variant"></tbody>
+          </table>
+        </div>
+
+        <!-- Tab 2: Overnight Guest Register -->
+        <div id="panel-guests-sheet" hidden data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-dark-outline-variant text-center">
+                <th class="w-8 px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary text-dark-on-secondary font-mono text-label-sm">#</th>
+                <th class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary text-dark-on-secondary font-label text-label-sm">Nazwisko</th>
+                <th class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary text-dark-on-secondary font-label text-label-sm">Imię</th>
+                <th class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary text-dark-on-secondary font-label text-label-sm">Narodowość</th>
+                <th class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary text-dark-on-secondary font-label text-label-sm">Rodzaj pokoju</th>
+                <th class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary text-dark-on-secondary font-label text-label-sm">Nr. Pokoju</th>
+                <th class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">I nocleg gościa: 40 zł / data</th>
+                <th class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">II nocleg gościa: 40 zł / data</th>
+                <th class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">III nocleg gościa: 40 zł / data</th>
+                <th class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">IV nocleg gościa: 40 zł / data</th>
+                <th class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">V nocleg gościa: 40 zł / data</th>
+                <th class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">VI nocleg gościa: 40 zł / data</th>
+                <th class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">VII nocleg gościa: 40 zł / data</th>
+                <th class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-tertiary-container text-dark-on-tertiary-container font-label text-label-sm">Kolejne noclegi: 100 zł / 70 zł / data</th>
+                <th class="px-gutter-xs py-gutter-xs bg-dark-tertiary-container text-dark-on-tertiary-container font-label text-label-sm">Kolejne noclegi: 100 zł / 70 zł / data</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-guest-sheet" class="divide-y divide-dark-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Quick Guest Entry Modal -->
+  <div id="entry-modal" hidden class="fixed inset-0 z-50 bg-dark-inverse-surface/40 flex items-center justify-center p-gutter-lg">
+    <div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-lg shadow-lg w-full max-w-md p-gutter-lg">
+      <div class="flex items-center justify-between pb-gutter-sm mb-gutter-md border-b border-dark-outline-variant">
+        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Zapisz przyjście gościa</h3>
+        <button id="btn-close-entry" type="button" aria-label="Zamknij okno" class="p-gutter-xs rounded hover:bg-dark-surface-container-low text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="block">
+            <span class="font-label text-label-lg text-dark-on-surface">Nazwisko (Student)</span>
+            <input id="inp-host-surname" type="text" placeholder="np. Dąbrowska" class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container-low font-body text-body-md">
+          </label>
+          <label class="block">
+            <span class="font-label text-label-lg text-dark-on-surface">Imię (Student)</span>
+            <input id="inp-host-name" type="text" placeholder="np. Aleksandra" class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container-low font-body text-body-md">
+          </label>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <label class="block">
+            <span class="font-label text-label-lg text-dark-on-surface">Narodowość</span>
+            <input id="inp-nationality" type="text" value="PL" class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container-low font-body text-body-md">
+          </label>
+          <label class="block">
+            <span class="font-label text-label-lg text-dark-on-surface">Rodzaj pokoju</span>
+            <select id="inp-room-type" class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container-low font-body text-body-md">
+              <option value="1-os">1-os</option>
+              <option value="2-os">2-os</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="font-label text-label-lg text-dark-on-surface">Nr. Pokoju</span>
+            <input id="inp-room" type="text" placeholder="W.2.12" class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container-low font-mono text-mono-md">
+          </label>
+        </div>
+        <label class="block">
+          <span class="font-label text-label-lg text-dark-on-surface">I nocleg data (40 zł)</span>
+          <input id="inp-night-date" type="text" value="15.12" class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container-low font-mono text-mono-md">
+        </label>
+        <div class="flex justify-end gap-gutter-sm mt-gutter-md">
+          <button id="btn-cancel-entry" type="button" class="px-gutter-md py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest font-label text-label-lg text-dark-on-surface">Anuluj</button>
+          <button id="btn-save-entry" type="button" class="px-gutter-md py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">Dodaj do arkusza</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rosterRows = [
+      { room: 'N.2.06', wing: 'N', name: 'Kacper Nowak', ethnicity: 'Polska', card: 'N.2.06_1', gymCard: 'W pudełku', status: 'Zameldowany' },
+      { room: 'N.2.06', wing: 'N', name: 'Mateusz Zieliński', ethnicity: 'Polska', card: 'N.2.06_2', gymCard: 'W pudełku', status: 'Zameldowany' },
+      { room: 'N.2.07', wing: 'N', name: 'Zofia Wiśniewska', ethnicity: 'Polska', card: 'N.2.07_1', gymCard: 'W pudełku', status: 'Zameldowany' },
+      { room: 'N.2.09', wing: 'N', name: 'Jan Kowalczyk', ethnicity: 'Polska', card: 'N.2.09_1', gymCard: 'W pudełku', status: 'Zameldowany' },
+      { room: 'E.2.07', wing: 'E', name: 'Tomasz Wójcik', ethnicity: 'Polska', card: 'E.2.07_1', gymCard: 'W pudełku', status: 'Zameldowany' },
+      { room: 'E.2.08', wing: 'E', name: 'Elena García', ethnicity: 'Hiszpania', card: 'E.2.08_1', gymCard: 'W pudełku', status: 'Nowe zameldowanie' },
+      { room: 'E.2.12', wing: 'E', name: 'Julia Kamińska', ethnicity: 'Polska', card: 'E.2.12_1', gymCard: 'Wydana karta siłowni', status: 'Zameldowany' },
+      { room: 'W.2.11', wing: 'W', name: 'Piotr Lewandowski', ethnicity: 'Polska', card: 'W.2.11_1', gymCard: 'W pudełku', status: 'Zameldowany' },
+      { room: 'W.2.12', wing: 'W', name: 'Aleksandra Dąbrowska', ethnicity: 'Polska', card: 'W.2.12_1', gymCard: 'W pudełku', status: 'Zameldowany' },
+      { room: 'S.2.14', wing: 'S', name: 'Michał Szymański', ethnicity: 'Polska', card: 'S.2.14_1', gymCard: 'W pudełku', status: 'Zameldowany' },
+      { room: 'S.2.17', wing: 'S', name: 'Natalia Kozłowska', ethnicity: 'Ukraina', card: 'S.2.17_1', gymCard: 'W pudełku', status: 'Zameldowany' },
+      { room: 'E.3.10', wing: 'E', name: 'Mikołaj Kaczmarek', ethnicity: 'Polska', card: 'E.3.10_1', gymCard: 'W pudełku', status: 'Zameldowany' }
+    ];
+
+    const activityLogRows = [
+      { dt: '2026-12-15 18:20', student: 'Aleksandra Dąbrowska', room: 'W.2.12', event: 'Dodano gościa', detail: 'Gość nocny zapisany (40 zł · 15.12)', staff: 'Anna K.' },
+      { dt: '2026-12-15 17:30', student: 'Julia Kamińska', room: 'E.2.12', event: 'Wydano kartę siłowni', detail: 'Zostawiła kartę mieszkańca E.2.12_1 na recepcji; wydano kartę siłowni #G-02', staff: 'Anna K.' },
+      { dt: '2026-12-15 16:45', student: 'Kacper Nowak', room: 'N.2.06', event: 'Zwrócono kartę siłowni', detail: 'Zwrócił kartę siłowni #G-01; oddano kartę mieszkańca N.2.06_1', staff: 'Anna K.' },
+      { dt: '2026-12-15 15:10', student: 'Kacper Nowak', room: 'N.2.06', event: 'Wydano kartę siłowni', detail: 'Zostawił kartę mieszkańca N.2.06_1 na recepcji; wydano kartę siłowni #G-01', staff: 'M. Kowalska' }
+    ];
+
+    const guestRows = [
+      { surname: 'Dąbrowska', firstName: 'Aleksandra', nat: 'PL', roomType: '1-os', room: 'W.2.12', wing: 'W', nights: ['12.12', '13.12', '15.12', '', '', '', '', '', ''] },
+      { surname: 'Nowak', firstName: 'Kacper', nat: 'PL', roomType: '2-os', room: 'N.2.06', wing: 'N', nights: ['04.12', '15.12', '', '', '', '', '', '', ''] },
+      { surname: 'Szymański', firstName: 'Michał', nat: 'PL', roomType: '1-os', room: 'S.2.14', wing: 'S', nights: ['01.12', '02.12', '03.12', '07.12', '08.12', '13.12', '14.12', '15.12', ''] },
+      { surname: 'García', firstName: 'Elena', nat: 'ES', roomType: '1-os', room: 'E.2.08', wing: 'E', nights: ['14.12', '', '', '', '', '', '', '', ''] },
+      { surname: 'Kamińska', firstName: 'Julia', nat: 'PL', roomType: '1-os', room: 'E.2.12', wing: 'E', nights: ['10.12', '11.12', '13.12', '', '', '', '', '', ''] }
+    ];
+
+    let activeWing = 'ALL';
+    let selectedStudentIdx = 0;
+
+    function nowStamp() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `2026-12-15 ${hh}:${mm}`;
+    }
+
+    function updateSelectedBar() {
+      const s = rosterRows[selectedStudentIdx];
+      document.getElementById('sel-student-room').textContent = s.room;
+      document.getElementById('sel-student-name').textContent = s.name;
+      document.getElementById('sel-student-meta').textContent = `Narodowość: ${s.ethnicity} · ${s.status}`;
+    }
+
+    window.selectStudent = function(idx) {
+      selectedStudentIdx = idx;
+      updateSelectedBar();
+      renderSheets();
+    };
+
+    function selectCell(sheet, rowIdx, col, val) {
+    }
+    window.selectCell = selectCell;
+
+    function renderSheets() {
+      const q = '';
+      const filterRow = (r) => (activeWing === 'ALL' || r.wing === activeWing) && (!q || Object.values(r).some(v => String(v).toLowerCase().includes(q)));
+
+      const filteredRoster = rosterRows.filter(filterRow);
+      document.getElementById('roster-count-badge').textContent = `${filteredRoster.length} wierszy`;
+
+      document.getElementById('tbody-roster').innerHTML = filteredRoster.map((r, i) => {
+        const realIdx = rosterRows.indexOf(r);
+        const isSel = realIdx === selectedStudentIdx;
+        const rowBg = isSel ? 'bg-dark-secondary-container/40' : 'hover:bg-dark-surface-container-low';
+        const badge = r.status === 'Wymeldowany'
+          ? 'bg-dark-error-container text-dark-on-error-container'
+          : (r.status === 'Nowe zameldowanie' ? 'bg-dark-secondary-container text-dark-on-secondary-container' : 'bg-success-container text-on-success-container');
+        const idx = i + 1;
+        return `
+          <tr onclick="selectStudent(${realIdx})" class="${rowBg} cursor-pointer transition-colors duration-state-change">
+            <td class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-surface-container-low text-center font-mono text-label-sm text-dark-on-surface-variant tabular-nums">${idx}</td>
+            <td class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-mono text-mono-md text-dark-primary tabular-nums">${r.room}</td>
+            <td class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-body text-body-md text-dark-on-surface">${r.name}</td>
+            <td class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-body text-body-sm text-dark-on-surface-variant">${r.ethnicity}</td>
+            <td class="px-gutter-md py-gutter-xs"><span class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm ${badge}">${r.status}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      const filteredActivity = activityLogRows.filter(a => !q || Object.values(a).some(v => String(v).toLowerCase().includes(q)));
+      document.getElementById('tbody-activity-log').innerHTML = filteredActivity.map((a, i) => {
+        const badge = a.event === 'Dodano gościa'
+          ? 'bg-dark-secondary-container text-dark-on-secondary-container'
+          : (a.event === 'Wydano kartę siłowni' ? 'bg-warning-container text-on-warning-container' : 'bg-success-container text-on-success-container');
+        return `
+          <tr class="hover:bg-dark-surface-container-low">
+            <td class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-surface-container-low text-center font-mono text-label-sm text-dark-on-surface-variant tabular-nums">${i + 1}</td>
+            <td class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-mono text-mono-md tabular-nums">${a.dt}</td>
+            <td class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-body text-body-md text-dark-on-surface">${a.student}</td>
+            <td class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-mono text-mono-md text-dark-primary tabular-nums">${a.room}</td>
+            <td class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant"><span class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm ${badge}">${a.event}</span></td>
+            <td class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-body text-body-sm text-dark-on-surface-variant">${a.detail}</td>
+            <td class="px-gutter-md py-gutter-xs font-body text-body-sm text-dark-on-surface-variant">${a.staff}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const filteredGuests = guestRows.filter(filterRow);
+      document.getElementById('tbody-guest-sheet').innerHTML = filteredGuests.map((g, i) => {
+        const idx = i + 1;
+        const nightCells = g.nights.map((n, ni) => {
+          const isExtra = ni >= 7;
+          const cellBg = n ? (isExtra ? 'bg-dark-tertiary-container text-dark-on-tertiary-container font-semibold' : 'bg-success-container text-on-success-container') : '';
+          return `<td onclick="selectCell('GUESTS', ${idx}, 'N${ni + 1}', '${n || 'Puste'}')" class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant text-center font-mono text-label-sm tabular-nums cursor-pointer ${cellBg}">${n}</td>`;
+        }).join('');
+        return `
+          <tr class="hover:bg-dark-surface-container-low transition-colors duration-state-change">
+            <td class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-surface-container-low text-center font-mono text-label-sm text-dark-on-surface-variant tabular-nums">${idx}</td>
+            <td onclick="selectCell('GUESTS', ${idx}, 'A', '${g.surname}')" class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant font-body text-body-sm text-dark-on-surface cursor-pointer">${g.surname}</td>
+            <td onclick="selectCell('GUESTS', ${idx}, 'B', '${g.firstName}')" class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant font-body text-body-sm text-dark-on-surface cursor-pointer">${g.firstName}</td>
+            <td onclick="selectCell('GUESTS', ${idx}, 'C', '${g.nat}')" class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant text-center font-label text-label-sm text-dark-on-surface-variant cursor-pointer">${g.nat}</td>
+            <td onclick="selectCell('GUESTS', ${idx}, 'D', '${g.roomType}')" class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant text-center font-mono text-label-sm text-dark-on-surface-variant cursor-pointer">${g.roomType}</td>
+            <td onclick="selectCell('GUESTS', ${idx}, 'E', '${g.room}')" class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant text-center font-mono text-mono-md text-dark-primary tabular-nums cursor-pointer">${g.room}</td>
+            ${nightCells}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.wing-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeWing = btn.dataset.wing;
+        document.querySelectorAll('.wing-btn').forEach(b => {
+          b.className = 'wing-btn px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm';
+        });
+        btn.className = 'wing-btn px-gutter-sm py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary font-label text-label-sm';
+        renderSheets();
+      });
+    });
+
+    document.querySelectorAll('.log-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.logtab;
+        document.querySelectorAll('.log-tab-btn').forEach(b => {
+          b.className = 'log-tab-btn px-gutter-md py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm';
+        });
+        btn.className = 'log-tab-btn px-gutter-md py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary font-label text-label-sm';
+        if (target === 'activity') {
+          document.getElementById('panel-activity-log').removeAttribute('hidden');
+          document.getElementById('panel-guests-sheet').setAttribute('hidden', '');
+        } else {
+          document.getElementById('panel-guests-sheet').removeAttribute('hidden');
+          document.getElementById('panel-activity-log').setAttribute('hidden', '');
+        }
+      });
+    });
+
+    const entryModal = document.getElementById('entry-modal');
+    const openModalForSelected = () => {
+      const s = rosterRows[selectedStudentIdx];
+      const parts = s.name.split(' ');
+      document.getElementById('inp-host-name').value = parts[0] || '';
+      document.getElementById('inp-host-surname').value = parts.slice(1).join(' ') || '';
+      document.getElementById('inp-room').value = s.room;
+      entryModal.removeAttribute('hidden');
+    };
+    const openModal = () => entryModal.removeAttribute('hidden');
+    const closeModal = () => entryModal.setAttribute('hidden', '');
+    document.getElementById('btn-new-entry').addEventListener('click', openModal);
+    document.getElementById('btn-log-guest-inline').addEventListener('click', openModalForSelected);
+    document.getElementById('btn-sel-add-guest').addEventListener('click', openModalForSelected);
+    document.getElementById('btn-close-entry').addEventListener('click', closeModal);
+    document.getElementById('btn-cancel-entry').addEventListener('click', closeModal);
+
+    document.getElementById('btn-sel-give-gym').addEventListener('click', () => {
+      const s = rosterRows[selectedStudentIdx];
+      s.gymCard = 'Wydana karta siłowni';
+      activityLogRows.unshift({
+        dt: nowStamp(),
+        student: s.name,
+        room: s.room,
+        event: 'Wydano kartę siłowni',
+        detail: `Zostawił(a) kartę mieszkańca ${s.card} na recepcji; wydano kartę siłowni`,
+        staff: 'Anna K.'
+      });
+      updateSelectedBar();
+      renderSheets();
+    });
+
+    document.getElementById('btn-sel-return-gym').addEventListener('click', () => {
+      const s = rosterRows[selectedStudentIdx];
+      s.gymCard = 'W pudełku';
+      activityLogRows.unshift({
+        dt: nowStamp(),
+        student: s.name,
+        room: s.room,
+        event: 'Zwrócono kartę siłowni',
+        detail: `Zwrócił(a) kartę siłowni; oddano kartę mieszkańca ${s.card}`,
+        staff: 'Anna K.'
+      });
+      updateSelectedBar();
+      renderSheets();
+    });
+
+    document.getElementById('btn-save-entry').addEventListener('click', () => {
+      const surname = document.getElementById('inp-host-surname').value.trim();
+      const firstName = document.getElementById('inp-host-name').value.trim();
+      const nat = document.getElementById('inp-nationality').value.trim() || 'PL';
+      const roomType = document.getElementById('inp-room-type').value;
+      const room = document.getElementById('inp-room').value.trim() || 'N.2.06';
+      const nightDate = document.getElementById('inp-night-date').value.trim() || '15.12';
+      if (!surname) return;
+      guestRows.unshift({
+        surname,
+        firstName: firstName || 'Student',
+        nat,
+        roomType,
+        room,
+        wing: room.charAt(0).toUpperCase(),
+        nights: [nightDate, '', '', '', '', '', '', '', '']
+      });
+      activityLogRows.unshift({
+        dt: nowStamp(),
+        student: `${firstName || 'Student'} ${surname}`,
+        room,
+        event: 'Dodano gościa',
+        detail: `Gość nocny zapisany (40 zł · ${nightDate})`,
+        staff: 'Anna K.'
+      });
+      document.getElementById('inp-host-surname').value = '';
+      document.getElementById('inp-host-name').value = '';
+      closeModal();
+      renderSheets();
+    });
+
+    function pushAutoLogbook(desc, remarks) {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      const entry = {
+        date: '15.12.2026',
+        time: `${hh}:${mm}`,
+        desc,
+        author: 'System (Auto)',
+        remarks,
+        auto: true
+      };
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_meteor_auto_logbook') || '[]');
+        existing.unshift(entry);
+        localStorage.setItem('ds_meteor_auto_logbook', JSON.stringify(existing.slice(0, 20)));
+      } catch (e) {}
+    }
+
+    document.getElementById('btn-sel-change-room').addEventListener('click', () => {
+      const s = rosterRows[selectedStudentIdx];
+      const oldRoom = s.room;
+      const newRoom = window.prompt(`Przenieś ${s.name} z pokoju ${oldRoom} do nowego pokoju:`, 'E.3.04');
+      if (!newRoom || !newRoom.trim() || newRoom.trim() === oldRoom) return;
+      const target = newRoom.trim().toUpperCase();
+      s.room = target;
+      s.wing = target.charAt(0);
+      activityLogRows.unshift({
+        dt: nowStamp(),
+        student: s.name,
+        room: target,
+        event: 'Zmiana pokoju',
+        detail: `Przeniesiono z ${oldRoom} do ${target} (Zapisano w Dzienniku Zmiany)`,
+        staff: 'System (Auto)'
+      });
+      pushAutoLogbook(`[AUTO] Zmiana pokoju: ${s.name} przeniesiony z ${oldRoom} do ${target}`, 'Auto: Zmiana pokoju');
+      updateSelectedBar();
+      renderSheets();
+    });
+
+    document.getElementById('btn-sel-checkout').addEventListener('click', () => {
+      const s = rosterRows[selectedStudentIdx];
+      s.status = 'Wymeldowany';
+      activityLogRows.unshift({
+        dt: nowStamp(),
+        student: s.name,
+        room: s.room,
+        event: 'Opuścił DS Meteor',
+        detail: `Stałe wymeldowanie z pokoju ${s.room} (Zapisano w Dzienniku Zmiany)`,
+        staff: 'System (Auto)'
+      });
+      pushAutoLogbook(`[AUTO] Wymeldowanie stałe: ${s.name} (${s.room}) opuścił DS Meteor na stałe`, 'Auto: Wymeldowanie');
+      updateSelectedBar();
+      renderSheets();
+    });
+
+    updateSelectedBar();
+    renderSheets();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,1619 @@
+<!DOCTYPE html><html lang="pl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Recepcji DS Meteor — UAM Poznań</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6558c619d960146f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#143D28',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271402',
+        'warning-container': '#422B08',
+        'on-warning-container': '#FDE68A',
+        'light-primary': '#005232',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B6B46',
+        'light-on-primary-container': '#9BE9BA',
+        'light-secondary': '#4D5C93',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2D61',
+        'light-tertiary': '#763036',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDADA',
+        'light-on-tertiary-container': '#591A21',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F8F9FB',
+        'light-surface-dim': '#D9DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#EDEEF0',
+        'light-surface-container-high': '#E7E8EA',
+        'light-surface-container-highest': '#E1E2E4',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#DBE5DB',
+        'light-on-surface-variant': '#3F4942',
+        'light-outline': '#6F7A71',
+        'light-outline-variant': '#BFC9C0',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#F0F1F3',
+        'light-inverse-primary': '#8AD7A9',
+        'dark-primary': '#66C0F4',
+        'dark-on-primary': '#0B1926',
+        'dark-primary-container': '#1B4965',
+        'dark-on-primary-container': '#CBE8FA',
+        'dark-secondary': '#7986F7',
+        'dark-on-secondary': '#0E1338',
+        'dark-secondary-container': '#323B76',
+        'dark-on-secondary-container': '#E0E4FF',
+        'dark-tertiary': '#A78BFA',
+        'dark-on-tertiary': '#1E103C',
+        'dark-tertiary-container': '#3B2866',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#F87171',
+        'dark-on-error': '#3F0A0A',
+        'dark-error-container': '#691B1B',
+        'dark-on-error-container': '#FECACA',
+        'dark-background': '#171A21',
+        'dark-on-background': '#E6EDF3',
+        'dark-surface': '#1E2128',
+        'dark-surface-dim': '#14171D',
+        'dark-surface-bright': '#343946',
+        'dark-surface-container-lowest': '#171A21',
+        'dark-surface-container-low': '#232730',
+        'dark-surface-container': '#2B2F3A',
+        'dark-surface-container-high': '#343946',
+        'dark-surface-container-highest': '#3E4454',
+        'dark-on-surface': '#E6EDF3',
+        'dark-surface-variant': '#2B2F3A',
+        'dark-on-surface-variant': '#9BA6B8',
+        'dark-outline': '#6B7588',
+        'dark-outline-variant': '#343A48',
+        'dark-inverse-surface': '#E6EDF3',
+        'dark-inverse-on-surface': '#171A21',
+        'dark-inverse-primary': '#1B4965',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Top Word/Excel Ribbon & Formula Bar -->
+  <header class="bg-dark-surface-container-lowest border-b border-dark-outline-variant sticky top-0 z-30">
+    <!-- Title & Global Actions Row -->
+    <div class="flex items-center justify-between px-gutter-lg py-gutter-sm border-b border-dark-outline-variant bg-dark-surface-container-low">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm bg-dark-primary text-dark-on-primary px-gutter-sm py-gutter-xs rounded">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">DS METEOR</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Dziennik Operacyjny Recepcji</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">ul. Uniwersytetu Poznańskiego 9 · Recepcja 24/7</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs bg-dark-surface-container-lowest border border-dark-outline-variant rounded px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">badge</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Zmiana: Anna K.</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">07:00–19:00</span>
+        </div>
+
+        <button id="btn-quick-add" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-primary text-dark-on-primary hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Nowy wpis</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Status Ribbon -->
+    <div class="flex items-center justify-end gap-gutter-md px-gutter-lg py-gutter-xs bg-dark-surface-container-lowest">
+      <div class="flex items-center gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container tabular-nums">142 Mieszkańców</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container tabular-nums">5 Otwartych usterek</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Desktop Shell: Left Discord Channel Rail + Right Workspace -->
+  <div class="flex-1 flex min-h-0">
+
+    <!-- Left Discord-Style Channel Rail -->
+    <aside class="w-60 shrink-0 bg-dark-surface-container-low border-r border-dark-outline-variant flex flex-col justify-between p-gutter-sm">
+      <nav aria-label="Kanały recepcji" class="flex flex-col gap-gutter-md">
+
+        <!-- Group 1 -->
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Operacje i Mapa</p>
+          <div role="tablist" aria-orientation="vertical" class="flex flex-col gap-gutter-xs">
+            <button role="tab" data-tab="map" aria-selected="true" class="nav-channel flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container text-left transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">map</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">mapa-budynku</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm bg-dark-surface-container-lowest text-dark-on-surface">5P</span>
+            </button>
+
+            <button role="tab" data-tab="residents" aria-selected="false" class="nav-channel flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">group</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">mieszkańcy</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">142</span>
+            </button>
+
+            <button role="tab" data-tab="guests" aria-selected="false" class="nav-channel flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">rejestr-gości</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">6</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Group 2 -->
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Obiekt i Klucze</p>
+          <div class="flex flex-col gap-gutter-xs">
+            <button role="tab" data-tab="faults" aria-selected="false" class="nav-channel flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">build</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">usterki-pokoi</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm bg-dark-error-container text-dark-on-error-container tabular-nums">5</span>
+            </button>
+
+            <button role="tab" data-tab="pitch" aria-selected="false" class="nav-channel flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">sports_soccer</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">grafik-boiska</span>
+              </span>
+            </button>
+
+            <button role="tab" data-tab="lost-cards" aria-selected="false" class="nav-channel flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">credit_card_off</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">zgubione-karty</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">3</span>
+            </button>
+
+            <button role="tab" data-tab="special-keys" aria-selected="false" class="nav-channel flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">vpn_key</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">klucze-radio-sala</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Group 3 -->
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Recepcja</p>
+          <div class="flex flex-col gap-gutter-xs">
+            <button role="tab" data-tab="passwords" aria-selected="false" class="nav-channel flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">hasła-systemowe</span>
+              </span>
+            </button>
+
+            <button role="tab" data-tab="handover" aria-selected="false" class="nav-channel flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">dziennik-zmiany</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm bg-dark-secondary text-dark-on-secondary">NOWE</span>
+            </button>
+          </div>
+        </div>
+
+      </nav>
+
+      <!-- Bottom Reception Phone Card -->
+      <div class="mt-gutter-lg p-gutter-sm bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant mb-gutter-xs">Tel. Recepcja</p>
+        <p data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">61 829 59 99</p>
+        <p data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">61 829 59 98</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 p-gutter-lg overflow-y-auto bg-dark-surface">
+
+      <!-- TAB 1: INTERACTIVE BUILDING MAP -->
+      <section id="panel-map" role="tabpanel" class="tab-panel flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Interaktywna Mapa Budynku — DS Meteor</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Wybierz kondygnację i kliknij dowolny pokój, aby sprawdzić mieszkańców, obłożenie i zgłoszone usterki.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Map Look Toggle (Excel Matrix vs Architectural Plan) -->
+            <div role="group" aria-label="Tryb widoku mapy" class="flex items-center gap-gutter-xs bg-dark-surface-container-low p-gutter-xs rounded-md border border-dark-outline-variant">
+              <button type="button" data-view="matrix" onclick="setMapView(&#39;matrix&#39;)" class="map-view-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">table_chart</span>
+                <span>Macierz</span>
+              </button>
+              <button type="button" data-view="plan" onclick="setMapView(&#39;plan&#39;)" class="map-view-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary font-label text-label-lg">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">architecture</span>
+                <span>Plan piętra</span>
+              </button>
+            </div>
+
+            <!-- Floor Switcher Tabs -->
+            <div role="tablist" aria-label="Wybór piętra" class="flex items-center gap-gutter-xs bg-dark-surface-container-low p-gutter-xs rounded-md border border-dark-outline-variant">
+              <button type="button" data-floor="1" class="floor-btn px-gutter-md py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg">Piętro +1 (Parter)</button>
+              <button type="button" data-floor="2" class="floor-btn px-gutter-md py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary font-label text-label-lg">Piętro +2</button>
+              <button type="button" data-floor="3" class="floor-btn px-gutter-md py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg">Piętro +3</button>
+              <button type="button" data-floor="4" class="floor-btn px-gutter-md py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg">Piętro +4</button>
+              <button type="button" data-floor="5" class="floor-btn px-gutter-md py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg">Piętro +5</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glanceable Reception KPI Strip -->
+        <div class="grid grid-cols-3 gap-gutter-md">
+          <article class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase mb-gutter-xs">Obłożenie</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-dark-primary tabular-nums">142 / 150 łóżek</p>
+          </article>
+          <article class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase mb-gutter-xs">Goście w budynku</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-dark-secondary tabular-nums">2 aktywnych gości</p>
+          </article>
+          <article class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase mb-gutter-xs">Otwarte usterki</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-dark-error tabular-nums">3 nieprzypisane</p>
+          </article>
+        </div>
+
+        <!-- Map Grid + Room Inspector Split -->
+        <div class="grid grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left: Courtyard Floor Plan Canvas -->
+          <div class="col-span-8 bg-dark-surface-container-lowest border border-dark-outline-variant rounded-lg p-gutter-lg">
+            <div class="flex items-center justify-between mb-gutter-md pb-gutter-sm border-b border-dark-outline-variant">
+              <span id="map-floor-title" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Kondygnacja +2 — Plan Dziedzińca</span>
+              <div class="flex items-center gap-gutter-md">
+                <span class="flex items-center gap-gutter-xs text-label-sm text-dark-on-surface-variant">
+                  <span class="w-3 h-3 rounded-xs bg-dark-surface-container-lowest border border-dark-outline-variant inline-block"></span> Zajęty
+                </span>
+                <span class="flex items-center gap-gutter-xs text-label-sm text-dark-on-surface-variant">
+                  <span class="w-3 h-3 rounded-xs bg-success-container border border-dark-primary inline-block"></span> Wolne łóżko
+                </span>
+                <span class="flex items-center gap-gutter-xs text-label-sm text-dark-on-surface-variant">
+                  <span class="w-3 h-3 rounded-xs bg-warning-container border border-warning inline-block"></span> Nauka / Usterka
+                </span>
+                <span class="flex items-center gap-gutter-xs text-label-sm text-dark-on-surface-variant">
+                  <span class="w-3 h-3 rounded-xs bg-dark-secondary-container border border-dark-secondary inline-block"></span> Rezerwacja
+                </span>
+              </div>
+            </div>
+
+            <!-- Interactive Floor Plan Container (populated by JS for +1 or +2..+5) -->
+            <div id="floor-plan-grid" class="w-full"></div>
+          </div>
+
+          <!-- Right: Room Inspector Card -->
+          <article id="room-inspector" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-4 bg-dark-surface-container-lowest border border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm">
+            <header class="pb-gutter-md mb-gutter-md border-b border-dark-outline-variant flex items-start justify-between">
+              <div>
+                <p id="insp-building" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase">Budynek N · Piętro +2</p>
+                <h3 id="insp-room" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface font-mono">N.2.06</h3>
+                <p id="insp-type" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Pokój 2-osobowy (2 łóżka)</p>
+              </div>
+              <span id="insp-status-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container">2/2 zajęte</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Obecni mieszkańcy</h4>
+                <div id="insp-residents" class="flex flex-col gap-gutter-xs"></div>
+              </div>
+
+              <div>
+                <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Usterki i notatki</h4>
+                <div id="insp-notes" class="p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant text-body-sm text-dark-on-surface-variant">
+                  Brak aktywnych usterek w tym pokoju.
+                </div>
+              </div>
+
+              <!-- Boss (Kierownik) Room Capacity Override -->
+              <div class="pt-gutter-md border-t border-dark-outline-variant">
+                <div class="flex items-center justify-between mb-gutter-xs">
+                  <span class="flex items-center gap-gutter-xs font-label text-label-lg text-dark-on-surface">
+                    <span class="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">admin_panel_settings</span>
+                    <span>Konfiguracja pokoju (Kierownik)</span>
+                  </span>
+                  <button id="btn-boss-toggle" type="button" class="px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-low hover:bg-dark-surface-container font-label text-label-sm text-dark-secondary transition-colors duration-state-change">Odblokuj edycję</button>
+                </div>
+                <p id="boss-hint" class="font-body text-body-sm text-dark-on-surface-variant mb-gutter-sm">Tylko podgląd recepcji. Odblokuj dostęp Kierownika, aby zmienić pokój między 1-os. a 2-os.</p>
+                <div class="grid grid-cols-2 gap-gutter-xs">
+                  <button id="btn-cap-1" type="button" disabled onclick="setRoomCapacity(1)" class="px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-low font-label text-label-sm text-dark-on-surface-variant opacity-50 cursor-not-allowed">1-osobowy</button>
+                  <button id="btn-cap-2" type="button" disabled onclick="setRoomCapacity(2)" class="px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-low font-label text-label-sm text-dark-on-surface-variant opacity-50 cursor-not-allowed">2-osobowy</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: RESIDENTS -->
+      <section id="panel-residents" role="tabpanel" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Lista Mieszkańców</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Aktywni studenci mieszkający w DS Meteor w budynkach N, E, W i S.</p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-low border border-dark-outline-variant">Arkusz: Mieszkańcy_2026</span>
+        </div>
+
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-dark-surface-container-low border-b border-dark-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Pokój</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Student</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Narodowość</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg text-dark-on-surface-variant">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-residents" class="divide-y divide-dark-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: GUESTS LOG -->
+      <section id="panel-guests" role="tabpanel" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Rejestr Gości i Noclegów</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Data, godzina, mieszkaniec przyjmujący i status opłaty za nocleg.</p>
+          </div>
+        </div>
+        <div class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-dark-outline-variant text-center">
+                <th class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary text-dark-on-secondary font-label text-label-sm">Nazwisko</th>
+                <th class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary text-dark-on-secondary font-label text-label-sm">Imię</th>
+                <th class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary text-dark-on-secondary font-label text-label-sm">Narodowość</th>
+                <th class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary text-dark-on-secondary font-label text-label-sm">Rodzaj pokoju</th>
+                <th class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary text-dark-on-secondary font-label text-label-sm">Nr. Pokoju</th>
+                <th class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">I nocleg: 40 zł / data</th>
+                <th class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">II nocleg: 40 zł / data</th>
+                <th class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">III nocleg: 40 zł / data</th>
+                <th class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">IV–VII nocleg: 40 zł</th>
+                <th class="px-gutter-xs py-gutter-xs bg-dark-tertiary-container text-dark-on-tertiary-container font-label text-label-sm">Kolejne: 100 / 70 zł</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-guests" class="divide-y divide-dark-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5: ROOM FAULTS -->
+      <section id="panel-faults" role="tabpanel" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Rejestr Usterek Pokoi</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Zgłoszone usterki w pokojach wraz z numerem pokoju, opisem i osobą przyjmującą.</p>
+        </div>
+        <div class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-dark-surface-container border-b border-dark-outline-variant text-center">
+              <tr>
+                <th scope="col" class="w-10 px-gutter-xs py-gutter-sm border-r border-dark-outline-variant font-label text-label-sm text-dark-on-surface">LP</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm border-r border-dark-outline-variant font-label text-label-sm text-dark-on-surface">Data zgłoszenia</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm border-r border-dark-outline-variant font-label text-label-sm text-dark-on-surface">Numer pokoju</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm border-r border-dark-outline-variant font-label text-label-sm text-dark-on-surface">Opis usterki</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm border-r border-dark-outline-variant font-label text-label-sm text-dark-on-surface">Kiedy można wejść naprawić usterkę? Data/ godzina</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm border-r border-dark-outline-variant font-label text-label-sm text-dark-on-surface">Czy jest zgoda na wejście do pokoju pod nieobecność studenta? Tak/nie</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm border-r border-dark-outline-variant font-label text-label-sm text-dark-on-surface">Przyjmujący</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-dark-on-surface">Status oczekuje/wykonane</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-faults" class="divide-y divide-dark-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 6: PITCH SCHEDULE -->
+      <section id="panel-pitch" role="tabpanel" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Grafik Boiska Studenckiego</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Tygodniowe rezerwacje boiska zewnętrznego DS Meteor.</p>
+        </div>
+        <div class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-dark-surface-container-low border-b border-dark-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Dzień i godziny</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Rezerwujący (Student)</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Pokój</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Aktywność</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg text-dark-on-surface-variant">Oświetlenie / Klucz</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-pitch" class="divide-y divide-dark-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 7: LOST KEY CARDS -->
+      <section id="panel-lost-cards" role="tabpanel" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Rejestr Zgubionych Kart</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Rejestr mieszkańców, którzy zgubili kartę do pokoju lub budynku, oraz status wymiany.</p>
+        </div>
+        <div class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-dark-surface-container-low border-b border-dark-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Data zgłoszenia</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Student</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Pokój</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Przyjmujący</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg text-dark-on-surface-variant">Status wymiany</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-lost-cards" class="divide-y divide-dark-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 8: SPECIAL KEYS (RADIO & ASSEMBLY ROOM) -->
+      <section id="panel-special-keys" role="tabpanel" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Dostęp do Kluczy: Radio Meteor i Sala Obrad</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Listy upoważnionych studentów do klucza studia Radio Meteor oraz Sali Obrad. Dodawaj lub usuwaj uprawnienia.</p>
+        </div>
+        <div class="grid grid-cols-12 gap-gutter-lg items-start">
+          <div class="col-span-6 flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">radio</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Klucz Radio Meteor</h3>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <input id="hub-add-radio-inp" type="text" placeholder="Imię i nazwisko..." class="px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-low font-body text-body-sm text-dark-on-surface w-40">
+                <button type="button" onclick="addHubKeyStudent(&#39;radio&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  <span>Dodaj studenta</span>
+                </button>
+              </div>
+            </div>
+            <div class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+              <table class="w-full border-collapse text-left">
+                <thead class="bg-dark-surface-container border-b border-dark-outline-variant text-center">
+                  <tr>
+                    <th scope="col" class="w-10 px-gutter-xs py-gutter-sm border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">#</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant text-left">Imię i nazwisko</th>
+                    <th scope="col" class="w-28 px-gutter-md py-gutter-sm font-mono text-label-sm text-dark-on-surface-variant">Akcja</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-hub-radio-keys" class="divide-y divide-dark-outline-variant"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-span-6 flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-secondary" aria-hidden="true">meeting_room</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Klucz Sala Obrad</h3>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <input id="hub-add-assembly-inp" type="text" placeholder="Imię i nazwisko..." class="px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-low font-body text-body-sm text-dark-on-surface w-40">
+                <button type="button" onclick="addHubKeyStudent(&#39;assembly&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  <span>Dodaj studenta</span>
+                </button>
+              </div>
+            </div>
+            <div class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+              <table class="w-full border-collapse text-left">
+                <thead class="bg-dark-surface-container border-b border-dark-outline-variant text-center">
+                  <tr>
+                    <th scope="col" class="w-10 px-gutter-xs py-gutter-sm border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">#</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant text-left">Imię i nazwisko</th>
+                    <th scope="col" class="w-28 px-gutter-md py-gutter-sm font-mono text-label-sm text-dark-on-surface-variant">Akcja</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-hub-assembly-keys" class="divide-y divide-dark-outline-variant"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 9: RECEPTION PASSWORDS -->
+      <section id="panel-passwords" role="tabpanel" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Hasła Systemowe Recepcji</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Wspólne dane logowania dla programatora kart, monitoringu CCTV, Wi-Fi i bram. Kliknij Pokaż, aby wyświetlić hasło.</p>
+        </div>
+        <div class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-dark-surface-container-low border-b border-dark-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">System / Urządzenie</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Login</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Hasło</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-label text-label-lg text-dark-on-surface-variant">Gdzie / Uwagi</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg text-dark-on-surface-variant">Akcja</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-passwords" class="divide-y divide-dark-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 10: STAFF HANDOVER LOGBOOK -->
+      <section id="panel-handover" role="tabpanel" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Dziennik Przekazania Zmiany</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Dziennik zmian dla recepcjonistów: zameldowania, wymeldowania, opłaty za gości i uwagi dla kolejnej zmiany.</p>
+        </div>
+
+        <div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md">
+          <div class="grid grid-cols-12 gap-gutter-sm items-end">
+            <label class="col-span-7 block">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Opis: <span class="text-dark-primary">(Data &amp; Godzina auto)</span></span>
+              <input id="handover-input" type="text" placeholder="np. S2.14 i S2.15 wymeldowani" class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container-low px-gutter-xs py-gutter-xs font-body text-body-sm text-dark-on-surface">
+            </label>
+            <div class="col-span-3">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Wpisujący (zalogowany):</span>
+              <div id="hub-logged-in-author" class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container px-gutter-xs py-gutter-xs font-label text-label-lg text-dark-primary">Anna K.</div>
+            </div>
+            <div class="col-span-2">
+              <button id="btn-post-handover" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-lg">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                <span>Dodaj</span>
+              </button>
+            </div>
+          </div>
+          <label class="block mt-gutter-sm">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">UWAGI (opcjonalnie)</span>
+            <input id="handover-remarks" type="text" placeholder="Dodatkowe uwagi dla kolejnej zmiany..." class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container-low px-gutter-xs py-gutter-xs font-body text-body-sm text-dark-on-surface">
+          </label>
+        </div>
+
+        <!-- Chronological & Archive Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm bg-dark-surface-container-low border border-dark-outline-variant rounded-md px-gutter-md py-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filtr okresu wpisów">
+            <button type="button" data-period="all" class="hub-log-period-btn px-gutter-sm py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary font-label text-label-sm">Wszystkie</button>
+            <button type="button" data-period="today" class="hub-log-period-btn px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-sm">Dziś (15.12)</button>
+            <button type="button" data-period="yesterday" class="hub-log-period-btn px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-sm">Wczoraj (14.12)</button>
+            <button type="button" data-period="older" class="hub-log-period-btn px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-sm">Starsze (≤ 13.12)</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <label class="inline-flex items-center gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Data:</span>
+              <input id="hub-handover-date-filter" type="date" class="rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-xs py-gutter-xs font-mono text-label-sm text-dark-on-surface">
+            </label>
+            <button id="hub-btn-clear-date-filter" type="button" hidden class="px-gutter-xs py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:bg-dark-surface-container font-label text-label-sm text-dark-on-surface-variant">Wyczyść datę</button>
+            <button id="hub-btn-toggle-sort" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:bg-dark-surface-container font-label text-label-sm text-dark-primary">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">swap_vert</span>
+              <span id="hub-sort-label">Najnowsze pierwsze</span>
+            </button>
+            <span id="hub-log-count-info" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums"></span>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-dark-outline-variant text-center">
+                <th scope="col" class="w-28 px-gutter-sm py-gutter-sm border-r border-dark-outline-variant bg-dark-surface-container-lowest font-label text-label-lg text-dark-on-surface">Data</th>
+                <th scope="col" class="w-24 px-gutter-sm py-gutter-sm border-r border-dark-outline-variant bg-dark-secondary font-label text-label-lg text-dark-on-secondary">Godzina:</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant bg-dark-secondary font-label text-label-lg text-dark-on-secondary">Opis:</th>
+                <th scope="col" class="w-36 px-gutter-sm py-gutter-sm border-r border-dark-outline-variant bg-dark-secondary font-label text-label-lg text-dark-on-secondary">Wpisujący:</th>
+                <th scope="col" class="w-40 px-gutter-sm py-gutter-sm border-r border-dark-outline-variant bg-dark-secondary font-label text-label-lg text-dark-on-secondary">UWAGI</th>
+                <th scope="col" class="w-20 px-gutter-sm py-gutter-sm bg-dark-secondary font-label text-label-lg text-dark-on-secondary">Akcja</th>
+              </tr>
+            </thead>
+            <tbody id="handover-feed" class="divide-y divide-dark-outline-variant"></tbody>
+          </table>
+        </div>
+
+        <!-- Older Messages Pagination Footer -->
+        <div id="hub-log-archive-footer" class="flex flex-wrap items-center justify-between gap-gutter-sm bg-dark-surface-container-low border border-dark-outline-variant rounded-md px-gutter-md py-gutter-sm">
+          <span id="hub-log-archive-status" class="font-body text-body-sm text-dark-on-surface-variant"></span>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="hub-btn-load-older" type="button" class="px-gutter-md py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:bg-dark-surface-container font-label text-label-sm text-dark-primary">Pokaż starsze wpisy</button>
+            <button id="hub-btn-show-all-logs" type="button" class="px-gutter-md py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:bg-dark-surface-container font-label text-label-sm text-dark-on-surface">Pokaż wszystkie</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Quick Add Modal -->
+  <div id="quick-add-modal" hidden class="fixed inset-0 z-50 bg-dark-inverse-surface/40 flex items-center justify-center p-gutter-lg">
+    <div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-lg shadow-lg w-full max-w-md p-gutter-lg">
+      <div class="flex items-center justify-between pb-gutter-sm mb-gutter-md border-b border-dark-outline-variant">
+        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Szybki wpis recepcji</h3>
+        <button id="btn-close-modal" type="button" aria-label="Zamknij okno" class="p-gutter-xs rounded hover:bg-dark-surface-container-low text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="block">
+          <span class="font-label text-label-lg text-dark-on-surface">Typ wpisu</span>
+          <select id="modal-type" class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container-low font-body text-body-md">
+            <option value="guest">Wpis gościa</option>
+            <option value="fault">Usterka pokoju</option>
+            <option value="lost">Zgubiona karta</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="font-label text-label-lg text-dark-on-surface">Numer pokoju</span>
+          <input id="modal-room" type="text" placeholder="np. N.2.06" class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container-low font-mono text-mono-md">
+        </label>
+        <label class="block">
+          <span class="font-label text-label-lg text-dark-on-surface">Imię i nazwisko / Opis</span>
+          <input id="modal-detail" type="text" placeholder="Imię i nazwisko studenta/gościa lub opis usterki..." class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container-low font-body text-body-md">
+        </label>
+        <div class="flex justify-end gap-gutter-sm mt-gutter-md">
+          <button id="btn-cancel-modal" type="button" class="px-gutter-md py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest font-label text-label-lg text-dark-on-surface">Anuluj</button>
+          <button id="btn-save-modal" type="button" class="px-gutter-md py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">Zapisz wpis</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Domain Data for DS Meteor ---
+    const residentsData = [
+      { room: 'N.2.06', building: 'N', floor: 2, type: 'Pokój 2-osobowy (2 łóżka)', name: 'Kacper Nowak', ethnicity: 'Polska', status: 'Zameldowany' },
+      { room: 'N.2.06', building: 'N', floor: 2, type: 'Pokój 2-osobowy (2 łóżka)', name: 'Mateusz Zieliński', ethnicity: 'Polska', status: 'Zameldowany' },
+      { room: 'N.2.07', building: 'N', floor: 2, type: 'Pokój 1-osobowy', name: 'Zofia Wiśniewska', ethnicity: 'Polska', status: 'Zameldowany' },
+      { room: 'N.2.09', building: 'N', floor: 2, type: 'Pokój 2-osobowy (2 łóżka)', name: 'Jan Kowalczyk', ethnicity: 'Polska', status: 'Zameldowany' },
+      { room: 'E.2.07', building: 'E', floor: 2, type: 'Pokój 1-os. (dostosowany)', name: 'Tomasz Wójcik', ethnicity: 'Ukraina', status: 'Zameldowany' },
+      { room: 'E.2.12', building: 'E', floor: 2, type: 'Pokój 1-osobowy', name: 'Julia Kamińska', ethnicity: 'Polska', status: 'Zameldowany' },
+      { room: 'W.2.11', building: 'W', floor: 2, type: 'Pokój 2-osobowy (2 łóżka)', name: 'Piotr Lewandowski', ethnicity: 'Hiszpania', status: 'Zameldowany' },
+      { room: 'W.2.12', building: 'W', floor: 2, type: 'Pokój 1-osobowy', name: 'Aleksandra Dąbrowska', ethnicity: 'Polska', status: 'Zameldowany' },
+      { room: 'S.2.14', building: 'S', floor: 2, type: 'Pokój 1-osobowy', name: 'Michał Szymański', ethnicity: 'Białoruś', status: 'Zameldowany' },
+      { room: 'S.2.17', building: 'S', floor: 2, type: 'Pokój 1-osobowy', name: 'Natalia Kozłowska', ethnicity: 'Turcja', status: 'Zameldowany' }
+    ];
+
+    const guestsData = [
+      { dt: '2026-12-15 18:20', guest: 'Karolina Mazur', host: 'Aleksandra Dąbrowska', room: 'W.2.12', fee: '30 zł (opłacono)', out: 'Nadal w budynku' },
+      { dt: '2026-12-15 16:45', guest: 'Dawid Krawczyk', host: 'Kacper Nowak', room: 'N.2.06', fee: 'Wizyta dzienna (0 zł)', out: '2026-12-15 21:10' },
+      { dt: '2026-12-14 20:05', guest: 'Wiktoria Piotrowska', host: 'Michał Szymański', room: 'S.2.14', fee: '30 zł (opłacono)', out: '2026-12-15 09:30' },
+      { dt: '2026-12-14 14:15', guest: 'Bartosz Grabowski', host: 'Jan Kowalczyk', room: 'N.2.09', fee: 'Wizyta dzienna (0 zł)', out: '2026-12-14 19:40' }
+    ];
+
+    const faultsData = [
+      { date: '05.10.2023', room: 'E.2.10', desc: 'Nie da się otworzyć drzwiczek od zamrażalnika', when: 'piątek 6.10. od 12:45, poniedziałek 9 od 12, wtorek 10 od 13:10 i całą środę 11.', consent: 'nie', staff: 'Paulina Porycka', status: 'wykonane' },
+      { date: '15.12.2026', room: 'W.2.11', desc: 'Cieknący zawór grzejnika przy oknie', when: 'codziennie 09:00–14:00', consent: 'tak', staff: 'M. Kowalska', status: 'oczekuje' },
+      { date: '14.12.2026', room: 'E.2.12', desc: 'Migająca lampa sufitowa w łazience', when: 'poniedziałek–środa po 15:00', consent: 'nie', staff: 'Anna K.', status: 'oczekuje' },
+      { date: '13.12.2026', room: 'N.2.09', desc: 'Uszkodzone kółko w krześle biurowym', when: 'dowolna godzina', consent: 'tak', staff: 'P. Nowak', status: 'oczekuje' },
+      { date: '12.12.2026', room: 'S.2.17', desc: 'Brak sygnału w gniazdku Ethernet', when: 'czwartek 10:00–13:00', consent: 'tak', staff: 'Anna K.', status: 'wykonane' }
+    ];
+
+    const pitchData = [
+      { slot: 'Pon 18:00–19:30', student: 'Kacper Nowak', room: 'N.2.06', activity: 'Piłka nożna 5x5 (Fizyka)', key: 'Klucz do oświetlenia #2' },
+      { slot: 'Wt 19:00–20:30', student: 'Piotr Lewandowski', room: 'W.2.11', activity: 'Trening ligi akademików', key: 'Klucz do oświetlenia #1' },
+      { slot: 'Czw 17:30–19:00', student: 'Michał Szymański', room: 'S.2.14', activity: 'Siatkówka / rozgrzewka', key: 'Bez oświetlenia' },
+      { slot: 'Sob 15:00–17:00', student: 'Jan Kowalczyk', room: 'N.2.09', activity: 'Weekendowy mecz towarzyski', key: 'Klucz do oświetlenia #2' }
+    ];
+
+    const lostCardsData = [
+      { date: '2026-12-15 09:10', student: 'Zofia Wiśniewska', room: 'N.2.07', staff: 'Anna K.', status: 'Karta tymczasowa wydana' },
+      { date: '2026-12-13 22:40', student: 'Mateusz Zieliński', room: 'N.2.06', staff: 'P. Nowak', status: 'Wymieniona (25 zł opłacono)' },
+      { date: '2026-12-11 14:05', student: 'Natalia Kozłowska', room: 'S.2.17', staff: 'M. Kowalska', status: 'Znaleziona i zwrócona' }
+    ];
+
+    const hubRadioHolders = [
+      { person: 'Mikołaj Kaczmarek' },
+      { person: 'Weronika Lis' },
+      { person: 'Jakub Zieliński' }
+    ];
+
+    const hubAssemblyHolders = [
+      { person: 'Mikołaj Kaczmarek' },
+      { person: 'Michał Szymański' },
+      { person: 'Kacper Nowak' }
+    ];
+
+    window.addHubKeyStudent = function(target) {
+      const inp = document.getElementById(target === 'radio' ? 'hub-add-radio-inp' : 'hub-add-assembly-inp');
+      const person = inp.value.trim();
+      if (!person) return;
+      (target === 'radio' ? hubRadioHolders : hubAssemblyHolders).unshift({ person });
+      inp.value = '';
+      renderTables();
+    };
+
+    window.removeHubKeyStudent = function(target, idx) {
+      (target === 'radio' ? hubRadioHolders : hubAssemblyHolders).splice(idx, 1);
+      renderTables();
+    };
+
+    const passwordsData = [
+      { system: 'Programator kart (Salto)', user: 'recepcja_meteor', pass: 'Meteor#2026!', note: 'Ikona na pulpicie PC #1 w recepcji' },
+      { system: 'Kamery CCTV (NVR)', user: 'admin_view', pass: 'UAM_Cam994', note: 'Monitor 2 (Wszystkie wejścia i dziedziniec)' },
+      { system: 'Wi-Fi personelu (Meteor_Staff)', user: 'Meteor_Staff', pass: 'PoznanUAM*9', note: 'Wyłącznie recepcja i administracja' },
+      { system: 'Kod do bramy i rowerowni', user: 'Kod personelu', pass: '*4820#', note: 'Klawiatura od ul. Uniwersytetu Poznańskiego' }
+    ];
+
+    const handoverData = [
+      { date: '15.12.2026', time: '11:45', desc: '[AUTO] Zmiana pokoju: Kacper Nowak przeniesiony z N.2.06 do E.3.04', author: 'System (Auto)', remarks: 'Auto: Zmiana pokoju', auto: true },
+      { date: '15.12.2026', time: '10:30', desc: 'Przypomnienie: jutro 09:00–12:00 przegląd hydrantów na piętrze +2', author: 'ADM (Kierownik)', remarks: 'Ważne · ADM', role: 'adm' },
+      { date: '15.12.2026', time: '10:15', desc: '[AUTO] Wymeldowanie stałe: Piotr Lewandowski (W.2.11) opuścił DS Meteor na stałe', author: 'System (Auto)', remarks: 'Auto: Wymeldowanie', auto: true },
+      { date: '15.12.2026', time: '08:40', desc: 'E.2.08 zameldowana (Elena García), wydano kartę KC-2085', author: 'Anna K.', remarks: 'Erasmus' },
+      { date: '15.12.2026', time: '06:50', desc: 'W.2.12 opłata za gościa nocnego (40 zł) — kwit #418', author: 'M. Kowalska', remarks: 'Zapłacono gotówką' },
+      { date: '14.12.2026', time: '23:15', desc: 'W.2.11 zgłoszony wyciek z grzejnika, wpisano do usterek', author: 'P. Nowak', remarks: 'Pilne', comments: [{ author: 'Anna K.', time: '07:15', text: 'Przekazano do konserwatora, zawór zakręcony.' }] },
+      { date: '14.12.2026', time: '21:30', desc: 'Paczka kurierska (DPD) dla N.3.12 — odebrana i wpisana w rejestr', author: 'P. Nowak', remarks: 'Do odbioru w portierni' },
+      { date: '14.12.2026', time: '19:05', desc: 'Przekazanie zmiany: wszystkie klucze zapasowe w szafce, kasa 240 zł', author: 'Anna K.', remarks: 'Stan kasy zgodny' },
+      { date: '13.12.2026', time: '22:40', desc: 'Mateusz Zieliński (N.2.06) opłacił duplikat karty (25 zł) — kwit #415', author: 'P. Nowak', remarks: 'Karta wydana' },
+      { date: '12.12.2026', time: '15:20', desc: 'S.2.17 zgłoszono brak sygnału w gniazdku Ethernet — usterka zamknięta', author: 'Anna K.', remarks: 'Naprawione' },
+      { date: '11.12.2026', time: '14:05', desc: 'Natalia Kozłowska (S.2.17) odzyskała zagubioną kartę i zwróciła zastępczą', author: 'M. Kowalska', remarks: 'Zamknięte' },
+      { date: '10.12.2026', time: '07:00', desc: 'S2.14 i S2.15 wymeldowani', author: 'Asia', remarks: '' },
+      { date: '08.12.2026', time: '19:45', desc: 'Rozliczenie kaucji za salę obrad — Radio Meteor przekazało klucz', author: 'P. Nowak', remarks: 'Klucz na haku' }
+    ];
+
+    let hubLogSortOrder = 'desc';
+    let hubLogPeriodFilter = 'all';
+    let hubLogDateFilter = '';
+    let hubLogVisibleLimit = 10;
+
+    function parseHubEntryTimestamp(dateStr, timeStr) {
+      const [d, m, y] = String(dateStr || '01.01.1970').split('.').map(Number);
+      const [hh, mm] = String(timeStr || '00:00').split(':').map(Number);
+      return new Date(y || 1970, (m || 1) - 1, d || 1, hh || 0, mm || 0).getTime();
+    }
+
+    function hubIsoToDmy(iso) {
+      if (!iso || !iso.includes('-')) return '';
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y}`;
+    }
+
+    // --- Renderowanie tabel ---
+    function renderTables(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const match = (obj) => !q || Object.values(obj).some(v => String(v).toLowerCase().includes(q));
+
+      document.getElementById('tbody-residents').innerHTML = residentsData.filter(match).map(r => `
+        <tr class="hover:bg-dark-surface-container-low transition-colors duration-state-change">
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-mono text-mono-md text-dark-primary font-semibold tabular-nums">${r.room}</td>
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-body text-body-md text-dark-on-surface">${r.name}</td>
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-body text-body-sm text-dark-on-surface-variant">${r.ethnicity}</td>
+          <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">${r.status}</span></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('tbody-guests').innerHTML = guestsData.filter(match).map(g => {
+        const parts = g.host.split(' ');
+        const imie = parts[0] || g.host;
+        const nazwisko = parts.slice(1).join(' ') || 'Mieszkaniec';
+        return `
+          <tr class="hover:bg-dark-surface-container-low">
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant font-body text-body-sm">${nazwisko}</td>
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant font-body text-body-sm">${imie}</td>
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant text-center font-label text-label-sm text-dark-on-surface-variant">PL</td>
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant text-center font-mono text-label-sm text-dark-on-surface-variant">1-os</td>
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant text-center font-mono text-mono-md text-dark-primary tabular-nums">${g.room}</td>
+            <td class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant text-center font-mono text-label-sm bg-success-container text-on-success-container tabular-nums">${g.dt.slice(5, 10)}</td>
+            <td class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant text-center font-mono text-label-sm tabular-nums"></td>
+            <td class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant text-center font-mono text-label-sm tabular-nums"></td>
+            <td class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant text-center font-mono text-label-sm tabular-nums"></td>
+            <td class="px-gutter-xs py-gutter-xs text-center font-mono text-label-sm tabular-nums">${g.fee.includes('30') ? '15.12' : ''}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('tbody-faults').innerHTML = faultsData.filter(match).map((f, i) => {
+        const badge = f.status === 'oczekuje' ? 'bg-dark-error-container text-dark-on-error-container' : 'bg-success-container text-on-success-container';
+        return `
+          <tr class="hover:bg-dark-surface-container-low">
+            <td class="px-gutter-xs py-gutter-xs border-r border-dark-outline-variant bg-dark-surface-container-low text-center font-mono text-label-sm text-dark-on-surface tabular-nums">${i + 1}.</td>
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant text-center font-mono text-mono-md tabular-nums">${f.date}</td>
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant text-center font-mono text-mono-md text-dark-primary tabular-nums">${f.room}</td>
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant font-body text-body-sm">${f.desc}</td>
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant font-body text-body-sm text-dark-on-surface-variant">${f.when}</td>
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant text-center font-label text-label-sm">${f.consent}</td>
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant text-center font-body text-body-sm text-dark-on-surface">${f.staff}</td>
+            <td class="px-gutter-sm py-gutter-xs text-center"><span class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm ${badge}">${f.status}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('tbody-pitch').innerHTML = pitchData.filter(match).map(p => `
+        <tr class="hover:bg-dark-surface-container-low">
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-mono text-mono-md tabular-nums">${p.slot}</td>
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-body text-body-md">${p.student}</td>
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-mono text-mono-md text-dark-primary tabular-nums">${p.room}</td>
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-body text-body-sm">${p.activity}</td>
+          <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface-variant">${p.key}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('tbody-lost-cards').innerHTML = lostCardsData.filter(match).map(c => `
+        <tr class="hover:bg-dark-surface-container-low">
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-mono text-mono-md tabular-nums">${c.date}</td>
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-body text-body-md">${c.student}</td>
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-mono text-mono-md text-dark-primary tabular-nums">${c.room}</td>
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-body text-body-sm text-dark-on-surface-variant">${c.staff}</td>
+          <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">${c.status}</span></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('tbody-hub-radio-keys').innerHTML = hubRadioHolders.filter(match).map((k, i) => {
+        const realIdx = hubRadioHolders.indexOf(k);
+        return `
+          <tr class="hover:bg-dark-surface-container-low">
+            <td class="px-gutter-xs py-gutter-sm border-r border-dark-outline-variant bg-dark-surface-container-low text-center font-mono text-label-sm text-dark-on-surface-variant tabular-nums">${i + 1}</td>
+            <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-body text-body-md text-dark-on-surface">${k.person}</td>
+            <td class="px-gutter-md py-gutter-sm text-center">
+              <button type="button" onclick="removeHubKeyStudent('radio', ${realIdx})" class="px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:bg-dark-error-container hover:text-dark-on-error-container font-label text-label-sm text-dark-error">Usuń</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('tbody-hub-assembly-keys').innerHTML = hubAssemblyHolders.filter(match).map((k, i) => {
+        const realIdx = hubAssemblyHolders.indexOf(k);
+        return `
+          <tr class="hover:bg-dark-surface-container-low">
+            <td class="px-gutter-xs py-gutter-sm border-r border-dark-outline-variant bg-dark-surface-container-low text-center font-mono text-label-sm text-dark-on-surface-variant tabular-nums">${i + 1}</td>
+            <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-body text-body-md text-dark-on-surface">${k.person}</td>
+            <td class="px-gutter-md py-gutter-sm text-center">
+              <button type="button" onclick="removeHubKeyStudent('assembly', ${realIdx})" class="px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:bg-dark-error-container hover:text-dark-on-error-container font-label text-label-sm text-dark-error">Usuń</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('tbody-passwords').innerHTML = passwordsData.filter(match).map((p, idx) => `
+        <tr class="hover:bg-dark-surface-container-low">
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-body text-body-md font-semibold">${p.system}</td>
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-mono text-mono-md">${p.user}</td>
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-mono text-mono-md"><span id="pw-val-${idx}" data-real="${p.pass}">••••••••••</span></td>
+          <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-body text-body-sm text-dark-on-surface-variant">${p.note}</td>
+          <td class="px-gutter-md py-gutter-sm">
+            <button type="button" onclick="togglePw(${idx})" class="px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-low font-label text-label-sm hover:bg-dark-surface-container">Pokaż</button>
+          </td>
+        </tr>
+      `).join('');
+
+      let autoHubEntries = [];
+      try {
+        autoHubEntries = JSON.parse(localStorage.getItem('ds_meteor_auto_logbook') || '[]');
+      } catch (e) {}
+
+      const sortedHub = [
+        ...autoHubEntries.map((item, idx) => ({ item, source: 'auto', sourceIdx: idx })),
+        ...handoverData.map((item, idx) => ({ item, source: 'local', sourceIdx: idx }))
+      ].sort((a, b) => {
+        const diff = parseHubEntryTimestamp(a.item.date, a.item.time) - parseHubEntryTimestamp(b.item.date, b.item.time);
+        return hubLogSortOrder === 'desc' ? -diff : diff;
+      });
+
+      const targetHubDmy = hubIsoToDmy(hubLogDateFilter);
+      const filteredHub = sortedHub.filter(({ item }) => {
+        if (targetHubDmy && item.date !== targetHubDmy) return false;
+        if (!targetHubDmy) {
+          if (hubLogPeriodFilter === 'today' && item.date !== '15.12.2026') return false;
+          if (hubLogPeriodFilter === 'yesterday' && item.date !== '14.12.2026') return false;
+          if (hubLogPeriodFilter === 'older' && parseHubEntryTimestamp(item.date, '00:00') >= parseHubEntryTimestamp('14.12.2026', '00:00')) return false;
+        }
+        return match(item);
+      });
+
+      const visibleHub = filteredHub.slice(0, hubLogVisibleLimit);
+      const countEl = document.getElementById('hub-log-count-info');
+      const statusEl = document.getElementById('hub-log-archive-status');
+      const loadOlderBtn = document.getElementById('hub-btn-load-older');
+      const showAllBtn = document.getElementById('hub-btn-show-all-logs');
+      if (countEl) countEl.textContent = `Wyświetlono ${visibleHub.length} z ${filteredHub.length} wpisów`;
+      const remainingHub = Math.max(0, filteredHub.length - visibleHub.length);
+      if (statusEl && loadOlderBtn && showAllBtn) {
+        if (filteredHub.length === 0) {
+          statusEl.textContent = 'Brak wpisów dla wybranego filtra daty lub wyszukiwania.';
+          loadOlderBtn.setAttribute('hidden', '');
+          showAllBtn.setAttribute('hidden', '');
+        } else if (remainingHub > 0) {
+          statusEl.textContent = `Pokazano ${visibleHub.length} z ${filteredHub.length} wpisów w kolejności chronologicznej (${hubLogSortOrder === 'desc' ? 'od najnowszych' : 'od najstarszych'}).`;
+          loadOlderBtn.removeAttribute('hidden');
+          loadOlderBtn.textContent = `Pokaż starsze wpisy (+${Math.min(10, remainingHub)})`;
+          showAllBtn.removeAttribute('hidden');
+          showAllBtn.textContent = `Pokaż wszystkie (${filteredHub.length})`;
+        } else {
+          statusEl.textContent = `Wyświetlono wszystkie ${filteredHub.length} pasujące wpisy w kolejności chronologicznej.`;
+          loadOlderBtn.setAttribute('hidden', '');
+          if (filteredHub.length > 10) {
+            showAllBtn.removeAttribute('hidden');
+            showAllBtn.textContent = 'Zwiń do ostatnich 10';
+          } else {
+            showAllBtn.setAttribute('hidden', '');
+          }
+        }
+      }
+
+      const loggedInStaff = document.getElementById('hub-logged-in-author')?.textContent.trim() || 'Anna K.';
+      document.getElementById('handover-feed').innerHTML = visibleHub.map(({ item: h, source, sourceIdx }) => {
+        const role = h.auto || h.role === 'auto' ? 'auto' : (h.role === 'adm' || String(h.author).toUpperCase().includes('ADM') ? 'adm' : 'reception');
+        const canEdit = role === 'reception' && h.author === loggedInStaff;
+        let rowBg = 'border-l-4 border-l-dark-primary bg-dark-surface-container-lowest hover:bg-dark-surface-container-low';
+        let authorCell = `<span class="px-gutter-xs py-gutter-xs rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">${h.author}</span>`;
+        if (role === 'auto') {
+          rowBg = 'border-l-4 border-l-dark-secondary bg-dark-secondary-container/35 hover:bg-dark-secondary-container/50';
+          authorCell = `<span class="px-gutter-xs py-gutter-xs rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">${h.author}</span>`;
+        } else if (role === 'adm') {
+          rowBg = 'border-l-4 border-l-warning bg-warning-container/30 hover:bg-warning-container/45';
+          authorCell = `<span class="px-gutter-xs py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">${h.author}</span>`;
+        }
+        const commentsHtml = (h.comments || []).map(c =>
+          `<div class="mt-gutter-xs font-body text-body-sm text-dark-error">[Komentarz · ${c.author}${c.time ? ', ' + c.time : ''}]: ${c.text}</div>`
+        ).join('');
+        const actionBtn = canEdit
+          ? `<button type="button" onclick="openEditHubNote('${source}', ${sourceIdx})" class="px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:bg-dark-surface-container font-label text-label-sm text-dark-primary">Edytuj</button>`
+          : `<button type="button" onclick="openCommentHubNote('${source}', ${sourceIdx})" class="px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:bg-dark-error-container hover:text-dark-on-error-container font-label text-label-sm text-dark-error">Komentuj</button>`;
+        return `
+          <tr class="${rowBg}">
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant text-center font-mono text-mono-md tabular-nums">${h.date}</td>
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant text-right font-mono text-mono-md tabular-nums">${h.time}</td>
+            <td class="px-gutter-md py-gutter-xs border-r border-dark-outline-variant font-body text-body-md text-dark-on-surface">${h.desc}${commentsHtml}</td>
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant">${authorCell}</td>
+            <td class="px-gutter-sm py-gutter-xs border-r border-dark-outline-variant font-body text-body-sm text-dark-on-surface-variant">${h.remarks || ''}</td>
+            <td class="px-gutter-sm py-gutter-xs text-center">${actionBtn}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.openEditHubNote = function(source, sourceIdx) {
+      let autoHubEntries = [];
+      try { autoHubEntries = JSON.parse(localStorage.getItem('ds_meteor_auto_logbook') || '[]'); } catch (e) {}
+      const item = source === 'auto' ? autoHubEntries[sourceIdx] : handoverData[sourceIdx];
+      if (!item) return;
+      const loggedInStaff = document.getElementById('hub-logged-in-author')?.textContent.trim() || 'Anna K.';
+      if (item.auto || item.role === 'adm' || item.author !== loggedInStaff) {
+        return window.openCommentHubNote(source, sourceIdx);
+      }
+      const newDesc = prompt('Edytuj treść wpisu (Opis):', item.desc);
+      if (newDesc === null) return;
+      const newRemarks = prompt('Edytuj UWAGI:', item.remarks || '');
+      if (newDesc.trim()) item.desc = newDesc.trim();
+      if (newRemarks !== null) item.remarks = newRemarks.trim();
+      if (source === 'auto') {
+        try { localStorage.setItem('ds_meteor_auto_logbook', JSON.stringify(autoHubEntries)); } catch (e) {}
+      }
+      renderTables();
+    };
+
+    window.openCommentHubNote = function(source, sourceIdx) {
+      let autoHubEntries = [];
+      try { autoHubEntries = JSON.parse(localStorage.getItem('ds_meteor_auto_logbook') || '[]'); } catch (e) {}
+      const item = source === 'auto' ? autoHubEntries[sourceIdx] : handoverData[sourceIdx];
+      if (!item) return;
+      const text = prompt(`Dodaj komentarz (czerwony) do wpisu (${item.author}):`);
+      if (text === null || !text.trim()) return;
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const time = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      const loggedInStaff = document.getElementById('hub-logged-in-author')?.textContent.trim() || 'Anna K.';
+      item.comments = item.comments || [];
+      item.comments.push({ author: loggedInStaff, time, text: text.trim() });
+      if (source === 'auto') {
+        try { localStorage.setItem('ds_meteor_auto_logbook', JSON.stringify(autoHubEntries)); } catch (e) {}
+      }
+      renderTables();
+    };
+
+    document.querySelectorAll('.hub-log-period-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        hubLogPeriodFilter = btn.dataset.period;
+        hubLogDateFilter = '';
+        const dateInp = document.getElementById('hub-handover-date-filter');
+        const clearBtn = document.getElementById('hub-btn-clear-date-filter');
+        if (dateInp) dateInp.value = '';
+        if (clearBtn) clearBtn.setAttribute('hidden', '');
+        hubLogVisibleLimit = 10;
+        document.querySelectorAll('.hub-log-period-btn').forEach(b => {
+          b.className = b.dataset.period === hubLogPeriodFilter
+            ? 'hub-log-period-btn px-gutter-sm py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary font-label text-label-sm'
+            : 'hub-log-period-btn px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-sm';
+        });
+        renderTables();
+      });
+    });
+
+    document.getElementById('hub-handover-date-filter')?.addEventListener('change', (e) => {
+      hubLogDateFilter = e.target.value;
+      const clearBtn = document.getElementById('hub-btn-clear-date-filter');
+      if (clearBtn) {
+        if (hubLogDateFilter) clearBtn.removeAttribute('hidden');
+        else clearBtn.setAttribute('hidden', '');
+      }
+      hubLogVisibleLimit = 20;
+      renderTables();
+    });
+
+    document.getElementById('hub-btn-clear-date-filter')?.addEventListener('click', () => {
+      hubLogDateFilter = '';
+      const dateInp = document.getElementById('hub-handover-date-filter');
+      const clearBtn = document.getElementById('hub-btn-clear-date-filter');
+      if (dateInp) dateInp.value = '';
+      if (clearBtn) clearBtn.setAttribute('hidden', '');
+      hubLogVisibleLimit = 10;
+      renderTables();
+    });
+
+    document.getElementById('hub-btn-toggle-sort')?.addEventListener('click', () => {
+      hubLogSortOrder = hubLogSortOrder === 'desc' ? 'asc' : 'desc';
+      const sortLbl = document.getElementById('hub-sort-label');
+      if (sortLbl) sortLbl.textContent = hubLogSortOrder === 'desc' ? 'Najnowsze pierwsze' : 'Najstarsze pierwsze';
+      renderTables();
+    });
+
+    document.getElementById('hub-btn-load-older')?.addEventListener('click', () => {
+      hubLogVisibleLimit += 10;
+      renderTables();
+    });
+
+    document.getElementById('hub-btn-show-all-logs')?.addEventListener('click', () => {
+      let autoHubEntries = [];
+      try { autoHubEntries = JSON.parse(localStorage.getItem('ds_meteor_auto_logbook') || '[]'); } catch (e) {}
+      const total = autoHubEntries.length + handoverData.length;
+      hubLogVisibleLimit = hubLogVisibleLimit >= total ? 10 : total + 50;
+      renderTables();
+    });
+
+    window.togglePw = function(idx) {
+      const el = document.getElementById('pw-val-' + idx);
+      if (el.textContent.startsWith('•')) {
+        el.textContent = el.dataset.real;
+      } else {
+        el.textContent = '••••••••••';
+      }
+    };
+
+    // --- Interactive Building Map (DS Meteor Courtyard Layout) ---
+    let activeFloor = 2;
+    let selectedRoomId = 'N.2.06';
+    let isBossMode = false;
+    const defaultTwinNums = new Set(['06','09','10','11','13','14','15','16','17','18','19','20']);
+    const roomCapacityOverrides = {};
+
+    function getRoomCapacity(roomId) {
+      if (roomCapacityOverrides[roomId]) return roomCapacityOverrides[roomId];
+      const numStr = roomId.split('.')[2];
+      return defaultTwinNums.has(numStr) ? 2 : 1;
+    }
+
+    function updateBossControls() {
+      const toggleBtn = document.getElementById('btn-boss-toggle');
+      const hintEl = document.getElementById('boss-hint');
+      const btn1 = document.getElementById('btn-cap-1');
+      const btn2 = document.getElementById('btn-cap-2');
+      const isGround = activeFloor === 1;
+      const cap = getRoomCapacity(selectedRoomId);
+
+      toggleBtn.textContent = isBossMode ? 'Zablokuj edycję' : 'Odblokuj edycję';
+      toggleBtn.className = isBossMode
+        ? 'px-gutter-sm py-gutter-xs rounded border border-dark-primary bg-dark-primary text-dark-on-primary font-label text-label-sm transition-colors duration-state-change'
+        : 'px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-low hover:bg-dark-surface-container font-label text-label-sm text-dark-secondary transition-colors duration-state-change';
+
+      hintEl.textContent = isGround
+        ? 'Pomieszczeń na parterze nie można przełączać między 1-os. a 2-os.'
+        : (isBossMode
+          ? `Tryb Kierownika aktywny. Ustaw pojemność pokoju ${selectedRoomId}:`
+          : 'Tylko podgląd recepcji. Odblokuj dostęp Kierownika, aby zmienić pokój między 1-os. a 2-os.');
+
+      const canEdit = isBossMode && !isGround;
+      [
+        { el: btn1, val: 1 },
+        { el: btn2, val: 2 }
+      ].forEach(({ el, val }) => {
+        el.disabled = !canEdit;
+        const active = cap === val;
+        if (!canEdit) {
+          el.className = active
+            ? 'px-gutter-sm py-gutter-xs rounded border border-dark-secondary bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm opacity-60 cursor-not-allowed'
+            : 'px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant font-label text-label-sm opacity-50 cursor-not-allowed';
+        } else {
+          el.className = active
+            ? 'px-gutter-sm py-gutter-xs rounded border border-dark-secondary bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm cursor-pointer'
+            : 'px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:bg-dark-surface-container-low text-dark-on-surface font-label text-label-sm cursor-pointer';
+        }
+      });
+    }
+
+    window.setRoomCapacity = function(cap) {
+      if (!isBossMode || activeFloor === 1) return;
+      roomCapacityOverrides[selectedRoomId] = cap;
+      inspectRoom(selectedRoomId);
+    };
+
+    document.getElementById('btn-boss-toggle').addEventListener('click', () => {
+      isBossMode = !isBossMode;
+      updateBossControls();
+    });
+
+    function inspectRoom(roomId) {
+      selectedRoomId = roomId;
+      const matches = residentsData.filter(r => r.room === roomId);
+      const faults = faultsData.filter(f => f.room === roomId && f.status !== 'wykonane');
+
+      const bCode = roomId.split('.')[0];
+      document.getElementById('insp-building').textContent = `Budynek ${bCode} · Piętro +${activeFloor}`;
+      document.getElementById('insp-room').textContent = roomId;
+
+      if (activeFloor === 1) {
+        document.getElementById('insp-type').textContent = 'Strefa na parterze';
+        document.getElementById('insp-status-badge').textContent = 'Strefa aktywna';
+        document.getElementById('insp-residents').innerHTML = `<p class="text-body-sm text-dark-on-surface-variant">Pomieszczenie / strefa wspólna na Kondygnacji +1.</p>`;
+        document.getElementById('insp-notes').textContent = 'Sprawdź klucze i harmonogram dostępu w zakładkach recepcji.';
+        updateBossControls();
+        return;
+      }
+
+      const cap = getRoomCapacity(roomId);
+      const typeLabel = roomId.endsWith('.07') && bCode === 'E'
+        ? (cap === 2 ? 'Pokój 2-osobowy (2 łóżka)' : 'Pokój 1-os. dostosowany (1 łóżko)')
+        : (cap === 2 ? 'Pokój 2-osobowy (2 łóżka)' : 'Pokój 1-osobowy (1 łóżko)');
+
+      document.getElementById('insp-type').textContent = typeLabel;
+      document.getElementById('insp-status-badge').textContent = matches.length ? `${matches.length}/${cap} Zajęte` : `0/${cap} Wolne`;
+      document.getElementById('insp-status-badge').className = matches.length
+        ? 'font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container'
+        : 'font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-low text-dark-on-surface-variant';
+
+      document.getElementById('insp-residents').innerHTML = matches.length
+        ? matches.map(m => `
+            <div class="p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant">
+              <p class="font-label text-label-lg text-dark-on-surface">${m.name}</p>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">${m.ethnicity} · ${m.status}</p>
+            </div>
+          `).join('')
+        : `<p class="text-body-sm text-dark-on-surface-variant">Brak mieszkańca przypisanego do pokoju ${roomId}.</p>`;
+
+      document.getElementById('insp-notes').textContent = faults.length
+        ? faults.map(f => `[${f.status}] ${f.desc} (zgł. ${f.staff})`).join(' | ')
+        : 'Brak aktywnych usterek dla tego pokoju.';
+
+      updateBossControls();
+      renderFloorPlan(activeFloor);
+    }
+
+    function roomTile(roomId) {
+      const hasResident = residentsData.some(r => r.room === roomId);
+      const hasFault = faultsData.some(f => f.room === roomId && f.status !== 'wykonane');
+      const isSelected = roomId === selectedRoomId;
+      let style = 'bg-dark-surface-container-low border-dark-outline-variant text-dark-on-surface-variant';
+      if (hasFault) style = 'bg-warning-container border-warning text-on-warning-container';
+      else if (hasResident) style = 'bg-success-container border-dark-primary text-on-success-container';
+      if (isSelected) style += ' ring-2 ring-dark-secondary font-semibold';
+
+      return `<button type="button" onclick="inspectRoom('${roomId}')" class="px-gutter-xs py-gutter-xs rounded-xs border font-mono text-label-sm tabular-nums hover:opacity-90 transition-opacity ${style}">${roomId}</button>`;
+    }
+
+    function renderFloorPlan(floor) {
+      activeFloor = floor;
+      const container = document.getElementById('floor-plan-grid');
+      const title = document.getElementById('map-floor-title');
+
+      if (floor === 1) {
+        title.textContent = 'Kondygnacja +1 — Parter (Strefy wspólne)';
+        container.innerHTML = `
+          <div class="grid grid-cols-12 gap-gutter-md">
+            <div class="col-span-6 p-gutter-md rounded-md border border-dark-outline-variant bg-dark-surface-container-low">
+              <p class="font-label text-label-sm text-dark-error uppercase mb-gutter-sm">BUDYNEK N (Północ)</p>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" onclick="inspectRoom('Administracja')" class="p-gutter-sm rounded bg-dark-secondary text-dark-on-secondary font-label text-label-lg">Administracja</button>
+                <button type="button" onclick="inspectRoom('Rowerownia')" class="p-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant font-label text-label-lg">Rowerownia</button>
+              </div>
+            </div>
+            <div class="col-span-6 p-gutter-md rounded-md border border-dark-outline-variant bg-dark-surface-container-low">
+              <p class="font-label text-label-sm text-dark-error uppercase mb-gutter-sm">BUDYNEK E (Wschód)</p>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" onclick="inspectRoom('Hol główny')" class="p-gutter-sm rounded bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-lg">Hol główny / Recepcja</button>
+                <button type="button" onclick="inspectRoom('Sklep')" class="p-gutter-sm rounded bg-success-container text-on-success-container font-label text-label-lg">Sklep</button>
+              </div>
+            </div>
+            <div class="col-span-4 p-gutter-md rounded-md border border-dark-outline-variant bg-dark-surface-container-low">
+              <p class="font-label text-label-sm text-dark-error uppercase mb-gutter-sm">BUDYNEK W (Zachód)</p>
+              <button type="button" onclick="inspectRoom('Siłownia')" class="w-full p-gutter-md rounded bg-dark-tertiary-container text-dark-on-tertiary-container font-label text-label-lg">Siłownia</button>
+            </div>
+            <div class="col-span-8 p-gutter-md rounded-md border border-dark-outline-variant bg-dark-surface-container-low">
+              <p class="font-label text-label-sm text-dark-error uppercase mb-gutter-sm">BUDYNEK S (Południe)</p>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" onclick="inspectRoom('Radio Meteor')" class="p-gutter-sm rounded bg-warning-container text-on-warning-container font-label text-label-lg">Studio Radio Meteor</button>
+                <button type="button" onclick="inspectRoom('Przedszkole')" class="p-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant font-label text-label-lg">Przedszkole</button>
+              </div>
+            </div>
+          </div>
+        `;
+        updateBossControls();
+        return;
+      }
+
+      if (mapViewMode === 'plan') {
+        title.textContent = `Kondygnacja +${floor} — Plan Dziedzińca (N · W · E · S)`;
+
+        const planTile = (wing, numStr, extraLabel = '') => {
+          const roomId = `${wing}.${floor}.${numStr}`;
+          const occ = residentsData.filter(r => r.room === roomId);
+          const cap = getRoomCapacity(roomId);
+          const isSel = roomId === selectedRoomId ? 'ring-2 ring-dark-secondary' : '';
+          const hasFault = faultsData.some(f => f.room === roomId && f.status !== 'wykonane');
+          let cls = 'bg-success-container/70 border-dark-primary/50 text-on-success-container';
+          if ((wing === 'N' && numStr === '05') || (wing === 'E' && numStr === '04')) {
+            cls = 'bg-warning-container text-on-warning-container border-warning/60';
+          } else if (hasFault) {
+            cls = 'bg-dark-error-container text-dark-on-error-container border-dark-error';
+          } else if (occ.length >= cap) {
+            cls = 'bg-dark-surface-container-low text-dark-on-surface border-dark-outline-variant';
+          } else if (occ.length > 0) {
+            cls = 'bg-dark-secondary-container/70 text-dark-on-secondary-container border-dark-secondary';
+          }
+          const sub = extraLabel || (occ.length ? `${occ.length}/${cap}` : `${cap}-os`);
+          return `<button type="button" onclick="inspectRoom('${roomId}')" class="px-0.5 py-1 rounded-xs border text-center leading-none hover:opacity-90 transition-opacity min-w-0 overflow-hidden ${cls} ${isSel}">
+            <div class="font-mono text-[10px] font-semibold tabular-nums tracking-tighter truncate">${roomId}</div>
+            <div class="font-body text-[9px] opacity-80 truncate mt-0.5">${sub}</div>
+          </button>`;
+        };
+
+        const facilityBox = (label, spanCls = '') => `<div class="px-1 py-1 rounded-xs border border-dark-outline-variant bg-dark-surface-container text-center font-label text-[10px] leading-tight text-dark-on-surface-variant flex items-center justify-center min-w-0 ${spanCls}">${label}</div>`;
+
+        container.innerHTML = `
+          <div class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-gutter-sm">
+            <div class="grid grid-cols-12 gap-gutter-sm">
+              <!-- Góra-lewo: BUDYNEK N (poziomy) -->
+              <div class="col-span-8 bg-dark-surface-container-lowest border border-dark-outline-variant rounded p-gutter-xs min-w-0">
+                <p class="font-label text-label-sm text-dark-primary uppercase mb-gutter-xs">Budynek N (Północ)</p>
+                <div class="grid grid-cols-9 gap-1 mb-1">
+                  ${planTile('N','05','Nauka')}
+                  ${['06','07','08','09','10','11','12','13'].map(n => planTile('N', n)).join('')}
+                </div>
+                <div class="grid grid-cols-9 gap-1">
+                  ${planTile('N','04')}
+                  ${planTile('N','03')}
+                  ${facilityBox('Schody', 'col-span-2')}
+                  ${['18','17','16','15','14'].map(n => planTile('N', n)).join('')}
+                </div>
+              </div>
+
+              <!-- Góra-prawo: Budynek E góra -->
+              <div class="col-span-4 bg-dark-surface-container-lowest border border-dark-outline-variant rounded p-gutter-xs min-w-0">
+                <p class="font-label text-label-sm text-dark-primary uppercase mb-gutter-xs truncate">Budynek E · Pralnia</p>
+                <div class="grid grid-cols-2 gap-1 mb-1">
+                  ${facilityBox('Pralnia')}
+                  ${planTile('E','04','Nauka')}
+                </div>
+                <div class="grid grid-cols-2 gap-1">
+                  <div class="flex flex-col gap-1">
+                    ${facilityBox('Winda')}
+                    ${facilityBox('Schody')}
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    ${planTile('E','05')}
+                    ${planTile('E','06')}
+                    ${planTile('E','07','Dost.')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Środek-lewo: BUDYNEK W (pionowy) -->
+              <div class="col-span-4 bg-dark-surface-container-lowest border border-dark-outline-variant rounded p-gutter-xs flex flex-col gap-1 min-w-0">
+                <p class="font-label text-label-sm text-dark-primary uppercase">Budynek W (Zachód)</p>
+                ${facilityBox('Kuchnia')}
+                <div class="grid grid-cols-2 gap-1">
+                  <div class="flex flex-col gap-1">
+                    ${['15','14','13','12','11','10','09','08','07','06','05'].map(n => planTile('W', n)).join('')}
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    ${['16','17','18','19','20','21','22'].map(n => planTile('W', n)).join('')}
+                    ${facilityBox('Schody')}
+                    ${planTile('W','04')}
+                    ${planTile('W','03')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Środek: Dziedziniec -->
+              <div class="col-span-4 flex flex-col items-center justify-center rounded border border-dashed border-dark-outline-variant bg-dark-surface-container/30 p-gutter-sm text-center min-w-0">
+                <span class="material-symbols-outlined text-headline-md text-dark-on-surface-variant mb-gutter-xs" aria-hidden="true">courtyard</span>
+                <p class="font-title text-title-sm text-dark-on-surface-variant">Dziedziniec DS Meteor</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">Kliknij dowolny pokój wokół N, W, E lub S</p>
+              </div>
+
+              <!-- Środek-prawo: BUDYNEK E (pionowy) -->
+              <div class="col-span-4 bg-dark-surface-container-lowest border border-dark-outline-variant rounded p-gutter-xs flex flex-col gap-1 min-w-0">
+                <p class="font-label text-label-sm text-dark-primary uppercase">Budynek E (Wschód)</p>
+                <div class="grid grid-cols-2 gap-1">
+                  <div class="flex flex-col gap-1">
+                    ${['21','20','19','18','17','16','15'].map(n => planTile('E', n)).join('')}
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    ${['08','09','10','11','12','13','14'].map(n => planTile('E', n)).join('')}
+                  </div>
+                </div>
+                ${facilityBox('Kuchnia')}
+              </div>
+
+              <!-- Dół: BUDYNEK S (poziomy) -->
+              <div class="col-span-12 bg-dark-surface-container-lowest border border-dark-outline-variant rounded p-gutter-xs min-w-0">
+                <p class="font-label text-label-sm text-dark-primary uppercase mb-gutter-xs">Budynek S (Południe)</p>
+                <div class="grid grid-cols-10 gap-1 mb-1">
+                  ${['15','16','17','18','19','20'].map(n => planTile('S', n)).join('')}
+                  ${facilityBox('Schody', 'col-span-2')}
+                  ${planTile('S','03')}
+                  ${planTile('S','04')}
+                </div>
+                <div class="grid grid-cols-10 gap-1">
+                  ${['14','13','12','11','10','09','08','07','06','05'].map(n => planTile('S', n)).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      title.textContent = `Kondygnacja +${floor} — Macierz Obłożenia (N · E · S · W)`;
+      const wingBounds = { N: [3, 18], E: [4, 21], S: [3, 20], W: [3, 22] };
+
+      function renderCell(wing, numStr) {
+        const num = Number(numStr);
+        const [minR, maxR] = wingBounds[wing];
+        if (num < minR || num > maxR) {
+          return `<td class="border-r border-dark-outline-variant bg-dark-surface-container-low"></td>`;
+        }
+        const roomId = `${wing}.${floor}.${numStr}`;
+        const isSel = roomId === selectedRoomId ? 'ring-2 ring-inset ring-dark-secondary' : '';
+        const hasFault = faultsData.some(f => f.room === roomId && f.status !== 'wykonane');
+        const faultCorner = hasFault ? '<span class="absolute top-0 right-0 w-0 h-0 border-t-8 border-t-light-error border-l-8 border-l-transparent"></span>' : '';
+
+        if ((wing === 'N' && num === 5) || (wing === 'E' && num === 4)) {
+          return `
+            <td onclick="inspectRoom('${roomId}')" class="relative border-r border-dark-outline-variant bg-warning-container text-on-warning-container text-center px-gutter-xs py-gutter-xs cursor-pointer ${isSel}">
+              ${faultCorner}
+              <span class="font-label text-label-sm">POKÓJ NAUKI</span>
+            </td>
+          `;
+        }
+        if (wing === 'E' && num === 7 && !roomCapacityOverrides[roomId]) {
+          return `
+            <td onclick="inspectRoom('${roomId}')" class="relative border-r border-dark-outline-variant bg-dark-secondary-container text-dark-on-secondary-container text-center px-gutter-xs py-gutter-xs cursor-pointer ${isSel}">
+              ${faultCorner}
+              <span class="font-label text-label-sm">rezerwa gościnne</span>
+            </td>
+          `;
+        }
+
+        const occ = residentsData.filter(r => r.room === roomId);
+        const isTwin = getRoomCapacity(roomId) === 2;
+
+        if (isTwin) {
+          const b1 = occ[0] ? `<div class="px-gutter-xs py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface font-body text-label-sm truncate">${occ[0].name}</div>` : `<div class="px-gutter-xs py-gutter-xs bg-success-container text-on-success-container font-body text-label-sm">Wolne łóżko 1</div>`;
+          const b2 = occ[1] ? `<div class="px-gutter-xs py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface font-body text-label-sm border-t border-dark-outline-variant truncate">${occ[1].name}</div>` : `<div class="px-gutter-xs py-gutter-xs bg-success-container text-on-success-container font-body text-label-sm border-t border-dark-outline-variant">Wolne łóżko 2</div>`;
+          return `
+            <td onclick="inspectRoom('${roomId}')" class="relative p-0 border-r border-dark-outline-variant cursor-pointer align-top ${isSel}">
+              ${faultCorner}
+              ${b1}${b2}
+            </td>
+          `;
+        }
+
+        const singleHtml = occ[0]
+          ? `<span class="font-body text-label-sm text-dark-on-surface">${occ[0].name}</span>`
+          : `<span class="font-body text-label-sm text-on-success-container">Wolny (1-os.)</span>`;
+        const singleBg = occ[0] ? 'bg-dark-surface-container-lowest' : 'bg-success-container';
+
+        return `
+          <td onclick="inspectRoom('${roomId}')" class="relative px-gutter-xs py-gutter-xs border-r border-dark-outline-variant text-center cursor-pointer ${singleBg} ${isSel}">
+            ${faultCorner}
+            ${singleHtml}
+          </td>
+        `;
+      }
+
+      const rowNums = ['03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22'];
+      const rowsHtml = rowNums.map((numStr, idx) => `
+        <tr class="border-b border-dark-outline-variant">
+          ${idx === 0 ? `<td rowspan="${rowNums.length}" class="w-10 bg-warning-container text-on-warning-container border-r border-dark-outline-variant text-center font-headline text-title-md align-middle">${floor}</td>` : ''}
+          <td class="w-16 px-gutter-xs py-gutter-xs bg-dark-surface-container-low border-r border-dark-outline-variant text-center font-mono text-label-sm text-dark-on-surface tabular-nums">${floor}.${numStr}</td>
+          ${renderCell('N', numStr)}
+          ${renderCell('E', numStr)}
+          ${renderCell('S', numStr)}
+          ${renderCell('W', numStr)}
+        </tr>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="w-full overflow-x-auto border border-dark-outline-variant rounded-md">
+          <table class="w-full border-collapse table-fixed">
+            <thead>
+              <tr class="bg-dark-surface-container border-b-2 border-dark-on-surface">
+                <th class="w-10 py-gutter-xs border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">Piętro</th>
+                <th class="w-16 py-gutter-xs border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">Pokój</th>
+                <th class="py-gutter-xs border-r border-dark-outline-variant font-headline text-title-md text-dark-on-surface text-center">N</th>
+                <th class="py-gutter-xs border-r border-dark-outline-variant font-headline text-title-md text-dark-on-surface text-center">E</th>
+                <th class="py-gutter-xs border-r border-dark-outline-variant font-headline text-title-md text-dark-on-surface text-center">S</th>
+                <th class="py-gutter-xs font-headline text-title-md text-dark-on-surface text-center">W</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    let mapViewMode = 'plan';
+    window.setMapView = function(mode) {
+      mapViewMode = mode;
+      document.querySelectorAll('.map-view-btn').forEach(b => {
+        b.className = b.dataset.view === mode
+          ? 'map-view-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary font-label text-label-lg'
+          : 'map-view-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg';
+      });
+      renderFloorPlan(activeFloor);
+    };
+
+    // --- Channel / Tab Switching ---
+    document.querySelectorAll('.nav-channel').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.nav-channel').forEach(b => {
+          b.setAttribute('aria-selected', 'false');
+          b.className = 'nav-channel flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left transition-colors duration-state-change';
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.className = 'nav-channel flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container text-left transition-colors duration-state-change';
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.setAttribute('hidden', ''));
+        document.getElementById('panel-' + target).removeAttribute('hidden');
+      });
+    });
+
+    // --- Floor Switcher ---
+    document.querySelectorAll('.floor-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const fl = Number(btn.dataset.floor);
+        document.querySelectorAll('.floor-btn').forEach(b => {
+          b.className = 'floor-btn px-gutter-md py-gutter-xs rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg';
+        });
+        btn.className = 'floor-btn px-gutter-md py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary font-label text-label-lg';
+        renderFloorPlan(fl);
+      });
+    });
+
+    // --- Handover Note Composer ---
+    document.getElementById('btn-post-handover').addEventListener('click', () => {
+      const desc = document.getElementById('handover-input').value.trim();
+      if (!desc) return;
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const date = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
+      const time = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      const author = document.getElementById('hub-logged-in-author')?.textContent.trim() || 'Anna K.';
+      const remarks = document.getElementById('handover-remarks').value.trim();
+      handoverData.unshift({ date, time, desc, author, remarks });
+      document.getElementById('handover-input').value = '';
+      document.getElementById('handover-remarks').value = '';
+      renderTables();
+    });
+
+    // --- Quick Add Modal ---
+    const modal = document.getElementById('quick-add-modal');
+    document.getElementById('btn-quick-add').addEventListener('click', () => modal.removeAttribute('hidden'));
+    document.getElementById('btn-close-modal').addEventListener('click', () => modal.setAttribute('hidden', ''));
+    document.getElementById('btn-cancel-modal').addEventListener('click', () => modal.setAttribute('hidden', ''));
+    document.getElementById('btn-save-modal').addEventListener('click', () => {
+      const type = document.getElementById('modal-type').value;
+      const room = document.getElementById('modal-room').value.trim() || 'N.2.06';
+      const detail = document.getElementById('modal-detail').value.trim();
+      if (!detail) return;
+      if (type === 'guest') guestsData.unshift({ dt: '2026-12-15 12:05', guest: detail, host: 'Mieszkaniec', room, fee: 'Wizyta dzienna (0 zł)', out: 'Nadal w budynku' });
+      if (type === 'fault') faultsData.unshift({ date: '15.12.2026', room, desc: detail, when: 'dowolna godzina', consent: 'tak', staff: 'Anna K.', status: 'oczekuje' });
+      if (type === 'lost') lostCardsData.unshift({ date: '2026-12-15 12:05', student: detail, room, staff: 'Anna K.', status: 'Karta tymczasowa wydana' });
+      document.getElementById('modal-detail').value = '';
+      modal.setAttribute('hidden', '');
+      renderTables();
+      renderFloorPlan(activeFloor);
+    });
+
+    // Init
+    renderTables();
+    renderFloorPlan(2);
+    inspectRoom('N.2.06');
+  </script>
+
+
+</body></html>

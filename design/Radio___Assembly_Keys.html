@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="pl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klucze Radio i Sala — Recepcja DS Meteor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6558c619d960146f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#143D28',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271402',
+        'warning-container': '#422B08',
+        'on-warning-container': '#FDE68A',
+        'light-primary': '#005232',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B6B46',
+        'light-on-primary-container': '#9BE9BA',
+        'light-secondary': '#4D5C93',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2D61',
+        'light-tertiary': '#763036',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDADA',
+        'light-on-tertiary-container': '#591A21',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F8F9FB',
+        'light-surface-dim': '#D9DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#EDEEF0',
+        'light-surface-container-high': '#E7E8EA',
+        'light-surface-container-highest': '#E1E2E4',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#DBE5DB',
+        'light-on-surface-variant': '#3F4942',
+        'light-outline': '#6F7A71',
+        'light-outline-variant': '#BFC9C0',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#F0F1F3',
+        'light-inverse-primary': '#8AD7A9',
+        'dark-primary': '#66C0F4',
+        'dark-on-primary': '#0B1926',
+        'dark-primary-container': '#1B4965',
+        'dark-on-primary-container': '#CBE8FA',
+        'dark-secondary': '#7986F7',
+        'dark-on-secondary': '#0E1338',
+        'dark-secondary-container': '#323B76',
+        'dark-on-secondary-container': '#E0E4FF',
+        'dark-tertiary': '#A78BFA',
+        'dark-on-tertiary': '#1E103C',
+        'dark-tertiary-container': '#3B2866',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#F87171',
+        'dark-on-error': '#3F0A0A',
+        'dark-error-container': '#691B1B',
+        'dark-on-error-container': '#FECACA',
+        'dark-background': '#171A21',
+        'dark-on-background': '#E6EDF3',
+        'dark-surface': '#1E2128',
+        'dark-surface-dim': '#14171D',
+        'dark-surface-bright': '#343946',
+        'dark-surface-container-lowest': '#171A21',
+        'dark-surface-container-low': '#232730',
+        'dark-surface-container': '#2B2F3A',
+        'dark-surface-container-high': '#343946',
+        'dark-surface-container-highest': '#3E4454',
+        'dark-on-surface': '#E6EDF3',
+        'dark-surface-variant': '#2B2F3A',
+        'dark-on-surface-variant': '#9BA6B8',
+        'dark-outline': '#6B7588',
+        'dark-outline-variant': '#343A48',
+        'dark-inverse-surface': '#E6EDF3',
+        'dark-inverse-on-surface': '#171A21',
+        'dark-inverse-primary': '#1B4965',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Top Word/Excel Ribbon & Formula Bar (Shell Parity) -->
+  <header class="bg-dark-surface-container-lowest border-b border-dark-outline-variant sticky top-0 z-30">
+    <div class="flex items-center justify-between px-gutter-lg py-gutter-sm border-b border-dark-outline-variant bg-dark-surface-container-low">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm bg-dark-primary text-dark-on-primary px-gutter-sm py-gutter-xs rounded">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">DS METEOR</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Dziennik Operacyjny Recepcji</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">ul. Uniwersytetu Poznańskiego 9 · Recepcja 24/7</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs bg-dark-surface-container-lowest border border-dark-outline-variant rounded px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">badge</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Zmiana: Anna K.</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">07:00–19:00</span>
+        </div>
+
+        <button id="btn-add-key-holder" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-primary text-dark-on-primary hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dodaj uprawnienie</span>
+        </button>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- Main Desktop Shell -->
+  <div class="flex-1 flex min-h-0">
+
+    <!-- Left Discord-Style Channel Rail (Shell Parity) -->
+    <aside class="w-60 shrink-0 bg-dark-surface-container-low border-r border-dark-outline-variant flex flex-col justify-between p-gutter-sm">
+      <nav aria-label="Kanały recepcji" class="flex flex-col gap-gutter-md">
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Operacje i Mapa</p>
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="BuildingMap.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">map</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">mapa-budynku</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm bg-dark-surface-container-lowest text-dark-on-surface">5P</span>
+            </a>
+            <a href="StudentRosterGuestLog.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">group</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">mieszkańcy</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">142</span>
+            </a>
+            <a href="StudentRosterGuestLog.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">rejestr-gości</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">6</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Obiekt i Klucze</p>
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="RoomFaultsMaintenance.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">build</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">usterki-pokoi</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm bg-dark-error-container text-dark-on-error-container tabular-nums">5</span>
+            </a>
+            <a href="PitchScheduleLostCards.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">sports_soccer</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">grafik-boiska</span>
+              </span>
+            </a>
+            <a href="LostKeyCards.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">credit_card_off</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">zgubione-karty</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">3</span>
+            </a>
+            <div aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">vpn_key</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">klucze-radio-sala</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Recepcja</p>
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="StaffHandoverPasswords.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">hasła-systemowe</span>
+              </span>
+            </a>
+            <a href="StaffHandoverPasswords.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">dziennik-zmiany</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm bg-dark-secondary text-dark-on-secondary">NOWE</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="mt-gutter-lg p-gutter-sm bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant mb-gutter-xs">Tel. Recepcja</p>
+        <p data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">61 829 59 99</p>
+        <p data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">61 829 59 98</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace: Two Columns (Radio Key | Assembly Key) -->
+    <main class="flex-1 p-gutter-lg overflow-y-auto bg-dark-surface flex flex-col gap-gutter-lg">
+
+      <div>
+        <h2 id="heading-keys" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Dostęp do Kluczy: Radio Meteor i Sala Obrad</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Listy upoważnionych studentów do klucza studia Radio Meteor oraz Sali Obrad. Dodawaj lub usuwaj uprawnienia.</p>
+      </div>
+
+      <div class="grid grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Column 1: Radio Meteor Key -->
+        <section aria-labelledby="heading-radio-key" class="col-span-6 flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">radio</span>
+              <h3 id="heading-radio-key" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Klucz Radio Meteor</h3>
+              <span id="radio-count-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-low border border-dark-outline-variant tabular-nums">3 studentów</span>
+            </div>
+            <button type="button" onclick="openKeyModalFor(&#39;radio&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span>Dodaj studenta</span>
+            </button>
+          </div>
+
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-dark-surface-container border-b border-dark-outline-variant text-center">
+                  <th class="w-10 px-gutter-xs py-gutter-sm border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">#</th>
+                  <th class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant text-left">Imię i nazwisko</th>
+                  <th class="w-28 px-gutter-md py-gutter-sm font-mono text-label-sm text-dark-on-surface-variant">Akcja</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-radio-keys" class="divide-y divide-dark-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Column 2: Assembly Room Key -->
+        <section aria-labelledby="heading-assembly-key" class="col-span-6 flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-dark-secondary" aria-hidden="true">meeting_room</span>
+              <h3 id="heading-assembly-key" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Klucz Sala Obrad</h3>
+              <span id="assembly-count-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-low border border-dark-outline-variant tabular-nums">3 studentów</span>
+            </div>
+            <button type="button" onclick="openKeyModalFor(&#39;assembly&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span>Dodaj studenta</span>
+            </button>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-dark-surface-container border-b border-dark-outline-variant text-center">
+                  <th class="w-10 px-gutter-xs py-gutter-sm border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">#</th>
+                  <th class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant text-left">Imię i nazwisko</th>
+                  <th class="w-28 px-gutter-md py-gutter-sm font-mono text-label-sm text-dark-on-surface-variant">Akcja</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-assembly-keys" class="divide-y divide-dark-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Authorize Key Modal -->
+  <div id="key-modal" hidden class="fixed inset-0 z-50 bg-dark-inverse-surface/40 flex items-center justify-center p-gutter-lg">
+    <div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-lg shadow-lg w-full max-w-md p-gutter-lg">
+      <div class="flex items-center justify-between pb-gutter-sm mb-gutter-md border-b border-dark-outline-variant">
+        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Dodaj studenta do klucza</h3>
+        <button id="btn-close-key" type="button" aria-label="Zamknij okno" class="p-gutter-xs rounded hover:bg-dark-surface-container-low text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="block">
+          <span class="font-label text-label-lg text-dark-on-surface">Imię i nazwisko studenta</span>
+          <input id="inp-key-person" type="text" placeholder="np. Jan Kowalczyk" class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container-low font-body text-body-md">
+        </label>
+        <label class="block">
+          <span class="font-label text-label-lg text-dark-on-surface">Klucz</span>
+          <select id="inp-key-target" class="mt-gutter-xs w-full rounded border border-dark-outline-variant bg-dark-surface-container-low font-body text-body-md">
+            <option value="radio">Klucz Radio Meteor</option>
+            <option value="assembly">Klucz Sala Obrad</option>
+          </select>
+        </label>
+        <div class="flex justify-end gap-gutter-sm mt-gutter-md">
+          <button id="btn-cancel-key" type="button" class="px-gutter-md py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest font-label text-label-lg text-dark-on-surface">Anuluj</button>
+          <button id="btn-save-key" type="button" class="px-gutter-md py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">Dodaj studenta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const radioHolders = [
+      { person: 'Mikołaj Kaczmarek' },
+      { person: 'Weronika Lis' },
+      { person: 'Jakub Zieliński' }
+    ];
+
+    const assemblyHolders = [
+      { person: 'Mikołaj Kaczmarek' },
+      { person: 'Michał Szymański' },
+      { person: 'Kacper Nowak' }
+    ];
+
+    window.removeKeyHolder = function(listName, idx) {
+      const list = listName === 'radio' ? radioHolders : assemblyHolders;
+      list.splice(idx, 1);
+      renderKeys();
+    };
+
+    function renderList(list, listName, tbodyId, badgeId) {
+      document.getElementById(badgeId).textContent = `${list.length} studentów`;
+
+      document.getElementById(tbodyId).innerHTML = list.map((k, i) => {
+        const realIdx = list.indexOf(k);
+        return `
+          <tr class="hover:bg-dark-surface-container-low">
+            <td class="px-gutter-xs py-gutter-sm border-r border-dark-outline-variant bg-dark-surface-container-low text-center font-mono text-label-sm text-dark-on-surface-variant tabular-nums">${i + 1}</td>
+            <td class="px-gutter-md py-gutter-sm border-r border-dark-outline-variant font-body text-body-md text-dark-on-surface">${k.person}</td>
+            <td class="px-gutter-md py-gutter-sm text-center">
+              <button type="button" onclick="removeKeyHolder('${listName}', ${realIdx})" class="px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:bg-dark-error-container hover:text-dark-on-error-container font-label text-label-sm text-dark-error">Usuń</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderKeys() {
+      renderList(radioHolders, 'radio', 'tbody-radio-keys', 'radio-count-badge');
+      renderList(assemblyHolders, 'assembly', 'tbody-assembly-keys', 'assembly-count-badge');
+    }
+
+    const keyModal = document.getElementById('key-modal');
+    const openKeyModal = () => keyModal.removeAttribute('hidden');
+    const closeKeyModal = () => keyModal.setAttribute('hidden', '');
+    window.openKeyModalFor = (target) => {
+      document.getElementById('inp-key-target').value = target;
+      openKeyModal();
+    };
+    document.getElementById('btn-add-key-holder').addEventListener('click', () => openKeyModalFor('radio'));
+    document.getElementById('btn-close-key').addEventListener('click', closeKeyModal);
+    document.getElementById('btn-cancel-key').addEventListener('click', closeKeyModal);
+    document.getElementById('btn-save-key').addEventListener('click', () => {
+      const person = document.getElementById('inp-key-person').value.trim();
+      const target = document.getElementById('inp-key-target').value;
+      if (!person) return;
+      if (target === 'radio') radioHolders.unshift({ person });
+      if (target === 'assembly') assemblyHolders.unshift({ person });
+      document.getElementById('inp-key-person').value = '';
+      closeKeyModal();
+      renderKeys();
+    });
+
+    renderKeys();
+  </script>
+
+
+</body></html>

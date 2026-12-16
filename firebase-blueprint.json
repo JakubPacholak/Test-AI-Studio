@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "Resident": {
+      "room": "string",
+      "wing": "string",
+      "floor": "number",
+      "type": "string",
+      "name": "string",
+      "ethnicity": "string",
+      "card": "string",
+      "gymCard": "string",
+      "status": "string"
+    },
+    "Fault": {
+      "date": "string",
+      "room": "string",
+      "wing": "string",
+      "desc": "string",
+      "when": "string",
+      "consent": "string",
+      "staff": "string",
+      "status": "string"
+    },
+    "Guest": {
+      "surname": "string",
+      "firstName": "string",
+      "nat": "string",
+      "roomType": "string",
+      "room": "string",
+      "wing": "string"
+    },
+    "HandoverItem": {
+      "date": "string",
+      "time": "string",
+      "desc": "string",
+      "author": "string",
+      "remarks": "string"
+    }
+  },
+  "firestore": {
+    "residents": {
+      "schema": "Resident"
+    },
+    "faults": {
+      "schema": "Fault"
+    },
+    "guests": {
+      "schema": "Guest"
+    },
+    "handover": {
+      "schema": "HandoverItem"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /test/connection {
+      allow read, write: if true;
+    }
+    match /residents/{docId} {
+      allow read, write: if true;
+    }
+    match /faults/{docId} {
+      allow read, write: if true;
+    }
+    match /guests/{docId} {
+      allow read, write: if true;
+    }
+    match /handover/{docId} {
+      allow read, write: if true;
+    }
+  }
+}
