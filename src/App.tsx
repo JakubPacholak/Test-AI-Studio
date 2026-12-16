@@ -977,6 +977,8 @@ export default function App() {
   const [faultCommentDraft, setFaultCommentDraft] = useState<string>('');
   const [isEditingFaultDesc, setIsEditingFaultDesc] = useState<boolean>(false);
   const [faultDescDraft, setFaultDescDraft] = useState<string>('');
+  const [handoverCommentTargetId, setHandoverCommentTargetId] = useState<string | null>(null);
+  const [handoverCommentDraft, setHandoverCommentDraft] = useState<string>('');
 
   // Pitch Calendar States (06:00–22:00)
   const [pitchCalendarMonth, setPitchCalendarMonth] = useState<string>(() => getCurrentMonthKey());
@@ -4996,7 +4998,7 @@ export default function App() {
                         <tr>
                           <th className="w-10 px-2 py-2 border-r border-[#343A48] text-center font-mono">#</th>
                           <th className="px-3 py-2 text-left font-mono">Imię i nazwisko</th>
-                          <th className="w-20 py-2 text-center font-mono">Akcja</th>
+                          {isAdmin && <th className="w-20 py-2 text-center font-mono">Akcja</th>}
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#343A48]">
@@ -5004,14 +5006,17 @@ export default function App() {
                           <tr key={k.id} className="hover:bg-[#232730]">
                             <td className="px-2 py-2 border-r border-[#343A48] text-center font-mono text-[#9BA6B8]">{i + 1}</td>
                             <td className="px-3 py-2 font-medium">{k.person}</td>
-                            <td className="py-2 text-center">
-                              <button
-                                onClick={() => setRadioKeys(prev => prev.filter(item => item.id !== k.id))}
-                                className="px-2 py-0.5 rounded bg-[#691B1B] text-[#FECACA] text-[11px]"
-                              >
-                                Usuń
-                              </button>
-                            </td>
+                            {isAdmin && (
+                              <td className="py-2 text-center">
+                                <button
+                                  type="button"
+                                  onClick={() => setRadioKeys(prev => prev.filter(item => item.id !== k.id))}
+                                  className="px-2 py-0.5 rounded bg-[#691B1B] text-[#FECACA] text-[11px] cursor-pointer hover:bg-[#7F1D1D]"
+                                >
+                                  Usuń
+                                </button>
+                              </td>
+                            )}
                           </tr>
                         ))}
                       </tbody>
@@ -5040,7 +5045,7 @@ export default function App() {
                         <tr>
                           <th className="w-10 px-2 py-2 border-r border-[#343A48] text-center font-mono">#</th>
                           <th className="px-3 py-2 text-left font-mono">Imię i nazwisko</th>
-                          <th className="w-20 py-2 text-center font-mono">Akcja</th>
+                          {isAdmin && <th className="w-20 py-2 text-center font-mono">Akcja</th>}
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#343A48]">
@@ -5048,14 +5053,17 @@ export default function App() {
                           <tr key={k.id} className="hover:bg-[#232730]">
                             <td className="px-2 py-2 border-r border-[#343A48] text-center font-mono text-[#9BA6B8]">{i + 1}</td>
                             <td className="px-3 py-2 font-medium">{k.person}</td>
-                            <td className="py-2 text-center">
-                              <button
-                                onClick={() => setAssemblyKeys(prev => prev.filter(item => item.id !== k.id))}
-                                className="px-2 py-0.5 rounded bg-[#691B1B] text-[#FECACA] text-[11px]"
-                              >
-                                Usuń
-                              </button>
-                            </td>
+                            {isAdmin && (
+                              <td className="py-2 text-center">
+                                <button
+                                  type="button"
+                                  onClick={() => setAssemblyKeys(prev => prev.filter(item => item.id !== k.id))}
+                                  className="px-2 py-0.5 rounded bg-[#691B1B] text-[#FECACA] text-[11px] cursor-pointer hover:bg-[#7F1D1D]"
+                                >
+                                  Usuń
+                                </button>
+                              </td>
+                            )}
                           </tr>
                         ))}
                       </tbody>
@@ -5215,10 +5223,61 @@ export default function App() {
                         <td className="px-4 py-2.5 border-r border-[#343A48] font-mono text-center tabular-nums">{h.date}</td>
                         <td className="px-3 py-2.5 border-r border-[#343A48] font-mono text-right tabular-nums">{h.time}</td>
                         <td className="px-4 py-2.5 border-r border-[#343A48] text-[#E6EDF3]">
-                          {h.desc}
+                          <div>{h.desc}</div>
                           {h.comments && h.comments.map((c, ci) => (
-                            <div key={ci} className="text-[#F87171] text-[11px] mt-1">↳ [Kom. {c.author}]: {c.text}</div>
+                            <div key={ci} className="text-[#F87171] text-[11px] mt-1">
+                              ↳ [Kom. {c.author}{c.time ? ` · ${c.time}` : ''}]: {c.text}
+                            </div>
                           ))}
+                          {handoverCommentTargetId === h.id && (
+                            <form
+                              onSubmit={e => {
+                                e.preventDefault();
+                                const trimmed = handoverCommentDraft.trim();
+                                if (!trimmed) return;
+                                const now = new Date();
+                                const pad = (n: number) => String(n).padStart(2, '0');
+                                const time = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+                                setHandover(prev =>
+                                  prev.map(item =>
+                                    item.id === h.id
+                                      ? { ...item, comments: [...(item.comments || []), { author: activeUserName, time, text: trimmed }] }
+                                      : item
+                                  )
+                                );
+                                setHandoverCommentDraft('');
+                                setHandoverCommentTargetId(null);
+                              }}
+                              className="mt-2 flex flex-wrap items-center gap-1.5"
+                            >
+                              <input
+                                type="text"
+                                autoFocus
+                                value={handoverCommentDraft}
+                                onChange={e => setHandoverCommentDraft(e.target.value)}
+                                placeholder="Wpisz komentarz do wpisu..."
+                                aria-label="Treść komentarza do wpisu"
+                                className="flex-1 min-w-[200px] bg-[#171A21] border border-[#F87171]/60 focus:border-[#F87171] outline-none rounded px-2.5 py-1 text-xs text-[#E6EDF3]"
+                              />
+                              <button
+                                type="submit"
+                                disabled={!handoverCommentDraft.trim()}
+                                className="px-2.5 py-1 rounded bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold text-[11px] disabled:opacity-40 cursor-pointer"
+                              >
+                                Dodaj komentarz
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setHandoverCommentTargetId(null);
+                                  setHandoverCommentDraft('');
+                                }}
+                                className="px-2 py-1 rounded bg-[#232730] border border-[#343A48] text-[#9BA6B8] hover:text-[#E6EDF3] text-[11px] cursor-pointer"
+                              >
+                                Anuluj
+                              </button>
+                            </form>
+                          )}
                         </td>
                         <td className="px-4 py-2.5 border-r border-[#343A48]">
                           <span className={`px-2 py-0.5 rounded text-[11px] font-bold ${h.auto ? 'bg-[#323B76] text-[#E0E4FF]' : (h.role === 'adm' ? 'bg-[#422B08] text-[#FDE68A]' : 'bg-[#143D28] text-[#86EFAC]')}`}>
@@ -5229,19 +5288,29 @@ export default function App() {
                         <td className="px-4 py-2.5 text-center">
                           <div className="flex items-center justify-center gap-1.5">
                             <button
+                              type="button"
                               onClick={() => {
-                                const txt = prompt('Dodaj komentarz (czerwony) do wpisu:');
-                                if (!txt || !txt.trim()) return;
-                                setHandover(prev => prev.map(item => item.id === h.id ? { ...item, comments: [...(item.comments || []), { author: activeUserName, text: txt.trim() }] } : item));
+                                if (handoverCommentTargetId === h.id) {
+                                  setHandoverCommentTargetId(null);
+                                  setHandoverCommentDraft('');
+                                } else {
+                                  setHandoverCommentTargetId(h.id);
+                                  setHandoverCommentDraft('');
+                                }
                               }}
-                              className="px-2 py-1 bg-[#232730] border border-[#343A48] hover:bg-[#691B1B] text-[#F87171] rounded text-[11px]"
+                              className={`px-2 py-1 border rounded text-[11px] cursor-pointer transition-colors ${
+                                handoverCommentTargetId === h.id
+                                  ? 'bg-[#691B1B] border-[#F87171] text-[#FECACA]'
+                                  : 'bg-[#232730] border-[#343A48] hover:bg-[#691B1B] text-[#F87171]'
+                              }`}
                             >
                               Komentuj
                             </button>
                             {isAdmin && (
                               <button
+                                type="button"
                                 onClick={() => setHandover(prev => prev.filter(item => item.id !== h.id))}
-                                className="p-1 bg-[#232730] border border-[#343A48] hover:bg-[#691B1B] text-[#F87171] rounded"
+                                className="p-1 bg-[#232730] border border-[#343A48] hover:bg-[#691B1B] text-[#F87171] rounded cursor-pointer"
                                 title="Usuń wpis (ADM)"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
