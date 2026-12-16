@@ -6,6 +6,11 @@ import { fileURLToPath } from 'node:url';
 import { GoogleGenAI, Type } from '@google/genai';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { createServer as createViteServer } from 'vite';
+import {
+  DEFAULT_APP_CONFIG,
+  sanitizeAppConfig,
+  type AppCustomizationConfig
+} from './src/utils/devConfig';
 
 const geminiApiKey = process.env.GEMINI_API_KEY?.trim() || '';
 const ai = geminiApiKey
@@ -31,7 +36,15 @@ interface ClaimedAdmHash {
   hashHex: string;
 }
 
+interface ClaimedDevCredentials {
+  username: string;
+  salt: string;
+  hashHex: string;
+}
+
 let claimedAdmHash: ClaimedAdmHash | null = null;
+let claimedDevCredentials: ClaimedDevCredentials | null = null;
+let appConfigStore: AppCustomizationConfig = sanitizeAppConfig(DEFAULT_APP_CONFIG);
 
 // Simple per-IP login rate limiter
 const loginAttempts = new Map<string, { count: number; resetAt: number }>();
@@ -54,6 +67,15 @@ function getEnvPasscode(): string {
   return process.env.ADM_PASSCODE?.trim() || '';
 }
 
+function getEnvDevCredentials(): { username: string; hasCustomUsername: boolean; passcode: string } {
+  const customUser = process.env.DEV_USERNAME?.trim() || '';
+  return {
+    username: (customUser || 'developer').toLowerCase(),
+    hasCustomUsername: Boolean(customUser),
+    passcode: process.env.DEV_PASSCODE?.trim() || ''
+  };
+}
+
 function getAuthMode(): { configured: boolean; mode: 'env' | 'claimed' | 'unclaimed' } {
   if (getEnvPasscode()) {
     return { configured: true, mode: 'env' };
@@ -64,41 +86,59 @@ function getAuthMode(): { configured: boolean; mode: 'env' | 'claimed' | 'unclai
   return { configured: false, mode: 'unclaimed' };
 }
 
+function getDevAuthMode(): { configured: boolean; mode: 'env' | 'claimed' | 'unclaimed'; hasCustomUsername: boolean } {
+  const envDev = getEnvDevCredentials();
+  if (envDev.passcode) {
+    return { configured: true, mode: 'env', hasCustomUsername: envDev.hasCustomUsername };
+  }
+  if (claimedDevCredentials) {
+    return { configured: true, mode: 'claimed', hasCustomUsername: true };
+  }
+  return { configured: false, mode: 'unclaimed', hasCustomUsername: false };
+}
+
 function constantTimeMatchStrings(a: string, b: string): boolean {
   const ha = crypto.createHash('sha256').update(a, 'utf8').digest();
   const hb = crypto.createHash('sha256').update(b, 'utf8').digest();
   return crypto.timingSafeEqual(ha, hb);
 }
 
-function signAdmToken(): { token: string; expiresAt: number } {
+function signRoleToken(role: 'adm' | 'dev', username?: string): { token: string; expiresAt: number } {
   const now = Date.now();
   const expiresAt = now + 12 * 60 * 60 * 1000;
   const payload = Buffer.from(
-    JSON.stringify({ role: 'adm', iat: now, exp: expiresAt, jti: crypto.randomUUID() }),
+    JSON.stringify({ role, username: username || role, iat: now, exp: expiresAt, jti: crypto.randomUUID() }),
     'utf8'
   ).toString('base64url');
   const sig = crypto.createHmac('sha256', SESSION_SIGNING_KEY).update(payload).digest('base64url');
   return { token: `${payload}.${sig}`, expiresAt };
 }
 
-function verifyAdmToken(token: string): boolean {
+function verifyRoleToken(token: string): { valid: boolean; role?: 'adm' | 'dev'; username?: string } {
   const parts = token.split('.');
-  if (parts.length !== 2) return false;
+  if (parts.length !== 2) return { valid: false };
   const [payload, sig] = parts;
-  if (!payload || !sig) return false;
+  if (!payload || !sig) return { valid: false };
 
   const expectedSig = crypto.createHmac('sha256', SESSION_SIGNING_KEY).update(payload).digest('base64url');
   const sigBuf = Buffer.from(sig, 'utf8');
   const expectedBuf = Buffer.from(expectedSig, 'utf8');
   if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
-    return false;
+    return { valid: false };
   }
 
   try {
-    const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as { role?: string; exp?: number };
-    return parsed.role === 'adm' && typeof parsed.exp === 'number' && parsed.exp > Date.now();
+    const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as {
+      role?: string;
+      username?: string;
+      exp?: number;
+    };
+    if ((parsed.role === 'adm' || parsed.role === 'dev') && typeof parsed.exp === 'number' && parsed.exp > Date.now()) {
+      return { valid: true, role: parsed.role, username: parsed.username };
+    }
+    return { valid: false };
   } catch {
-    return false;
+    return { valid: false };
   }
 }
 
@@ -109,8 +149,24 @@ function requireAdmAuth(req: Request, res: Response, next: NextFunction): void {
     return;
   }
   const token = authHeader.slice(7).trim();
-  if (!verifyAdmToken(token)) {
-    res.status(401).json({ error: 'Sesja ADM wygasła lub token jest nieprawidłowy.' });
+  const verified = verifyRoleToken(token);
+  if (!verified.valid || (verified.role !== 'adm' && verified.role !== 'dev')) {
+    res.status(401).json({ error: 'Sesja wygasła lub token jest nieprawidłowy.' });
+    return;
+  }
+  next();
+}
+
+function requireDevAuth(req: Request, res: Response, next: NextFunction): void {
+  const authHeader = req.headers.authorization || '';
+  if (!authHeader.startsWith('Bearer ')) {
+    res.status(401).json({ error: 'Wymagane uwierzytelnienie konta Developer.' });
+    return;
+  }
+  const token = authHeader.slice(7).trim();
+  const verified = verifyRoleToken(token);
+  if (!verified.valid || verified.role !== 'dev') {
+    res.status(403).json({ error: 'Dostęp wyłącznie dla zalogowanego konta Developer.' });
     return;
   }
   next();
@@ -190,7 +246,7 @@ async function startServer() {
     const derived = crypto.scryptSync(password, salt, 64);
     claimedAdmHash = { salt, hashHex: derived.toString('hex') };
 
-    const { token, expiresAt } = signAdmToken();
+    const { token, expiresAt } = signRoleToken('adm');
     res.status(201).json({ token, expiresAt, mode: 'claimed' });
   });
 
@@ -214,7 +270,7 @@ async function startServer() {
         res.status(401).json({ error: 'Nieprawidłowe hasło ADM.' });
         return;
       }
-      const { token, expiresAt } = signAdmToken();
+      const { token, expiresAt } = signRoleToken('adm');
       res.json({ token, expiresAt });
       return;
     }
@@ -231,8 +287,122 @@ async function startServer() {
       return;
     }
 
-    const { token, expiresAt } = signAdmToken();
+    const { token, expiresAt } = signRoleToken('adm');
     res.json({ token, expiresAt });
+  });
+
+  // Developer Auth Status
+  app.get('/api/auth/dev-status', (_req, res) => {
+    res.json(getDevAuthMode());
+  });
+
+  // One-time Developer Login & Password Claim (only when DEV_PASSCODE env var is unset and not yet claimed)
+  app.post('/api/auth/dev-claim', (req, res) => {
+    const ip = req.ip || 'unknown';
+    if (!checkRateLimit(ip)) {
+      res.status(429).json({ error: 'Zbyt wiele prób. Odczekaj kilka minut.' });
+      return;
+    }
+
+    const status = getDevAuthMode();
+    if (status.configured) {
+      res.status(409).json({ error: 'Konto Developer jest już skonfigurowane.' });
+      return;
+    }
+
+    const rawUsername = typeof req.body?.username === 'string' ? req.body.username.trim() : '';
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+    if (rawUsername.length < 3 || rawUsername.length > 48 || !/^[a-zA-Z0-9._-]+$/.test(rawUsername)) {
+      res.status(400).json({ error: 'Login Developer musi mieć 3–48 znaków (litery, cyfry, . _ -).' });
+      return;
+    }
+    if (password.length < 6 || password.length > 128) {
+      res.status(400).json({ error: 'Hasło Developer musi mieć od 6 do 128 znaków.' });
+      return;
+    }
+
+    const normalizedUser = rawUsername.toLowerCase();
+    const salt = crypto.randomBytes(16).toString('hex');
+    const derived = crypto.scryptSync(password, salt, 64);
+    claimedDevCredentials = { username: normalizedUser, salt, hashHex: derived.toString('hex') };
+
+    const { token, expiresAt } = signRoleToken('dev', rawUsername);
+    res.status(201).json({ token, expiresAt, username: rawUsername, mode: 'claimed' });
+  });
+
+  // Developer Login (verifies login + password against DEV_USERNAME/DEV_PASSCODE env first, then claimed fallback hash)
+  app.post('/api/auth/dev-login', (req, res) => {
+    const ip = req.ip || 'unknown';
+    if (!checkRateLimit(ip)) {
+      res.status(429).json({ error: 'Zbyt wiele prób logowania. Odczekaj kilka minut.' });
+      return;
+    }
+
+    const rawUsername = typeof req.body?.username === 'string' ? req.body.username.trim() : '';
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+    const envDev = getEnvDevCredentials();
+
+    if (!password || password.length > 128 || rawUsername.length > 48) {
+      res.status(400).json({ error: 'Podaj login i hasło konta Developer.' });
+      return;
+    }
+
+    if (envDev.passcode) {
+      if (envDev.hasCustomUsername && !rawUsername) {
+        res.status(400).json({ error: 'Podaj login i hasło konta Developer.' });
+        return;
+      }
+      const normalizedUser = (rawUsername || 'developer').toLowerCase();
+      const userOk = envDev.hasCustomUsername ? constantTimeMatchStrings(normalizedUser, envDev.username) : true;
+      const passOk = constantTimeMatchStrings(password, envDev.passcode);
+      if (!userOk || !passOk) {
+        res.status(401).json({ error: 'Nieprawidłowy login lub hasło Developer.' });
+        return;
+      }
+      const displayUser = rawUsername || 'developer';
+      const { token, expiresAt } = signRoleToken('dev', displayUser);
+      res.json({ token, expiresAt, username: displayUser });
+      return;
+    }
+
+    if (!rawUsername) {
+      res.status(400).json({ error: 'Podaj login i hasło konta Developer.' });
+      return;
+    }
+
+    const normalizedUser = rawUsername.toLowerCase();
+    if (!claimedDevCredentials) {
+      res.status(400).json({ error: 'Konto Developer nie zostało jeszcze skonfigurowane.' });
+      return;
+    }
+
+    const userOk = constantTimeMatchStrings(normalizedUser, claimedDevCredentials.username);
+    const derived = crypto.scryptSync(password, claimedDevCredentials.salt, 64);
+    const storedBuf = Buffer.from(claimedDevCredentials.hashHex, 'hex');
+    const passOk = derived.length === storedBuf.length && crypto.timingSafeEqual(derived, storedBuf);
+    if (!userOk || !passOk) {
+      res.status(401).json({ error: 'Nieprawidłowy login lub hasło Developer.' });
+      return;
+    }
+
+    const { token, expiresAt } = signRoleToken('dev', rawUsername);
+    res.json({ token, expiresAt, username: rawUsername });
+  });
+
+  // App Customization Config (Read public so all users see custom branding/colors/buttons; Write strictly Developer-only)
+  app.get('/api/config/theme', (_req, res) => {
+    res.json({ config: appConfigStore });
+  });
+
+  app.put('/api/config/theme', requireDevAuth, (req, res) => {
+    const nextConfig = sanitizeAppConfig(req.body?.config);
+    appConfigStore = nextConfig;
+    res.json({ ok: true, config: appConfigStore });
+  });
+
+  app.post('/api/config/theme/reset', requireDevAuth, (_req, res) => {
+    appConfigStore = sanitizeAppConfig(DEFAULT_APP_CONFIG);
+    res.json({ ok: true, config: appConfigStore });
   });
 
   app.get('/api/auth/verify', requireAdmAuth, (_req, res) => {

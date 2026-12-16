@@ -2,11 +2,62 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --dev-bg-base: #171A21;
+  --dev-bg-main: #1E2128;
+  --dev-bg-panel: #232730;
+  --dev-border: #343A48;
+  --dev-accent: #66C0F4;
+  --dev-accent-text: #0B1926;
+  --dev-active-nav: #323B76;
+  --dev-text-primary: #E6EDF3;
+  --dev-text-muted: #9BA6B8;
+  --dev-vacant-bg: #143D28;
+  --dev-danger-bg: #691B1B;
+}
+
 @layer base {
   body {
     font-family: 'IBM Plex Sans', sans-serif;
-    background-color: #171A21;
-    color: #E6EDF3;
+    background-color: var(--dev-bg-base);
+    color: var(--dev-text-primary);
   }
 }
 
+/* Live Developer Theme Overrides (activated via validated #RRGGBB CSS vars on html[data-custom-theme="true"]) */
+html[data-custom-theme="true"] .bg-\[\#171A21\] {
+  background-color: var(--dev-bg-base) !important;
+}
+html[data-custom-theme="true"] .bg-\[\#1E2128\] {
+  background-color: var(--dev-bg-main) !important;
+}
+html[data-custom-theme="true"] .bg-\[\#232730\] {
+  background-color: var(--dev-bg-panel) !important;
+}
+html[data-custom-theme="true"] .border-\[\#343A48\] {
+  border-color: var(--dev-border) !important;
+}
+html[data-custom-theme="true"] .bg-\[\#66C0F4\] {
+  background-color: var(--dev-accent) !important;
+}
+html[data-custom-theme="true"] .text-\[\#0B1926\] {
+  color: var(--dev-accent-text) !important;
+}
+html[data-custom-theme="true"] .text-\[\#66C0F4\] {
+  color: var(--dev-accent) !important;
+}
+html[data-custom-theme="true"] .bg-\[\#323B76\] {
+  background-color: var(--dev-active-nav) !important;
+}
+html[data-custom-theme="true"] .text-\[\#E6EDF3\] {
+  color: var(--dev-text-primary) !important;
+}
+html[data-custom-theme="true"] .text-\[\#9BA6B8\] {
+  color: var(--dev-text-muted) !important;
+}
+html[data-custom-theme="true"] .bg-\[\#143D28\] {
+  background-color: var(--dev-vacant-bg) !important;
+}
+html[data-custom-theme="true"] .bg-\[\#691B1B\] {
+  background-color: var(--dev-danger-bg) !important;
+}

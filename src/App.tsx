@@ -43,10 +43,21 @@ import {
   MessageSquare,
   ChevronLeft,
   ChevronRight,
-  Bell
+  Bell,
+  Code2,
+  Eye,
+  EyeOff
 } from 'lucide-react';
+import { DeveloperStudio } from './components/DeveloperStudio';
+import {
+  DEFAULT_APP_CONFIG,
+  isCustomThemeActive,
+  isValidHexColor,
+  sanitizeAppConfig,
+  type AppCustomizationConfig
+} from './utils/devConfig';
 
-type AccountRole = 'reception' | 'adm' | 'technician';
+type AccountRole = 'reception' | 'adm' | 'technician' | 'dev';
 type ReceptionShiftId = '06-14' | '14-22' | '22-06';
 type DayKey = 'Pn' | 'Wt' | 'Sr' | 'Cz' | 'Pt' | 'So' | 'Nd';
 type MonthlyCellCode = '' | '6' | '14' | '22' | 'u';
@@ -873,7 +884,7 @@ const INITIAL_HANDOVER: HandoverItem[] = [
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'map' | 'residents' | 'guests' | 'gym' | 'faults' | 'pitch' | 'lost-cards' | 'special-keys' | 'passwords' | 'handover' | 'shifts'>('map');
+  const [activeTab, setActiveTab] = useState<'map' | 'residents' | 'guests' | 'gym' | 'faults' | 'pitch' | 'lost-cards' | 'special-keys' | 'passwords' | 'handover' | 'shifts' | 'dev-studio'>('map');
   
   // States
   const [residents, setResidents] = useState<ResidentItem[]>(INITIAL_RESIDENTS);
@@ -891,44 +902,79 @@ export default function App() {
   const [passwords, setPasswords] = useState(INITIAL_PASSWORDS);
   const [handover, setHandover] = useState<HandoverItem[]>(INITIAL_HANDOVER);
 
-  // Configurable Student House Name & Address (editable by ADM, persisted in localStorage)
-  const [dormName, setDormName] = useState<string>(() => {
+  // Configurable Student House Identity, Buttons & Theme Colors (managed in Developer Studio & synced with server)
+  const [appConfig, setAppConfig] = useState<AppCustomizationConfig>(() => {
     try {
-      const saved = window.localStorage.getItem('dorm_house_name_v1');
-      if (saved && saved.trim()) return saved.trim();
+      const savedRaw = window.localStorage.getItem('dorm_app_config_v1');
+      if (savedRaw) {
+        return sanitizeAppConfig(JSON.parse(savedRaw));
+      }
+      const legacyName = window.localStorage.getItem('dorm_house_name_v1');
+      const legacyAddr = window.localStorage.getItem('dorm_house_address_v1');
+      if (legacyName || legacyAddr) {
+        return sanitizeAppConfig({
+          ...DEFAULT_APP_CONFIG,
+          dormName: legacyName || DEFAULT_DORM_NAME,
+          dormAddress: legacyAddr || DEFAULT_DORM_ADDRESS
+        });
+      }
     } catch {
       // ignore storage errors
     }
-    return DEFAULT_DORM_NAME;
-  });
-  const [dormAddress, setDormAddress] = useState<string>(() => {
-    try {
-      const saved = window.localStorage.getItem('dorm_house_address_v1');
-      if (saved && saved.trim()) return saved.trim();
-    } catch {
-      // ignore storage errors
-    }
-    return DEFAULT_DORM_ADDRESS;
+    return sanitizeAppConfig(DEFAULT_APP_CONFIG);
   });
 
+  const dormName = appConfig.dormName;
+  const dormAddress = appConfig.dormAddress;
+  const setDormName = (nextName: string) => setAppConfig(prev => ({ ...prev, dormName: nextName }));
+  const setDormAddress = (nextAddress: string) => setAppConfig(prev => ({ ...prev, dormAddress: nextAddress }));
+
   useEffect(() => {
-    const cleanName = dormName.trim() || DEFAULT_DORM_NAME;
-    const cleanAddr = dormAddress.trim() || DEFAULT_DORM_ADDRESS;
+    const cleanName = appConfig.dormName.trim() || DEFAULT_DORM_NAME;
+    const cleanAddr = appConfig.dormAddress.trim() || DEFAULT_DORM_ADDRESS;
     try {
-      window.localStorage.setItem('dorm_house_name_v1', cleanName);
-      window.localStorage.setItem('dorm_house_address_v1', cleanAddr);
+      window.localStorage.setItem('dorm_app_config_v1', JSON.stringify(appConfig));
     } catch {
       // ignore storage errors
     }
     document.title = `Panel Recepcji ${cleanName} — ${cleanAddr}`;
-  }, [dormName, dormAddress]);
 
-  const effectiveDormName = dormName.trim() || DEFAULT_DORM_NAME;
-  const effectiveDormAddress = dormAddress.trim() || DEFAULT_DORM_ADDRESS;
+    // Apply validated #RRGGBB theme colors to CSS custom properties safely
+    const rootEl = document.documentElement;
+    const c = appConfig.colors;
+    const varMap: Array<[string, string]> = [
+      ['--dev-bg-base', c.bgBase],
+      ['--dev-bg-main', c.bgMain],
+      ['--dev-bg-panel', c.bgPanel],
+      ['--dev-border', c.border],
+      ['--dev-accent', c.accent],
+      ['--dev-accent-text', c.accentText],
+      ['--dev-active-nav', c.activeNav],
+      ['--dev-text-primary', c.textPrimary],
+      ['--dev-text-muted', c.textMuted],
+      ['--dev-vacant-bg', c.vacantBg],
+      ['--dev-danger-bg', c.dangerBg]
+    ];
+    for (const [cssVar, hex] of varMap) {
+      if (isValidHexColor(hex)) {
+        rootEl.style.setProperty(cssVar, hex);
+      }
+    }
+    if (isCustomThemeActive(c)) {
+      rootEl.setAttribute('data-custom-theme', 'true');
+    } else {
+      rootEl.removeAttribute('data-custom-theme');
+    }
+  }, [appConfig]);
+
+  const effectiveDormName = appConfig.dormName.trim() || DEFAULT_DORM_NAME;
+  const effectiveDormAddress = appConfig.dormAddress.trim() || DEFAULT_DORM_ADDRESS;
+  const effectiveHeaderSubtitle = appConfig.headerSubtitle.trim() || DEFAULT_APP_CONFIG.headerSubtitle;
   const dormBadge = effectiveDormName.toUpperCase();
   const dormStreetOnly = effectiveDormAddress.replace(/\s+\d+[a-zA-Z0-9/-]*$/, '').trim() || effectiveDormAddress;
   const dormShortTitle = effectiveDormName.replace(/^DS\s+/i, '').trim();
-  const dormRadioName = dormShortTitle ? `Radio ${dormShortTitle}` : 'Radio Studenckie';
+  const dormRadioName = appConfig.radioNameOverride.trim() || (dormShortTitle ? `Radio ${dormShortTitle}` : 'Radio Studenckie');
+  const btnLabels = appConfig.buttons;
 
   // Map States (selectedRoom = null hides the popup modal until a room is clicked)
   const [activeFloor, setActiveFloor] = useState<number>(2);
@@ -1020,16 +1066,42 @@ export default function App() {
   const [scheduleSaveNotice, setScheduleSaveNotice] = useState<string>('');
   const [isAccountModalOpen, setIsAccountModalOpen] = useState<boolean>(false);
 
+  // Special Developer Authentication & Customization States (token held strictly in React memory)
+  const [devToken, setDevToken] = useState<string | null>(null);
+  const [devUsername, setDevUsername] = useState<string>('developer');
+  const [devAuthStatus, setDevAuthStatus] = useState<{ configured: boolean; mode: 'env' | 'claimed' | 'unclaimed'; hasCustomUsername?: boolean } | null>(null);
+  const [isDevLoginOpen, setIsDevLoginOpen] = useState<boolean>(false);
+  const [devLoginUsername, setDevLoginUsername] = useState<string>('');
+  const [devLoginPassword, setDevLoginPassword] = useState<string>('');
+  const [devLoginConfirm, setDevLoginConfirm] = useState<string>('');
+  const [showDevPassword, setShowDevPassword] = useState<boolean>(false);
+  const [devAuthError, setDevAuthError] = useState<string>('');
+  const [devAuthLoading, setDevAuthLoading] = useState<boolean>(false);
+  const [devConfigSaving, setDevConfigSaving] = useState<boolean>(false);
+  const [devConfigNotice, setDevConfigNotice] = useState<string>('');
+
   const fetchAdmStatusAndRoster = async () => {
     try {
-      const [statusRes, rosterRes, monthlyRes] = await Promise.all([
+      const [statusRes, devStatusRes, configRes, rosterRes, monthlyRes] = await Promise.all([
         fetch('/api/auth/adm-status'),
+        fetch('/api/auth/dev-status'),
+        fetch('/api/config/theme'),
         fetch('/api/shifts/schedule'),
         fetch('/api/shifts/monthly')
       ]);
       if (statusRes.ok) {
         const statusData = await statusRes.json();
         setAdmAuthStatus(statusData);
+      }
+      if (devStatusRes.ok) {
+        const devStatusData = await devStatusRes.json();
+        setDevAuthStatus(devStatusData);
+      }
+      if (configRes.ok) {
+        const cfgData = await configRes.json();
+        if (cfgData.config) {
+          setAppConfig(sanitizeAppConfig(cfgData.config));
+        }
       }
       if (rosterRes.ok) {
         const rosterData = await rosterRes.json();
@@ -1110,11 +1182,27 @@ export default function App() {
   );
   const isOnLiveShiftNow = scheduledNowRecId === loggedInRec.id;
 
-  const isAdmin = accountRole === 'adm' && Boolean(admToken);
-  const isTechnician = accountRole === 'technician';
-  const activeUserName = isAdmin ? admOperatorLabel : isTechnician ? `${loggedInTech.name} (Technik)` : loggedInRec.name;
-  const activeShiftHours = isAdmin ? '07:00–15:00' : isTechnician ? 'Serwis 07:00–15:00' : (myAssignedShiftToday ? myAssignedShiftToday.hours : liveShiftInfo.hours);
-  const activeScheduleSummary = isAdmin
+  const isDeveloper = accountRole === 'dev' && Boolean(devToken);
+  const isAdmin = (accountRole === 'adm' && Boolean(admToken)) || isDeveloper;
+  const isTechnician = accountRole === 'technician' || isDeveloper;
+  const activeAuthToken = isDeveloper ? devToken : admToken;
+  const activeUserName = isDeveloper
+    ? `DEV · ${devUsername}`
+    : isAdmin
+    ? admOperatorLabel
+    : isTechnician
+    ? `${loggedInTech.name} (Technik)`
+    : loggedInRec.name;
+  const activeShiftHours = isDeveloper
+    ? 'Full Access'
+    : isAdmin
+    ? '07:00–15:00'
+    : isTechnician
+    ? 'Serwis 07:00–15:00'
+    : (myAssignedShiftToday ? myAssignedShiftToday.hours : liveShiftInfo.hours);
+  const activeScheduleSummary = isDeveloper
+    ? 'Developer Studio · Pełna edycja'
+    : isAdmin
     ? 'Pn–Pt · 07:00–15:00'
     : isTechnician
     ? 'Serwis techniczny'
@@ -1677,21 +1765,120 @@ export default function App() {
     }
   };
 
+  const handleDevLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setDevAuthError('');
+    setDevAuthLoading(true);
+    try {
+      const isClaim = devAuthStatus?.configured === false;
+      const endpoint = isClaim ? '/api/auth/dev-claim' : '/api/auth/dev-login';
+      if (isClaim && devLoginPassword !== devLoginConfirm) {
+        setDevAuthError('Hasła nie są identyczne.');
+        setDevAuthLoading(false);
+        return;
+      }
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: devLoginUsername.trim(), password: devLoginPassword })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setDevAuthError(data.error || 'Błąd logowania do konta Developer.');
+        setDevAuthLoading(false);
+        return;
+      }
+      setDevToken(data.token);
+      setDevUsername(data.username || devLoginUsername.trim() || 'developer');
+      setAdmToken(null);
+      setAccountRole('dev');
+      setIsBossMode(true);
+      setIsAuthenticated(true);
+      setIsDevLoginOpen(false);
+      setIsAccountModalOpen(false);
+      setDevLoginPassword('');
+      setDevLoginConfirm('');
+      setDevAuthStatus({ configured: true, mode: data.mode || devAuthStatus?.mode || 'claimed' });
+      setActiveTab('dev-studio');
+    } catch {
+      setDevAuthError('Nie udało się połączyć z serwerem uwierzytelniania.');
+    } finally {
+      setDevAuthLoading(false);
+    }
+  };
+
+  const handleSaveDevConfig = async () => {
+    if (!isDeveloper || !devToken) return;
+    setDevConfigSaving(true);
+    setDevConfigNotice('');
+    try {
+      const sanitized = sanitizeAppConfig(appConfig);
+      const res = await fetch('/api/config/theme', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${devToken}`
+        },
+        body: JSON.stringify({ config: sanitized })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setDevConfigNotice(data.error || 'Błąd zapisu konfiguracji Developer.');
+        return;
+      }
+      if (data.config) {
+        setAppConfig(sanitizeAppConfig(data.config));
+      }
+      setDevConfigNotice('Zapisano konfigurację na serwerze — nazwa, adres, przyciski i kolory są aktywne dla wszystkich użytkowników.');
+    } catch {
+      setDevConfigNotice('Zapisano lokalnie (brak połączenia z serwerem).');
+    } finally {
+      setDevConfigSaving(false);
+    }
+  };
+
+  const handleResetDevConfig = async () => {
+    if (!isDeveloper || !devToken) return;
+    setDevConfigSaving(true);
+    setDevConfigNotice('');
+    try {
+      const res = await fetch('/api/config/theme/reset', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${devToken}` }
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setAppConfig(sanitizeAppConfig(data.config || DEFAULT_APP_CONFIG));
+      } else {
+        setAppConfig(sanitizeAppConfig(DEFAULT_APP_CONFIG));
+      }
+      setDevConfigNotice('Przywrócono domyślne ustawienia aplikacji (DS Horyzont · ul. Akademicka 14).');
+    } catch {
+      setAppConfig(sanitizeAppConfig(DEFAULT_APP_CONFIG));
+      setDevConfigNotice('Przywrócono domyślne ustawienia lokalnie.');
+    } finally {
+      setDevConfigSaving(false);
+    }
+  };
+
   const handleReceptionistLogin = (recId: string) => {
     setLoggedInReceptionistId(recId);
     setAccountRole('reception');
     setAdmToken(null);
+    setDevToken(null);
     setIsBossMode(false);
     setIsAuthenticated(true);
     setIsAccountModalOpen(false);
     setAdmPasswordInput('');
     setAdmAuthError('');
+    if (activeTab === 'dev-studio') setActiveTab('map');
   };
 
   const handleTechnicianLogin = (techId: string) => {
     setLoggedInTechnicianId(techId);
     setAccountRole('technician');
     setAdmToken(null);
+    setDevToken(null);
     setIsBossMode(false);
     setIsAuthenticated(true);
     setIsAccountModalOpen(false);
@@ -1702,6 +1889,7 @@ export default function App() {
 
   const handleLogout = () => {
     setAdmToken(null);
+    setDevToken(null);
     setIsBossMode(false);
     setAccountRole('reception');
     setIsAuthenticated(false);
@@ -1709,10 +1897,14 @@ export default function App() {
     setAdmPasswordInput('');
     setAdmConfirmInput('');
     setAdmAuthError('');
+    setDevLoginPassword('');
+    setDevLoginConfirm('');
+    setDevAuthError('');
+    if (activeTab === 'dev-studio') setActiveTab('map');
   };
 
   const handleSaveMonthlyRoster = async (rosterToSave: MonthlyRosterState = monthlyRoster) => {
-    if (!isAdmin || !admToken) return;
+    if (!isAdmin || !activeAuthToken) return;
     setScheduleSaveNotice('');
     try {
       const [weeklyRes, monthlyRes] = await Promise.all([
@@ -1720,7 +1912,7 @@ export default function App() {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${admToken}`
+            Authorization: `Bearer ${activeAuthToken}`
           },
           body: JSON.stringify({ receptionists, schedule: shiftSchedule })
         }),
@@ -1728,7 +1920,7 @@ export default function App() {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${admToken}`
+            Authorization: `Bearer ${activeAuthToken}`
           },
           body: JSON.stringify({ monthlyRoster: rosterToSave })
         })
@@ -1804,7 +1996,7 @@ export default function App() {
   };
 
   const handleDecideSwapRequest = async (reqItem: ShiftSwapRequest, decision: 'accepted' | 'rejected') => {
-    if (!isAdmin || !admToken) return;
+    if (!isAdmin || !activeAuthToken) return;
     let nextRoster = monthlyRoster;
     if (decision === 'accepted' && monthlyRoster.monthKey === reqItem.monthKey) {
       const cellsCopy: Record<string, Record<number, MonthlyCellCode>> = {
@@ -1841,7 +2033,7 @@ export default function App() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${admToken}`
+          Authorization: `Bearer ${activeAuthToken}`
         },
         body: JSON.stringify({
           decision,
@@ -1877,16 +2069,18 @@ export default function App() {
               </div>
               <div>
                 <h1 className="font-bold text-base text-[#E6EDF3]">Logowanie do Systemu Operacyjnego {effectiveDormName}</h1>
-                <p className="text-xs text-[#9BA6B8]">{effectiveDormAddress} · Wybierz konto Recepcji, Technika / Konserwatora lub ADM</p>
+                <p className="text-xs text-[#9BA6B8]">{effectiveDormAddress} · Wybierz konto Recepcji, Technika / Konserwatora, ADM lub Developer</p>
               </div>
             </div>
-            <div className="flex items-center gap-2 px-3 py-1 rounded bg-[#171A21] border border-[#343A48] text-xs font-mono">
-              <Clock className="w-3.5 h-3.5 text-[#66C0F4]" />
-              <span className="text-[#9BA6B8]">Teraz:</span>
-              <span className="text-[#86EFAC] font-bold">{todayKey} · {liveShiftInfo.hours}</span>
-              {activeShiftRec && (
-                <span className="text-[#9BA6B8]">({activeShiftRec.shortName})</span>
-              )}
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 px-3 py-1 rounded bg-[#171A21] border border-[#343A48] text-xs font-mono">
+                <Clock className="w-3.5 h-3.5 text-[#66C0F4]" />
+                <span className="text-[#9BA6B8]">Teraz:</span>
+                <span className="text-[#86EFAC] font-bold">{todayKey} · {liveShiftInfo.hours}</span>
+                {activeShiftRec && (
+                  <span className="text-[#9BA6B8]">({activeShiftRec.shortName})</span>
+                )}
+              </div>
             </div>
           </div>
 
@@ -2047,8 +2241,240 @@ export default function App() {
                 </button>
               </form>
             </section>
+
+            {/* Dedicated Developer Login Card directly on the Login Screen */}
+            <section className="col-span-12 bg-[#171A21] border border-[#A855F7]/50 rounded-lg p-4 flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#581C87] text-[#F3E8FF] text-[11px] font-mono font-bold uppercase">
+                    <Code2 className="w-3.5 h-3.5" />
+                    <span>Developer</span>
+                  </span>
+                  <div>
+                    <h2 className="text-sm font-bold text-[#E9D5FF]">
+                      {devAuthStatus?.configured === false
+                        ? 'Developer — Pierwsza konfiguracja konta'
+                        : 'Developer — Specjalny panel konfiguracji'}
+                    </h2>
+                    <p className="text-[11px] text-[#9BA6B8]">
+                      {devAuthStatus?.configured === false
+                        ? 'Utwórz jednorazowo login i hasło (min. 6 znaków), aby edytować nazwę i adres akademika, przyciski oraz kolory.'
+                        : devAuthStatus?.mode === 'env' && devAuthStatus?.hasCustomUsername === false
+                        ? 'Hasło ustawione w Secrets (DEV_PASSCODE). Wpisz dowolny login (np. developer) i hasło Developer.'
+                        : 'Edycja nazwy i adresu akademika, etykiet przycisków oraz kolorów całej aplikacji.'}
+                    </p>
+                  </div>
+                </div>
+                <span className="text-[11px] font-mono text-[#C084FC] px-2 py-0.5 rounded bg-[#291742] border border-[#A855F7]/40">
+                  Pełny dostęp · Developer Studio
+                </span>
+              </div>
+
+              <form onSubmit={handleDevLoginSubmit} className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end">
+                <div className={devAuthStatus?.configured === false ? 'md:col-span-3' : 'md:col-span-4'}>
+                  <label htmlFor="inline-dev-username" className="block text-[11px] text-[#9BA6B8] mb-1">
+                    Login Developer
+                  </label>
+                  <input
+                    id="inline-dev-username"
+                    type="text"
+                    required={devAuthStatus?.mode !== 'env' || devAuthStatus?.hasCustomUsername !== false}
+                    value={devLoginUsername}
+                    onChange={e => setDevLoginUsername(e.target.value)}
+                    placeholder="np. developer"
+                    className="w-full bg-[#232730] border border-[#343A48] focus:border-[#A855F7] outline-none rounded px-3 py-1.5 text-xs text-[#E6EDF3]"
+                  />
+                </div>
+
+                <div className={devAuthStatus?.configured === false ? 'md:col-span-3' : 'md:col-span-5'}>
+                  <label htmlFor="inline-dev-password" className="block text-[11px] text-[#9BA6B8] mb-1">
+                    {devAuthStatus?.configured === false ? 'Nowe hasło Developer' : 'Hasło Developer'}
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="inline-dev-password"
+                      type={showDevPassword ? 'text' : 'password'}
+                      required
+                      value={devLoginPassword}
+                      onChange={e => setDevLoginPassword(e.target.value)}
+                      placeholder="Wpisz hasło Developer..."
+                      className="w-full bg-[#232730] border border-[#343A48] focus:border-[#A855F7] outline-none rounded pl-3 pr-9 py-1.5 text-xs text-[#E6EDF3]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowDevPassword(prev => !prev)}
+                      aria-label={showDevPassword ? 'Ukryj hasło Developer' : 'Pokaż hasło Developer'}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#9BA6B8] hover:text-[#E6EDF3] cursor-pointer"
+                    >
+                      {showDevPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    </button>
+                  </div>
+                </div>
+
+                {devAuthStatus?.configured === false && (
+                  <div className="md:col-span-3">
+                    <label htmlFor="inline-dev-confirm" className="block text-[11px] text-[#9BA6B8] mb-1">
+                      Powtórz hasło Developer
+                    </label>
+                    <input
+                      id="inline-dev-confirm"
+                      type={showDevPassword ? 'text' : 'password'}
+                      required
+                      value={devLoginConfirm}
+                      onChange={e => setDevLoginConfirm(e.target.value)}
+                      placeholder="Powtórz hasło..."
+                      className="w-full bg-[#232730] border border-[#343A48] focus:border-[#A855F7] outline-none rounded px-3 py-1.5 text-xs text-[#E6EDF3]"
+                    />
+                  </div>
+                )}
+
+                <div className="md:col-span-3">
+                  <button
+                    type="submit"
+                    disabled={devAuthLoading}
+                    className="w-full py-2 px-3 rounded bg-[#9333EA] hover:bg-[#7E22CE] text-white font-bold text-xs disabled:opacity-50 cursor-pointer flex items-center justify-center gap-1.5"
+                  >
+                    <Code2 className="w-3.5 h-3.5" />
+                    <span>
+                      {devAuthLoading
+                        ? 'Weryfikacja...'
+                        : devAuthStatus?.configured === false
+                        ? 'Utwórz i zaloguj (DEV)'
+                        : 'Zaloguj jako Developer'}
+                    </span>
+                  </button>
+                </div>
+              </form>
+
+              {devAuthError && !isDevLoginOpen && (
+                <p className="text-xs text-[#F87171] bg-[#691B1B]/40 border border-[#F87171]/40 rounded px-3 py-1.5">
+                  {devAuthError}
+                </p>
+              )}
+            </section>
           </div>
         </div>
+
+        {/* Special Developer Login Modal */}
+        {isDevLoginOpen && (
+          <div
+            onClick={() => setIsDevLoginOpen(false)}
+            className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
+          >
+            <div
+              onClick={e => e.stopPropagation()}
+              className="w-full max-w-md bg-[#171A21] border border-[#A855F7]/60 rounded-xl shadow-2xl p-6 flex flex-col gap-4"
+            >
+              <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#343A48]">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#581C87] text-[#F3E8FF] text-[10px] font-mono font-bold uppercase">
+                    <Code2 className="w-3 h-3" />
+                    <span>Developer Access</span>
+                  </span>
+                  <h2 className="text-base font-bold text-[#E6EDF3] mt-1">
+                    {devAuthStatus?.configured === false
+                      ? 'Pierwsza konfiguracja konta Developer'
+                      : 'Logowanie Developer'}
+                  </h2>
+                  <p className="text-xs text-[#9BA6B8] mt-0.5">
+                    Specjalny widok do edycji nazwy i adresu akademika, nazw przycisków oraz kolorów aplikacji.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsDevLoginOpen(false)}
+                  aria-label="Zamknij okno logowania Developer"
+                  className="text-[#9BA6B8] hover:text-[#E6EDF3] cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <form onSubmit={handleDevLoginSubmit} className="flex flex-col gap-3">
+                {devAuthStatus?.configured === false && (
+                  <div className="p-2.5 rounded bg-[#291742] border border-[#A855F7]/50 text-xs text-[#E9D5FF]">
+                    Ustaw jednorazowo login i hasło Developer (min. 6 znaków) lub zdefiniuj <code className="font-mono">DEV_USERNAME</code> i <code className="font-mono">DEV_PASSCODE</code> w Secrets.
+                  </div>
+                )}
+
+                <div>
+                  <label htmlFor="dev-login-username" className="block text-xs text-[#9BA6B8] mb-1">
+                    Login Developer
+                  </label>
+                  <input
+                    id="dev-login-username"
+                    type="text"
+                    required
+                    autoFocus
+                    value={devLoginUsername}
+                    onChange={e => setDevLoginUsername(e.target.value)}
+                    placeholder="np. developer"
+                    className="w-full bg-[#232730] border border-[#343A48] focus:border-[#A855F7] outline-none rounded px-3 py-2 text-xs text-[#E6EDF3]"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="dev-login-password" className="block text-xs text-[#9BA6B8] mb-1">
+                    {devAuthStatus?.configured === false ? 'Nowe hasło Developer' : 'Hasło Developer'}
+                  </label>
+                  <input
+                    id="dev-login-password"
+                    type="password"
+                    required
+                    value={devLoginPassword}
+                    onChange={e => setDevLoginPassword(e.target.value)}
+                    placeholder="Wpisz hasło Developer..."
+                    className="w-full bg-[#232730] border border-[#343A48] focus:border-[#A855F7] outline-none rounded px-3 py-2 text-xs text-[#E6EDF3]"
+                  />
+                </div>
+
+                {devAuthStatus?.configured === false && (
+                  <div>
+                    <label htmlFor="dev-login-confirm" className="block text-xs text-[#9BA6B8] mb-1">
+                      Powtórz hasło Developer
+                    </label>
+                    <input
+                      id="dev-login-confirm"
+                      type="password"
+                      required
+                      value={devLoginConfirm}
+                      onChange={e => setDevLoginConfirm(e.target.value)}
+                      placeholder="Powtórz hasło Developer..."
+                      className="w-full bg-[#232730] border border-[#343A48] focus:border-[#A855F7] outline-none rounded px-3 py-2 text-xs text-[#E6EDF3]"
+                    />
+                  </div>
+                )}
+
+                {devAuthError && (
+                  <p className="text-xs text-[#F87171] bg-[#691B1B]/40 border border-[#F87171]/40 rounded px-3 py-1.5">
+                    {devAuthError}
+                  </p>
+                )}
+
+                <div className="flex items-center justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsDevLoginOpen(false)}
+                    className="px-3 py-2 rounded bg-[#232730] border border-[#343A48] text-xs text-[#9BA6B8] hover:text-[#E6EDF3] cursor-pointer"
+                  >
+                    Anuluj
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={devAuthLoading}
+                    className="px-4 py-2 rounded bg-[#9333EA] hover:bg-[#7E22CE] text-white font-bold text-xs disabled:opacity-50 cursor-pointer"
+                  >
+                    {devAuthLoading
+                      ? 'Weryfikacja...'
+                      : devAuthStatus?.configured === false
+                      ? 'Utwórz konto Developer i zaloguj'
+                      : 'Zaloguj jako Developer'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -2065,7 +2491,7 @@ export default function App() {
               <span>{dormBadge}</span>
             </div>
             <div className="flex items-baseline gap-2.5">
-              <h1 className="font-bold text-sm sm:text-base text-[#E6EDF3]">Dziennik Operacyjny Recepcji</h1>
+              <h1 className="font-bold text-sm sm:text-base text-[#E6EDF3]">{effectiveHeaderSubtitle}</h1>
               <span className="hidden md:inline text-xs text-[#9BA6B8]">· {effectiveDormAddress} · 24/7</span>
             </div>
           </div>
@@ -2085,7 +2511,9 @@ export default function App() {
               type="button"
               onClick={() => setIsAccountModalOpen(true)}
               className={`flex items-center gap-2 border rounded px-3 py-1.5 text-xs sm:text-sm transition-colors cursor-pointer ${
-                isAdmin
+                isDeveloper
+                  ? 'bg-[#291742] border-[#A855F7] hover:bg-[#3B1F63]'
+                  : isAdmin
                   ? 'bg-[#323B76]/40 border-[#7986F7] hover:bg-[#323B76]/60'
                   : isTechnician
                   ? 'bg-[#143D28]/40 border-[#22C55E]/60 hover:bg-[#143D28]/60'
@@ -2093,7 +2521,9 @@ export default function App() {
               }`}
               title="Informacje o koncie i zmiana operatora"
             >
-              {isAdmin ? (
+              {isDeveloper ? (
+                <Code2 className="w-4 h-4 text-[#D8B4FE] shrink-0" />
+              ) : isAdmin ? (
                 <Shield className="w-4 h-4 text-[#FDE68A] shrink-0" />
               ) : isTechnician ? (
                 <Wrench className="w-4 h-4 text-[#86EFAC] shrink-0" />
@@ -2104,9 +2534,15 @@ export default function App() {
               <span className="hidden sm:inline text-[#9BA6B8] whitespace-nowrap">·</span>
               <span className="hidden sm:inline font-mono text-xs text-[#9BA6B8] tabular-nums whitespace-nowrap">{activeScheduleSummary}</span>
               <span className={`px-1.5 py-0.5 rounded text-[11px] font-bold uppercase whitespace-nowrap ${
-                isAdmin ? 'bg-[#422B08] text-[#FDE68A]' : isTechnician ? 'bg-[#143D28] text-[#86EFAC]' : 'bg-[#232730] text-[#66C0F4]'
+                isDeveloper
+                  ? 'bg-[#581C87] text-[#F3E8FF]'
+                  : isAdmin
+                  ? 'bg-[#422B08] text-[#FDE68A]'
+                  : isTechnician
+                  ? 'bg-[#143D28] text-[#86EFAC]'
+                  : 'bg-[#232730] text-[#66C0F4]'
               }`}>
-                {isAdmin ? 'Admin' : isTechnician ? 'Technik' : 'Standard'}
+                {isDeveloper ? 'Developer' : isAdmin ? 'Admin' : isTechnician ? 'Technik' : 'Standard'}
               </span>
             </button>
 
@@ -2117,7 +2553,7 @@ export default function App() {
               title="Wyloguj do ekranu wyboru konta"
             >
               <LogOut className="w-4 h-4" />
-              <span className="hidden sm:inline">Wyloguj</span>
+              <span className="hidden sm:inline">{btnLabels.logout}</span>
             </button>
 
             <button
@@ -2133,7 +2569,7 @@ export default function App() {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#66C0F4] text-[#0B1926] hover:opacity-90 font-bold text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
-              <span>Zgłoś usterkę</span>
+              <span>{btnLabels.reportFault}</span>
             </button>
           </div>
         </div>
@@ -2154,7 +2590,29 @@ export default function App() {
         {/* Left Discord-Style Channel Rail */}
         <aside className="w-60 xl:w-64 2xl:w-72 shrink-0 bg-[#232730] border-r border-[#343A48] flex flex-col justify-between p-3 overflow-y-auto select-none">
           <nav aria-label="Kanały recepcji" className="flex flex-col gap-4">
-            
+            {isDeveloper && (
+              <div>
+                <p className="text-[11px] font-bold text-[#D8B4FE] uppercase px-2 mb-1">Developer</p>
+                <div className="flex flex-col gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('dev-studio')}
+                    className={`flex items-center justify-between px-2.5 py-1.5 rounded text-left text-xs xl:text-sm transition-colors cursor-pointer ${
+                      activeTab === 'dev-studio'
+                        ? 'bg-[#581C87] text-[#F3E8FF] border border-[#A855F7] font-semibold'
+                        : 'bg-[#291742]/60 text-[#E9D5FF] border border-[#A855F7]/30 hover:bg-[#3B1F63]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2 min-w-0">
+                      <Code2 className="w-4 h-4 shrink-0 text-[#C084FC]" />
+                      <span className="truncate">developer-studio</span>
+                    </span>
+                    <span className="text-[10px] bg-[#9333EA] text-white px-1.5 py-0.5 rounded font-mono font-bold">DEV</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
             {/* Group 1 */}
             <div>
               <p className="text-[11px] font-bold text-[#9BA6B8] uppercase px-2 mb-1">Operacje i Mapa</p>
@@ -2163,9 +2621,9 @@ export default function App() {
                   onClick={() => setActiveTab('map')}
                   className={`flex items-center justify-between px-2.5 py-1.5 rounded text-left text-xs xl:text-sm transition-colors ${activeTab === 'map' ? 'bg-[#323B76] text-[#E0E4FF] font-semibold' : 'text-[#9BA6B8] hover:bg-[#2B2F3A] hover:text-[#E6EDF3]'}`}
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2 min-w-0">
                     <Map className="w-4 h-4 shrink-0" />
-                    <span>mapa-budynku</span>
+                    <span className="truncate">{btnLabels.navMap}</span>
                   </span>
                   <span className="text-[11px] bg-[#171A21] px-1.5 py-0.5 rounded text-[#E6EDF3]">5P</span>
                 </button>
@@ -2174,9 +2632,9 @@ export default function App() {
                   onClick={() => setActiveTab('residents')}
                   className={`flex items-center justify-between px-2.5 py-1.5 rounded text-left text-xs xl:text-sm transition-colors ${activeTab === 'residents' ? 'bg-[#323B76] text-[#E0E4FF] font-semibold' : 'text-[#9BA6B8] hover:bg-[#2B2F3A] hover:text-[#E6EDF3]'}`}
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2 min-w-0">
                     <Users className="w-4 h-4 shrink-0" />
-                    <span>mieszkańcy</span>
+                    <span className="truncate">{btnLabels.navResidents}</span>
                   </span>
                   <span className="font-mono text-xs tabular-nums">{residents.length}</span>
                 </button>
@@ -2185,9 +2643,9 @@ export default function App() {
                   onClick={() => setActiveTab('guests')}
                   className={`flex items-center justify-between px-2.5 py-1.5 rounded text-left text-xs xl:text-sm transition-colors ${activeTab === 'guests' ? 'bg-[#323B76] text-[#E0E4FF] font-semibold' : 'text-[#9BA6B8] hover:bg-[#2B2F3A] hover:text-[#E6EDF3]'}`}
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2 min-w-0">
                     <UserPlus className="w-4 h-4 shrink-0" />
-                    <span>rejestr-gości</span>
+                    <span className="truncate">{btnLabels.navGuests}</span>
                   </span>
                   <span className="font-mono text-xs tabular-nums">{totalGuestsInBuilding}</span>
                 </button>
@@ -2196,9 +2654,9 @@ export default function App() {
                   onClick={() => setActiveTab('gym')}
                   className={`flex items-center justify-between px-2.5 py-1.5 rounded text-left text-xs xl:text-sm transition-colors ${activeTab === 'gym' ? 'bg-[#323B76] text-[#E0E4FF] font-semibold' : 'text-[#9BA6B8] hover:bg-[#2B2F3A] hover:text-[#E6EDF3]'}`}
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2 min-w-0">
                     <Dumbbell className="w-4 h-4 shrink-0" />
-                    <span>siłownia</span>
+                    <span className="truncate">{btnLabels.navGym}</span>
                   </span>
                   <span className="font-mono text-xs tabular-nums">
                     {issuedGymCardsCount}/{MAX_GYM_CARDS}
@@ -2215,9 +2673,9 @@ export default function App() {
                   onClick={() => setActiveTab('faults')}
                   className={`flex items-center justify-between px-2.5 py-1.5 rounded text-left text-xs xl:text-sm transition-colors ${activeTab === 'faults' ? 'bg-[#323B76] text-[#E0E4FF] font-semibold' : 'text-[#9BA6B8] hover:bg-[#2B2F3A] hover:text-[#E6EDF3]'}`}
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2 min-w-0">
                     <Wrench className="w-4 h-4 shrink-0" />
-                    <span>usterki-pokoi</span>
+                    <span className="truncate">{btnLabels.navFaults}</span>
                   </span>
                   <span className="text-[11px] bg-[#691B1B] text-[#FECACA] px-1.5 py-0.5 rounded font-mono tabular-nums">{faults.filter(f => f.status !== 'wykonane').length}</span>
                 </button>
@@ -2226,9 +2684,9 @@ export default function App() {
                   onClick={() => setActiveTab('pitch')}
                   className={`flex items-center justify-between px-2.5 py-1.5 rounded text-left text-xs xl:text-sm transition-colors ${activeTab === 'pitch' ? 'bg-[#323B76] text-[#E0E4FF] font-semibold' : 'text-[#9BA6B8] hover:bg-[#2B2F3A] hover:text-[#E6EDF3]'}`}
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2 min-w-0">
                     <Trophy className="w-4 h-4 shrink-0" />
-                    <span>grafik-boiska</span>
+                    <span className="truncate">{btnLabels.navPitch}</span>
                   </span>
                 </button>
 
@@ -2236,9 +2694,9 @@ export default function App() {
                   onClick={() => setActiveTab('lost-cards')}
                   className={`flex items-center justify-between px-2.5 py-1.5 rounded text-left text-xs xl:text-sm transition-colors ${activeTab === 'lost-cards' ? 'bg-[#323B76] text-[#E0E4FF] font-semibold' : 'text-[#9BA6B8] hover:bg-[#2B2F3A] hover:text-[#E6EDF3]'}`}
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2 min-w-0">
                     <CreditCard className="w-4 h-4 shrink-0" />
-                    <span>zgubione-karty</span>
+                    <span className="truncate">{btnLabels.navLostCards}</span>
                   </span>
                   <span className="font-mono text-xs tabular-nums">{lostCards.length}</span>
                 </button>
@@ -2249,7 +2707,7 @@ export default function App() {
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <KeyRound className="w-4 h-4 shrink-0" />
-                    <span className="truncate">klucze-radio-montażownia</span>
+                    <span className="truncate">{btnLabels.navSpecialKeys}</span>
                   </span>
                 </button>
               </div>
@@ -2263,9 +2721,9 @@ export default function App() {
                   onClick={() => setActiveTab('shifts')}
                   className={`flex items-center justify-between px-2.5 py-1.5 rounded text-left text-xs xl:text-sm transition-colors ${activeTab === 'shifts' ? 'bg-[#323B76] text-[#E0E4FF] font-semibold' : 'text-[#9BA6B8] hover:bg-[#2B2F3A] hover:text-[#E6EDF3]'}`}
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2 min-w-0">
                     <Calendar className="w-4 h-4 shrink-0" />
-                    <span>grafik-zmian</span>
+                    <span className="truncate">{btnLabels.navShifts}</span>
                   </span>
                   {isAdmin && pendingSwapsCount > 0 ? (
                     <span className="text-[11px] bg-[#F59E0B] text-[#111827] px-1.5 py-0.5 rounded font-bold">{pendingSwapsCount}</span>
@@ -2278,9 +2736,9 @@ export default function App() {
                   onClick={() => setActiveTab('passwords')}
                   className={`flex items-center justify-between px-2.5 py-1.5 rounded text-left text-xs xl:text-sm transition-colors ${activeTab === 'passwords' ? 'bg-[#323B76] text-[#E0E4FF] font-semibold' : 'text-[#9BA6B8] hover:bg-[#2B2F3A] hover:text-[#E6EDF3]'}`}
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2 min-w-0">
                     <Lock className="w-4 h-4 shrink-0" />
-                    <span>hasła-systemowe</span>
+                    <span className="truncate">{btnLabels.navPasswords}</span>
                   </span>
                 </button>
 
@@ -2288,9 +2746,9 @@ export default function App() {
                   onClick={() => setActiveTab('handover')}
                   className={`flex items-center justify-between px-2.5 py-1.5 rounded text-left text-xs xl:text-sm transition-colors ${activeTab === 'handover' ? 'bg-[#323B76] text-[#E0E4FF] font-semibold' : 'text-[#9BA6B8] hover:bg-[#2B2F3A] hover:text-[#E6EDF3]'}`}
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2 min-w-0">
                     <FileEdit className="w-4 h-4 shrink-0" />
-                    <span>dziennik-zmiany</span>
+                    <span className="truncate">{btnLabels.navHandover}</span>
                   </span>
                   <span className="text-[11px] bg-[#7986F7] text-[#0E1338] px-1.5 py-0.5 rounded font-bold">NOWE</span>
                 </button>
@@ -2352,7 +2810,20 @@ export default function App() {
 
         {/* Main Workspace (full-height monitor-fitted) */}
         <main className="flex-1 min-h-0 p-4 xl:p-5 overflow-y-auto bg-[#1E2128] flex flex-col">
-          
+
+          {/* DEVELOPER STUDIO (Exclusive Special View for Developer Login) */}
+          {activeTab === 'dev-studio' && isDeveloper && (
+            <DeveloperStudio
+              config={appConfig}
+              onChange={setAppConfig}
+              onSaveServer={handleSaveDevConfig}
+              onResetDefaults={handleResetDevConfig}
+              saving={devConfigSaving}
+              saveNotice={devConfigNotice}
+              devUsername={devUsername}
+            />
+          )}
+
           {/* TAB 1: BUILDING MAP (sized to fill ultrawide & standard monitors with zero void below) */}
           {activeTab === 'map' && (
             <div className="flex flex-col gap-3 flex-1 min-h-0 h-full">
@@ -2369,14 +2840,14 @@ export default function App() {
                       className={`px-3 py-1.5 rounded text-xs xl:text-sm font-semibold flex items-center gap-1.5 cursor-pointer ${mapViewMode === 'matrix' ? 'bg-[#323B76] text-[#E0E4FF] border border-[#7986F7]' : 'text-[#9BA6B8] hover:text-[#E6EDF3]'}`}
                     >
                       <Table className="w-4 h-4" />
-                      <span>Plan + Pokoje</span>
+                      <span>{btnLabels.mapViewPlan}</span>
                     </button>
                     <button
                       onClick={() => setMapViewMode('plan')}
                       className={`px-3 py-1.5 rounded text-xs xl:text-sm font-semibold flex items-center gap-1.5 cursor-pointer ${mapViewMode === 'plan' ? 'bg-[#323B76] text-[#E0E4FF] border border-[#7986F7]' : 'text-[#9BA6B8] hover:text-[#E6EDF3]'}`}
                     >
                       <Layers className="w-4 h-4" />
-                      <span>Tabela pokoi</span>
+                      <span>{btnLabels.mapViewTable}</span>
                     </button>
                   </div>
 
@@ -4989,7 +5460,7 @@ export default function App() {
                       className="px-2.5 py-1 rounded bg-[#66C0F4] text-[#0B1926] font-semibold text-xs flex items-center gap-1"
                     >
                       <Plus className="w-3.5 h-3.5" />
-                      <span>Dodaj</span>
+                      <span>{btnLabels.addAction}</span>
                     </button>
                   </div>
                   <div className="border border-[#343A48] rounded overflow-hidden">
@@ -5036,7 +5507,7 @@ export default function App() {
                       className="px-2.5 py-1 rounded bg-[#66C0F4] text-[#0B1926] font-semibold text-xs flex items-center gap-1"
                     >
                       <Plus className="w-3.5 h-3.5" />
-                      <span>Dodaj</span>
+                      <span>{btnLabels.addAction}</span>
                     </button>
                   </div>
                   <div className="border border-[#343A48] rounded overflow-hidden">
@@ -5198,7 +5669,7 @@ export default function App() {
                       className="w-full py-1.5 bg-[#66C0F4] text-[#0B1926] rounded font-semibold text-xs flex items-center justify-center gap-1"
                     >
                       <Plus className="w-4 h-4" />
-                      <span>Dodaj</span>
+                      <span>{btnLabels.addAction}</span>
                     </button>
                   </div>
                 </div>
@@ -5304,7 +5775,7 @@ export default function App() {
                                   : 'bg-[#232730] border-[#343A48] hover:bg-[#691B1B] text-[#F87171]'
                               }`}
                             >
-                              Komentuj
+                              {btnLabels.commentAction}
                             </button>
                             {isAdmin && (
                               <button
@@ -5821,7 +6292,9 @@ export default function App() {
               <div>
                 <h3 className="font-bold text-base text-[#E6EDF3]">Konto i Dyżur — {effectiveDormName}</h3>
                 <p className="text-xs text-[#9BA6B8]">
-                  {isAdmin
+                  {isDeveloper
+                    ? `Zalogowano na specjalne konto Developer (${devUsername}) z dostępem do Developer Studio.`
+                    : isAdmin
                     ? 'Zalogowano na współdzielone konto ADM (3 pracowników administracji).'
                     : isTechnician
                     ? 'Konto Technika / Konserwatora (zarządzanie statusami i komentarzami usterek).'
@@ -5833,7 +6306,29 @@ export default function App() {
               </button>
             </div>
 
-            {isAdmin ? (
+            {isDeveloper ? (
+              <div className="flex flex-col gap-4 bg-[#291742]/60 border border-[#A855F7]/60 rounded-md p-4">
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-2 text-xs text-[#E9D5FF] font-bold">
+                    <Code2 className="w-4 h-4 text-[#C084FC]" />
+                    <span>Developer · {devUsername} (Pełny dostęp)</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsAccountModalOpen(false);
+                      setActiveTab('dev-studio');
+                    }}
+                    className="px-3 py-1.5 rounded bg-[#9333EA] hover:bg-[#7E22CE] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Otwórz Developer Studio
+                  </button>
+                </div>
+                <p className="text-xs text-[#E9D5FF]/80">
+                  Masz pełne uprawnienia do edycji nazwy i adresu domu studenckiego, etykiet przycisków, kolorów aplikacji, a także funkcji ADM i Serwisu.
+                </p>
+              </div>
+            ) : isAdmin ? (
               <div className="flex flex-col gap-4 bg-[#232730] border border-[#343A48] rounded-md p-4">
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-2 text-xs text-[#FDE68A] font-semibold">
@@ -5912,6 +6407,80 @@ export default function App() {
               </div>
             )}
 
+            {/* Direct Developer Login from inside the app */}
+            {!isDeveloper && (
+              <form
+                onSubmit={handleDevLoginSubmit}
+                className="mt-4 p-4 rounded-md bg-[#291742]/45 border border-[#A855F7]/50 flex flex-col gap-2.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-[#E9D5FF]">
+                    <Code2 className="w-4 h-4 text-[#C084FC]" />
+                    <span>
+                      {devAuthStatus?.configured === false
+                        ? 'Utwórz i zaloguj konto Developer'
+                        : 'Przełącz na konto Developer (Developer Studio)'}
+                    </span>
+                  </span>
+                  <span className="text-[10px] font-mono text-[#C084FC]">DEV</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    required={devAuthStatus?.mode !== 'env' || devAuthStatus?.hasCustomUsername !== false}
+                    value={devLoginUsername}
+                    onChange={e => setDevLoginUsername(e.target.value)}
+                    placeholder="Login Developer (np. developer)"
+                    aria-label="Login Developer"
+                    className="bg-[#171A21] border border-[#343A48] focus:border-[#A855F7] outline-none rounded px-2.5 py-1.5 text-xs text-[#E6EDF3]"
+                  />
+                  <input
+                    type={showDevPassword ? 'text' : 'password'}
+                    required
+                    value={devLoginPassword}
+                    onChange={e => setDevLoginPassword(e.target.value)}
+                    placeholder="Hasło Developer"
+                    aria-label="Hasło Developer"
+                    className="bg-[#171A21] border border-[#343A48] focus:border-[#A855F7] outline-none rounded px-2.5 py-1.5 text-xs text-[#E6EDF3]"
+                  />
+                </div>
+                {devAuthStatus?.configured === false && (
+                  <input
+                    type={showDevPassword ? 'text' : 'password'}
+                    required
+                    value={devLoginConfirm}
+                    onChange={e => setDevLoginConfirm(e.target.value)}
+                    placeholder="Powtórz hasło Developer"
+                    aria-label="Powtórz hasło Developer"
+                    className="bg-[#171A21] border border-[#343A48] focus:border-[#A855F7] outline-none rounded px-2.5 py-1.5 text-xs text-[#E6EDF3]"
+                  />
+                )}
+                {devAuthError && (
+                  <p className="text-xs text-[#F87171]">{devAuthError}</p>
+                )}
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowDevPassword(prev => !prev)}
+                    className="text-[11px] text-[#C084FC] hover:underline cursor-pointer"
+                  >
+                    {showDevPassword ? 'Ukryj hasło' : 'Pokaż hasło'}
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={devAuthLoading}
+                    className="px-3 py-1.5 rounded bg-[#9333EA] hover:bg-[#7E22CE] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                  >
+                    {devAuthLoading
+                      ? 'Weryfikacja...'
+                      : devAuthStatus?.configured === false
+                      ? 'Utwórz i zaloguj jako Developer'
+                      : 'Zaloguj jako Developer'}
+                  </button>
+                </div>
+              </form>
+            )}
+
             <div className="flex flex-wrap items-center justify-between gap-2 mt-5">
               <button
                 type="button"
@@ -5919,7 +6488,7 @@ export default function App() {
                 className="px-4 py-2 rounded bg-[#691B1B] text-[#FECACA] text-xs font-bold flex items-center gap-1.5 hover:opacity-90 cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
-                <span>Wyloguj / Zmień konto (Recepcja ↔ Technik ↔ ADM)</span>
+                <span>Wyloguj / Zmień konto (Recepcja ↔ Technik ↔ ADM ↔ Developer)</span>
               </button>
               <button
                 type="button"
