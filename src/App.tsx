@@ -56,6 +56,10 @@ import {
   sanitizeAppConfig,
   type AppCustomizationConfig
 } from './utils/devConfig';
+import {
+  clearPreviousDayGymSessions,
+  formatPolishDate
+} from './utils/dormRules';
 
 type AccountRole = 'reception' | 'adm' | 'technician' | 'dev';
 type ReceptionShiftId = '06-14' | '14-22' | '22-06';
@@ -764,6 +768,8 @@ const INITIAL_GUEST_NIGHTS: GuestNightStay[] = [
   }
 ];
 
+const SEED_TODAY = formatPolishDate();
+
 const INITIAL_GYM_SESSIONS: GymSessionItem[] = [
   {
     id: 'gs_1',
@@ -771,7 +777,7 @@ const INITIAL_GYM_SESSIONS: GymSessionItem[] = [
     personName: 'Nina Jabłońska',
     roomOrRole: 'E.2.12',
     isExternal: false,
-    takenDate: '15.12.2026',
+    takenDate: SEED_TODAY,
     takenTime: '10:12:04',
     monthKey: SEED_MONTH
   },
@@ -781,9 +787,9 @@ const INITIAL_GYM_SESSIONS: GymSessionItem[] = [
     personName: 'Jakub Kwiatkowski',
     roomOrRole: 'N.2.06',
     isExternal: false,
-    takenDate: '15.12.2026',
+    takenDate: SEED_TODAY,
     takenTime: '08:15:20',
-    returnedDate: '15.12.2026',
+    returnedDate: SEED_TODAY,
     returnedTime: '09:42:11',
     monthKey: SEED_MONTH
   },
@@ -793,7 +799,7 @@ const INITIAL_GYM_SESSIONS: GymSessionItem[] = [
     personName: 'Tomasz Kaczmarek',
     roomOrRole: 'Gość z UAM / zewn.',
     isExternal: true,
-    takenDate: '15.12.2026',
+    takenDate: SEED_TODAY,
     takenTime: '17:05:33',
     monthKey: SEED_MONTH
   }
@@ -891,7 +897,21 @@ export default function App() {
   const [faults, setFaults] = useState<FaultItem[]>(INITIAL_FAULTS);
   const [residentGuests, setResidentGuests] = useState<Record<string, number>>(INITIAL_RESIDENT_GUESTS);
   const [guestNights, setGuestNights] = useState<GuestNightStay[]>(INITIAL_GUEST_NIGHTS);
-  const [gymSessions, setGymSessions] = useState<GymSessionItem[]>(INITIAL_GYM_SESSIONS);
+  const [gymSessions, setGymSessions] = useState<GymSessionItem[]>(() => {
+    const todayPolish = formatPolishDate();
+    try {
+      const savedRaw = window.localStorage.getItem('dorm_gym_sessions_v1');
+      if (savedRaw) {
+        const parsed = JSON.parse(savedRaw);
+        if (Array.isArray(parsed)) {
+          return clearPreviousDayGymSessions(parsed as GymSessionItem[], todayPolish);
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return clearPreviousDayGymSessions(INITIAL_GYM_SESSIONS, todayPolish);
+  });
   const [gymExternalGuests, setGymExternalGuests] = useState<GymExternalGuest[]>(INITIAL_GYM_EXTERNAL_GUESTS);
   const [waitingQueue, setWaitingQueue] = useState<WaitingStudentItem[]>(INITIAL_WAITING_QUEUE);
   const [disabledRooms, setDisabledRooms] = useState<Record<string, boolean>>({});
@@ -1016,6 +1036,15 @@ export default function App() {
     }
     return getCurrentMonthKey();
   });
+  const [activeDateKey, setActiveDateKey] = useState<string>(() => {
+    try {
+      const saved = window.localStorage.getItem('dorm_active_day_v1');
+      if (saved) return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return formatPolishDate();
+  });
 
   // Faults Filter & Popup States
   const [faultWingFilter, setFaultWingFilter] = useState<string>('ALL');
@@ -1130,7 +1159,42 @@ export default function App() {
     void fetchAdmStatusAndRoster();
   }, []);
 
-  // Auto-remove checked-out students after 24h AND handle start-of-month resets (paid guest nights cleared, unpaid stay red; gym list cleared)
+  // Persist daily gym card sessions and keep resident gymCard statuses synchronized
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('dorm_gym_sessions_v1', JSON.stringify(gymSessions));
+    } catch {
+      // ignore storage errors
+    }
+    const activeResidentIds = new Set(
+      gymSessions.filter(s => !s.isExternal && !s.returnedDate).map(s => s.personId)
+    );
+    setResidents(prev => {
+      let changed = false;
+      const next = prev.map(r => {
+        const expected = activeResidentIds.has(r.id) ? 'Wydana karta siłowni' : 'W pudełku';
+        if (r.gymCard !== expected) {
+          changed = true;
+          return { ...r, gymCard: expected };
+        }
+        return r;
+      });
+      return changed ? next : prev;
+    });
+  }, [gymSessions]);
+
+  // Clear gym card boxes from any previous date when a new day starts
+  const performDayRollover = (nextDate: string) => {
+    setActiveDateKey(nextDate);
+    try {
+      window.localStorage.setItem('dorm_active_day_v1', nextDate);
+    } catch {
+      // ignore storage errors
+    }
+    setGymSessions(prev => clearPreviousDayGymSessions(prev, nextDate));
+  };
+
+  // Auto-remove checked-out students after 24h AND handle start-of-month / start-of-day resets
   const performMonthRollover = (nextMonth: string) => {
     setActiveMonthKey(nextMonth);
     try {
@@ -1144,30 +1208,56 @@ export default function App() {
   };
 
   useEffect(() => {
-    const currentMonth = getCurrentMonthKey();
-    if (activeMonthKey !== currentMonth) {
-      performMonthRollover(currentMonth);
-    } else {
-      try {
-        window.localStorage.setItem('meteor_active_month_v1', currentMonth);
-      } catch {
-        // ignore storage errors
-      }
-    }
-
-    const timer = window.setInterval(() => {
-      const now = Date.now();
-      setNowTick(now);
+    const checkRollovers = () => {
+      const nowDate = new Date();
+      const nowMs = nowDate.getTime();
+      setNowTick(nowMs);
       setResidents(prev =>
-        prev.filter(r => !(r.status === 'Wymeldowany' && r.checkedOutAt && now - r.checkedOutAt >= ONE_DAY_MS))
+        prev.filter(r => !(r.status === 'Wymeldowany' && r.checkedOutAt && nowMs - r.checkedOutAt >= ONE_DAY_MS))
       );
-      const liveMonth = getCurrentMonthKey(new Date(now));
+
+      const liveDate = formatPolishDate(nowDate);
+      if (activeDateKey !== liveDate) {
+        performDayRollover(liveDate);
+      } else {
+        setGymSessions(prev => {
+          const filtered = clearPreviousDayGymSessions(prev, liveDate);
+          return filtered.length === prev.length ? prev : filtered;
+        });
+        try {
+          window.localStorage.setItem('dorm_active_day_v1', liveDate);
+        } catch {
+          // ignore storage errors
+        }
+      }
+
+      const liveMonth = getCurrentMonthKey(nowDate);
       if (liveMonth !== activeMonthKey) {
         performMonthRollover(liveMonth);
+      } else {
+        try {
+          window.localStorage.setItem('meteor_active_month_v1', liveMonth);
+        } catch {
+          // ignore storage errors
+        }
       }
-    }, 30000);
-    return () => window.clearInterval(timer);
-  }, [activeMonthKey]);
+    };
+
+    checkRollovers();
+    const timer = window.setInterval(checkRollovers, 15000);
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'visible') {
+        checkRollovers();
+      }
+    };
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+    };
+  }, [activeMonthKey, activeDateKey]);
 
   const todayKey = getCurrentDayKey();
   const liveShiftId = getInitialReceptionShift();
@@ -4770,7 +4860,7 @@ export default function App() {
                   <div>
                     <h2 className="text-lg xl:text-xl font-bold text-[#E6EDF3]">Siłownia {effectiveDormName} — Karty (06:00–22:00)</h2>
                     <div className="flex flex-wrap items-center gap-3 text-xs xl:text-sm text-[#9BA6B8] mt-0.5">
-                      <span>Godziny otwarcia: <strong className="text-[#E6EDF3]">06:00–22:00</strong> · ponowne pobranie tego samego dnia zachowuje pozycję, kolejnego dnia przenosi na górę · reset miesięczny ({activeMonthKey})</span>
+                      <span>Godziny otwarcia: <strong className="text-[#E6EDF3]">06:00–22:00</strong> · o 00:00 boksy z poprzednich dni są automatycznie czyszczone (dziś: <strong className="text-[#E6EDF3]">{activeDateKey}</strong>) · ponowne pobranie zachowuje pozycję</span>
                       <span className="inline-flex items-center gap-1.5 text-[#38BDF8]">
                         <span className="w-2.5 h-2.5 rounded-xs bg-[#0F2433] border border-[#38BDF8] inline-block" />
                         Mieszkaniec DS
@@ -4888,7 +4978,7 @@ export default function App() {
                     })
                   ) : (
                     <div className="col-span-full bg-[#171A21] border border-[#343A48] rounded-lg p-6 text-center text-xs text-[#9BA6B8]">
-                      Brak pobrań kart siłowni w bieżącym miesiącu.
+                      Brak pobrań kart siłowni w dniu dzisiejszym ({activeDateKey}).
                     </div>
                   )}
                 </div>

@@ -5,6 +5,8 @@ import {
   hasArt132Violation,
   generateMonthlyRosterFromBlueprintRule,
   parsePolishDateSortKeyRule,
+  formatPolishDate,
+  clearPreviousDayGymSessions,
   applyGymReissueOrder,
   filterWingResidentsFloors2To5,
   type BlueprintWeekPattern
@@ -111,5 +113,32 @@ test('Pitch wing room filter lists floors 2-5 from wing letter and narrows dynam
   assert.deepEqual(
     compactTyping.map(r => r.room),
     ['N.2.06']
+  );
+});
+
+test('Daily gym rollover clears all boxes with previous dates and keeps only today', () => {
+  assert.equal(formatPolishDate(new Date(2027, 0, 1)), '01.01.2027');
+
+  const mixed = [
+    { id: 's1', personId: 'r1', takenDate: '15.12.2026' },
+    { id: 's2', personId: 'r2', takenDate: '16.12.2026' },
+    { id: 's3', personId: 'r3', takenDate: '14.12.2026' },
+    { id: 's4', personId: 'r4', takenDate: '16.12.2026' }
+  ];
+  const clearedSameMonth = clearPreviousDayGymSessions(mixed, '16.12.2026');
+  assert.deepEqual(
+    clearedSameMonth.map(s => s.id),
+    ['s2', 's4']
+  );
+
+  // Year boundary: 31.12.2026 boxes cleared on 01.01.2027
+  const yearEnd = [
+    { id: 'y1', personId: 'r1', takenDate: '31.12.2026' },
+    { id: 'y2', personId: 'r2', takenDate: '01.01.2027' }
+  ];
+  const clearedNewYear = clearPreviousDayGymSessions(yearEnd, '01.01.2027');
+  assert.deepEqual(
+    clearedNewYear.map(s => s.id),
+    ['y2']
   );
 });

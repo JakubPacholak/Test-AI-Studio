@@ -153,6 +153,23 @@ export function parsePolishDateSortKeyRule(dateStr: string): number {
   return 0;
 }
 
+export function formatPolishDate(date = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()}`;
+}
+
+export function clearPreviousDayGymSessions<T extends { takenDate: string }>(
+  sessions: T[],
+  todayPolishDate: string
+): T[] {
+  const todayKey = parsePolishDateSortKeyRule(todayPolishDate);
+  if (!todayKey) return sessions;
+  return sessions.filter(session => {
+    const sessionKey = parsePolishDateSortKeyRule(session.takenDate);
+    return sessionKey >= todayKey;
+  });
+}
+
 export function applyGymReissueOrder<T extends { personId: string; takenDate: string }>(
   list: T[],
   personId: string,
